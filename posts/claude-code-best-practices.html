@@ -76,6 +76,30 @@ article thead th{font-weight:700;border-bottom:1px solid var(--border);white-spa
 #to-top.show{opacity:1;pointer-events:auto}
 footer{margin-top:72px;padding-top:24px;border-top:1px solid var(--border);color:var(--muted);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 footer a{color:var(--muted)}
+
+.layers{margin:2.2em 0;display:flex;flex-direction:column;gap:10px}
+.layer{border:1px solid var(--border);border-radius:16px;padding:20px 24px;background:var(--surface);text-align:center;box-shadow:0 10px 28px rgba(0,0,0,.05)}
+.layer p{margin:6px 0 0;color:var(--muted);font-size:15.5px;line-height:1.7}
+.comp-label{display:block;font-size:11.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.comp-title{font-family:"Songti SC","STSong","Noto Serif SC",Georgia,serif;font-size:21px;font-weight:700}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:2em 0}
+.comp-card{border:1px solid var(--border);border-radius:16px;padding:20px 22px;background:var(--surface)}
+.comp-card p{margin:8px 0 0;color:var(--muted);font-size:15.5px;line-height:1.75}
+.flow{display:flex;flex-direction:column;margin:2em 0}
+.flow .comp-card{position:relative}
+.flow .comp-card:not(:last-child){margin-bottom:34px}
+.flow .comp-card:not(:last-child)::after{content:"↓";position:absolute;left:50%;bottom:-30px;transform:translateX(-50%);color:var(--accent);font-size:18px}
+.callout-label{display:block;font-size:12px;letter-spacing:.22em;color:var(--accent);margin-bottom:8px;font-weight:700}
+.callout p{margin:0 0 .7em}
+.callout p:last-child{margin-bottom:0}
+article ul.lead-list{padding-left:0}
+article ul.lead-list li{padding:14px 2px;border-bottom:1px dotted var(--border);margin:0}
+article ul.lead-list li:first-child{border-top:1px solid var(--border)}
+article ul.lead-list li::before{display:none}
+article ol{list-style:none;padding-left:0;counter-reset:step}
+article ol li{counter-increment:step;position:relative;padding-left:46px;margin:1em 0}
+article ol li::before{content:counter(step);position:absolute;left:0;top:.18em;width:30px;height:30px;border:1px solid var(--accent);color:var(--accent);border-radius:50%;display:grid;place-items:center;font-family:Georgia,serif;font-style:italic;font-size:14px}
+@media(max-width:680px){.cards{grid-template-columns:1fr}.layer{padding:16px 14px}}
 @media(max-width:680px){main{padding-top:44px}#toc-panel ol{grid-template-columns:1fr}article{font-size:17px}.top-title{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -98,27 +122,25 @@ footer a{color:var(--muted)}
 <p class="tags"><span class="tag" style="--h:258">Claude Code</span><span class="tag" style="--h:98">AI 编程</span><span class="tag" style="--h:172">最佳实践</span></p>
 </header>
 <article>
-<p><strong>内容说明</strong></p>
-<p>本页是根据官方原文整理的<strong>中文详细导读与结构化摘要</strong>，不是逐字译文。命令、配置项和产品能力可能继续更新，实际使用前请对照官方原文与文档。</p>
+<aside class="callout"><span class="callout-label">内容说明</span><p>本页是根据官方原文整理的<strong>中文详细导读与结构化摘要</strong>，不是逐字译文。命令、配置项和产品能力可能继续更新，实际使用前请对照官方原文与文档。</p></aside>
 <p><strong>核心变化</strong></p>
 <h2 id="sec-1">人不必退出流程，但不必守在每一步</h2>
 <p>过去，开发者不断提醒模型“继续”、逐项批准工具调用、亲手检查结果。如今模型能持续工作数小时，团队也会并行运行多个会话；如果仍把每个动作都交给人审批，流程本身就会成为瓶颈。</p>
 <p>原文的核心不是“完全放手”，而是：<strong>凡是人不再亲自处理的环节，都必须有另一种机制接手。</strong>接手者可以是模型、Claude Code 这套运行框架（harness），也可以是本机、沙箱或云端机器构成的运行环境。</p>
-<ul><li><strong>模型</strong>理解目标、作出常规判断</li><li><strong>运行框架</strong>权限、钩子、自动审批</li><li><strong>运行环境</strong>隔离资源、限制副作用</li></ul>
+<div class="layers"><div class="layer" style="margin-inline:12%"><span class="comp-label">MODEL</span><strong class="comp-title">模型</strong><p>理解目标、作出常规判断，接手过去由人不断引导和纠正的环节</p></div><div class="layer" style="margin-inline:6%"><span class="comp-label">HARNESS</span><strong class="comp-title">运行框架</strong><p>权限、钩子、自动审批，决定哪些动作可以自动放行、哪些必须拦截</p></div><div class="layer" style="margin-inline:0%"><span class="comp-label">ENVIRONMENT</span><strong class="comp-title">运行环境</strong><p>本机、沙箱或云端机器，隔离资源、限制副作用</p></div></div>
 <div class="table-wrap"><table><thead><tr><th>过去由人负责</th><th>现在主要由谁接手</th><th>人要保留的责任</th></tr></thead><tbody><tr><td>不断引导和纠正</td><td>能力更强的模型</td><td>说清目标与真正约束</td></tr><tr><td>批准每次编辑和命令</td><td>Auto mode 分类器</td><td>定义信任范围与例外</td></tr><tr><td>对危险操作说“不”</td><td>deny 规则、沙箱、云环境</td><td>识别不可逆后果</td></tr><tr><td>逐步检查输出</td><td>测试、钩子、CI、独立评审</td><td>定义“完成”，评审高风险改动</td></tr><tr><td>逐个启动会话</td><td>主会话／协调器</td><td>决定做什么、何时合并</td></tr></tbody></table></div>
 <blockquote><p>从“时刻盯着 Claude”转为“设计一个即使没人盯着，也不会轻易失控的系统”。</p></blockquote>
 <p><strong>第一部分 · Steering</strong></p>
 <h2 id="sec-2">引导：删掉为旧模型准备的指令</h2>
 <p>新一代模型更善于理解意图，旧式 <code>CLAUDE.md</code> 里过多的强调、步骤和补丁，反而可能把模型带偏。新的原则是：只保留模型无法从代码与工具中直接得知的信息。</p>
 <h3>哪些内容通常应该删除</h3>
-<ul><li><strong>代码结构说明。</strong>模型可以自行读代码，文字描述还会过时。</li><li><strong>“认真思考”“务必全面”。</strong>思考强度应由 effort 等设置控制。</li><li><strong>全大写的 IMPORTANT、MUST。</strong>模型可能把规则过度泛化；保留规则时，改成普通句子并说明原因。</li><li><strong>面面俱到的步骤。</strong>给目标即可；真正固定的发布流程更适合封装成 skill。</li><li><strong>针对数月前一次错误的补丁。</strong>那可能属于旧模型，先确认问题是否仍存在。</li><li><strong>工具能够自动检查的要求。</strong>格式、lint 等交给 linter 或 hook，确保每次都执行。</li></ul>
+<div class="cards"><div class="comp-card"><span class="comp-label">DELETE</span><strong class="comp-title">代码结构说明</strong><p>模型可以自行读代码，文字描述还会过时。</p></div><div class="comp-card"><span class="comp-label">DELETE</span><strong class="comp-title">“认真思考”“务必全面”</strong><p>思考强度应由 effort 等设置控制。</p></div><div class="comp-card"><span class="comp-label">DELETE</span><strong class="comp-title">全大写的 IMPORTANT、MUST</strong><p>模型可能把规则过度泛化；保留规则时，改成普通句子并说明原因。</p></div><div class="comp-card"><span class="comp-label">DELETE</span><strong class="comp-title">面面俱到的步骤</strong><p>给目标即可；真正固定的发布流程更适合封装成 skill。</p></div><div class="comp-card"><span class="comp-label">DELETE</span><strong class="comp-title">针对数月前一次错误的补丁</strong><p>那可能属于旧模型，先确认问题是否仍存在。</p></div><div class="comp-card"><span class="comp-label">DELETE</span><strong class="comp-title">工具能够自动检查的要求</strong><p>格式、lint 等交给 linter 或 hook，确保每次都执行。</p></div></div>
 <p>值得保留的，是代码里看不出来的事实，例如：某个旧目录仍在为移动端服务、某条测试的准确命令、某项业务约束为何存在。</p>
 <p><strong>先审计，再精简</strong></p>
 <div class="codeblock"><div class="code-head"><span>CODE</span><button class="copy" type="button">复制</button></div><pre><code>/doctor prompt-audit
 /context</code></pre></div>
 <p><code>/doctor prompt-audit</code> 会结合当前模型检查 <code>CLAUDE.md</code> 和 skills，提出可删除或修改的内容，但不会未经同意直接改动；<code>/context</code> 用来查看这些文件占用了多少上下文。更换模型后，应重新审计。</p>
-<p><strong>关键边界</strong></p>
-<p>即使写了“永不”“必须”，本质上仍只是模型要理解的提示。<strong>真正不能违反的规则，应转成 deny 规则、hook 或 CI 检查。</strong></p>
+<aside class="callout"><span class="callout-label">关键边界</span><p>即使写了“永不”“必须”，本质上仍只是模型要理解的提示。<strong>真正不能违反的规则，应转成 deny 规则、hook 或 CI 检查。</strong></p></aside>
 <p><strong>第二部分 · Approving</strong></p>
 <h2 id="sec-3">审批：把常规判断交出去，把不可逆风险锁起来</h2>
 <p>Auto mode 已成为默认权限模式。它使用一个独立分类器审查多数非普通读写操作：安全的测试、按锁文件安装依赖可以放行；未被明确要求的强制推送、<code>git reset --hard</code> 等则默认拦截。</p>
@@ -131,13 +153,11 @@ footer a{color:var(--muted)}
 claude auto-mode defaults
 claude auto-mode critique</code></pre></div>
 <p><code>autoMode</code> 配置可用自然语言描述可信环境、允许事项、需要明确请求的软禁止，以及始终禁止的硬禁止。若希望保留官方默认规则，自定义列表中必须保留 <code>&quot;$defaults&quot;</code>。</p>
-<p><strong>不要过度信任分类器</strong></p>
-<p>Auto mode 降低风险，但不能消除风险。官方在受控测试中得到的结果显示，它识别刻意植入的危险命令优于连续点击审批的人；这并不意味着所有真实会话中的危险都能被发现。生产基础设施等高风险操作仍需人工查看。</p>
+<aside class="callout"><span class="callout-label">不要过度信任分类器</span><p>Auto mode 降低风险，但不能消除风险。官方在受控测试中得到的结果显示，它识别刻意植入的危险命令优于连续点击审批的人；这并不意味着所有真实会话中的危险都能被发现。生产基础设施等高风险操作仍需人工查看。</p></aside>
 <h3>deny 规则：先问“错了能否撤销”</h3>
 <p>写错代码通常可以回滚，未提交改动被删除、密钥进入会话记录却难以收回。后者才最需要确定性的 deny 规则。项目规则放在仓库根目录的 <code>.claude/settings.json</code>，个人密钥目录的保护则放在用户级配置。</p>
 <p>deny 规则先于 Auto mode 分类器执行。它们适合保护 <code>.env</code>、SSH／云凭据，以及阻止清库、发布、合并等不可逆操作。</p>
-<p><strong>文本匹配不是语义隔离</strong></p>
-<p>Bash 规则只匹配命令文本：换一种等价写法、通过脚本间接执行，可能绕过匹配。读取规则也只覆盖明确点名的文件路径。配置后要在新会话用 <code>/permissions</code> 验证，并考虑替代路径。</p>
+<aside class="callout"><span class="callout-label">文本匹配不是语义隔离</span><p>Bash 规则只匹配命令文本：换一种等价写法、通过脚本间接执行，可能绕过匹配。读取规则也只覆盖明确点名的文件路径。配置后要在新会话用 <code>/permissions</code> 验证，并考虑替代路径。</p></aside>
 <h3>沙箱：限制命令运行后的副作用</h3>
 <p>权限只决定命令能否启动，无法看见 <code>npm test</code> 启动后，依赖或临时脚本究竟读取了什么。内置沙箱把可读文件、可写目录和可访问主机交给操作系统强制执行，因此能覆盖命令启动的子进程。</p>
 <p>严格配置还应阻止命令绕过沙箱重试，并在沙箱不可用时直接失败；敏感环境变量可在命令运行前移除。需要固定访问的域名可加入允许列表，也可启用严格白名单。</p>
@@ -167,8 +187,7 @@ claude --cloud &quot;修复 src/auth/auth.test.ts 中失败的测试&quot;</code
 <h3>先让独立 Claude 评审，再分配人的注意力</h3>
 <p>写代码的会话不应兼任最终裁判。原文团队会让另一个拥有全新上下文的 Claude 会话先评审每个 PR，再由独立代理复核它发现的问题。项目可通过 <code>REVIEW.md</code> 告诉评审者：什么故障最严重、需要何种证据、哪些历史问题要重点检查、哪些风格意见应忽略。</p>
 <p>要限制琐碎意见和评审轮次，否则自动修复可能不断制造新提交。人的评审则按风险分配：文档等低风险改动可以在自动检查全绿后免人审；普通产品改动一人评审；最高风险路径两人评审。风险等级不应由本次改动作者自行决定。</p>
-<p><strong>职责分离</strong></p>
-<p><strong>新会话负责找问题，原会话负责修复，预先写好的分支规则决定能否合并。</strong>评审、修复与批准不再集中于同一个代理。</p>
+<aside class="callout"><span class="callout-label">职责分离</span><p><strong>新会话负责找问题，原会话负责修复，预先写好的分支规则决定能否合并。</strong>评审、修复与批准不再集中于同一个代理。</p></aside>
 <p><strong>第四部分 · Orchestrating</strong></p>
 <h2 id="sec-5">编排：从管理八个会话，变成面对一个协调器</h2>
 <p>当单个会话已能安全、可验证地长时间运行，下一步是让一个主会话负责拆分任务、启动其他会话并跟踪结果。人只需向协调器描述目标，而不是逐个编写和管理提示词。</p>
@@ -180,13 +199,12 @@ claude --cloud &quot;修复 src/auth/auth.test.ts 中失败的测试&quot;</code
 <p>一个好任务应说明：要发生什么、为什么、完成标准、明确不在范围内的部分，以及无法从代码得知的背景。协调器负责拆解和跟踪；PR 仍走同一套 CI 与评审流程。</p>
 <p>可以先让协调器只提出线程计划，等人批准后再执行，并要求最多同时运行三个、避免两个线程修改同一文件、没有检查输出的汇报必须退回。不过，这些并发限制仍是自然语言请求，并非系统硬限制。</p>
 <p>定时任务可以通过 <code>/schedule</code> 设置；由 Slack 讨论触发的工作可使用 Claude Tag。它们进一步减少“手动启动”的工作，但并未改变质量与安全边界。</p>
-<p><strong>最终建议</strong></p>
-<p>给 Claude 更大的任务，让它持续运行；同时确保未通过检查与 CI 的改动不能合并，环境只能访问完成任务所需的资源。观察会话仍在哪些地方需要你，再把那一环交给合适的机制。</p>
+<aside class="callout"><span class="callout-label">最终建议</span><p>给 Claude 更大的任务，让它持续运行；同时确保未通过检查与 CI 的改动不能合并，环境只能访问完成任务所需的资源。观察会话仍在哪些地方需要你，再把那一环交给合适的机制。</p></aside>
 <p><strong>落地清单</strong></p>
 <h2 id="sec-6">按这个顺序改造，不要从并行会话开始</h2>
-<ol><li><strong>先清理上下文。</strong>运行 <code>/doctor prompt-audit</code>，删除过时指令；保留代码无法表达的事实与原因。</li><li><strong>盘点现有权限。</strong>用 <code>/permissions</code> 删除过宽 allow 规则，再通过 <code>/auto-mode-setup</code> 配置信任范围。</li><li><strong>列出不可逆操作。</strong>保护密钥、未提交改动、发布、部署、合并与数据删除；验证 deny 规则及其绕过方式。</li><li><strong>限制运行环境。</strong>本机启用严格沙箱；长任务迁移到隔离云环境，域名、密钥与连接器按最小权限开放。</li><li><strong>把完成写成检查。</strong>先写验收测试，建立 <code>verify</code> 和 <code>scripts/check.sh</code>，用 Stop hook 强制关键检查。</li><li><strong>保护检查本身。</strong>每个 PR 运行同一 CI；用 CODEOWNERS 和分支规则保护测试、hooks 与配置。</li><li><strong>引入独立评审。</strong>让新会话找问题，原会话修复；用 <code>REVIEW.md</code> 明确风险、证据和评审边界。</li><li><strong>最后扩大编排。</strong>确认前面的机制有效后，再让协调器拆分任务、启动线程；先批准计划，再逐步放权。</li></ol>
+<div class="flow"><div class="comp-card"><span class="comp-label">STEP 01</span><strong class="comp-title">先清理上下文</strong><p>运行 <code>/doctor prompt-audit</code>，删除过时指令；保留代码无法表达的事实与原因。</p></div><div class="comp-card"><span class="comp-label">STEP 02</span><strong class="comp-title">盘点现有权限</strong><p>用 <code>/permissions</code> 删除过宽 allow 规则，再通过 <code>/auto-mode-setup</code> 配置信任范围。</p></div><div class="comp-card"><span class="comp-label">STEP 03</span><strong class="comp-title">列出不可逆操作</strong><p>保护密钥、未提交改动、发布、部署、合并与数据删除；验证 deny 规则及其绕过方式。</p></div><div class="comp-card"><span class="comp-label">STEP 04</span><strong class="comp-title">限制运行环境</strong><p>本机启用严格沙箱；长任务迁移到隔离云环境，域名、密钥与连接器按最小权限开放。</p></div><div class="comp-card"><span class="comp-label">STEP 05</span><strong class="comp-title">把完成写成检查</strong><p>先写验收测试，建立 <code>verify</code> 和 <code>scripts/check.sh</code>，用 Stop hook 强制关键检查。</p></div><div class="comp-card"><span class="comp-label">STEP 06</span><strong class="comp-title">保护检查本身</strong><p>每个 PR 运行同一 CI；用 CODEOWNERS 和分支规则保护测试、hooks 与配置。</p></div><div class="comp-card"><span class="comp-label">STEP 07</span><strong class="comp-title">引入独立评审</strong><p>让新会话找问题，原会话修复；用 <code>REVIEW.md</code> 明确风险、证据和评审边界。</p></div><div class="comp-card"><span class="comp-label">STEP 08</span><strong class="comp-title">最后扩大编排</strong><p>确认前面的机制有效后，再让协调器拆分任务、启动线程；先批准计划，再逐步放权。</p></div></div>
 <p><strong>几个容易误解的地方</strong></p>
-<ul><li><strong>Auto mode ≠ 绝对安全。</strong>它仍是模型判断，高风险改动需要确定性规则和环境隔离。</li><li><strong>deny 规则 ≠ 理解命令意图。</strong>它主要依赖文本匹配，要考虑等价命令与间接执行。</li><li><strong>沙箱 ≠ 整个会话都被隔离。</strong>hooks、MCP 等可能在沙箱外运行。</li><li><strong>写了测试 ≠ 测试一定会运行。</strong>必须运行的部分要交给 hook 与 CI。</li><li><strong>CI 全绿 ≠ 可以自动合并一切。</strong>检查只覆盖已写下的条件，风险分级和独立评审仍有价值。</li><li><strong>协调器 ≠ 自动继承所有保护。</strong>尤其是 Project 云端线程，要重新核对权限继承关系。</li></ul>
+<div class="cards"><div class="comp-card"><span class="comp-label">MISCONCEPTION</span><strong class="comp-title">Auto mode ≠ 绝对安全</strong><p>它仍是模型判断，高风险改动需要确定性规则和环境隔离。</p></div><div class="comp-card"><span class="comp-label">MISCONCEPTION</span><strong class="comp-title">deny 规则 ≠ 理解命令意图</strong><p>它主要依赖文本匹配，要考虑等价命令与间接执行。</p></div><div class="comp-card"><span class="comp-label">MISCONCEPTION</span><strong class="comp-title">沙箱 ≠ 整个会话都被隔离</strong><p>hooks、MCP 等可能在沙箱外运行。</p></div><div class="comp-card"><span class="comp-label">MISCONCEPTION</span><strong class="comp-title">写了测试 ≠ 测试一定会运行</strong><p>必须运行的部分要交给 hook 与 CI。</p></div><div class="comp-card"><span class="comp-label">MISCONCEPTION</span><strong class="comp-title">CI 全绿 ≠ 可以自动合并一切</strong><p>检查只覆盖已写下的条件，风险分级和独立评审仍有价值。</p></div><div class="comp-card"><span class="comp-label">MISCONCEPTION</span><strong class="comp-title">协调器 ≠ 自动继承所有保护</strong><p>尤其是 Project 云端线程，要重新核对权限继承关系。</p></div></div>
 </article>
 <footer><span>个人博客 · 与 AI 对话生成的文章</span><a href="https://ohivysbg2pzaw.ok.kimi.link" target="_blank" rel="noopener">查看 Kimi 原页 ↗</a></footer>
 </main>

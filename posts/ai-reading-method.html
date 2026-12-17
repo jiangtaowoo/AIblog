@@ -76,6 +76,30 @@ article thead th{font-weight:700;border-bottom:1px solid var(--border);white-spa
 #to-top.show{opacity:1;pointer-events:auto}
 footer{margin-top:72px;padding-top:24px;border-top:1px solid var(--border);color:var(--muted);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 footer a{color:var(--muted)}
+
+.layers{margin:2.2em 0;display:flex;flex-direction:column;gap:10px}
+.layer{border:1px solid var(--border);border-radius:16px;padding:20px 24px;background:var(--surface);text-align:center;box-shadow:0 10px 28px rgba(0,0,0,.05)}
+.layer p{margin:6px 0 0;color:var(--muted);font-size:15.5px;line-height:1.7}
+.comp-label{display:block;font-size:11.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.comp-title{font-family:"Songti SC","STSong","Noto Serif SC",Georgia,serif;font-size:21px;font-weight:700}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:2em 0}
+.comp-card{border:1px solid var(--border);border-radius:16px;padding:20px 22px;background:var(--surface)}
+.comp-card p{margin:8px 0 0;color:var(--muted);font-size:15.5px;line-height:1.75}
+.flow{display:flex;flex-direction:column;margin:2em 0}
+.flow .comp-card{position:relative}
+.flow .comp-card:not(:last-child){margin-bottom:34px}
+.flow .comp-card:not(:last-child)::after{content:"↓";position:absolute;left:50%;bottom:-30px;transform:translateX(-50%);color:var(--accent);font-size:18px}
+.callout-label{display:block;font-size:12px;letter-spacing:.22em;color:var(--accent);margin-bottom:8px;font-weight:700}
+.callout p{margin:0 0 .7em}
+.callout p:last-child{margin-bottom:0}
+article ul.lead-list{padding-left:0}
+article ul.lead-list li{padding:14px 2px;border-bottom:1px dotted var(--border);margin:0}
+article ul.lead-list li:first-child{border-top:1px solid var(--border)}
+article ul.lead-list li::before{display:none}
+article ol{list-style:none;padding-left:0;counter-reset:step}
+article ol li{counter-increment:step;position:relative;padding-left:46px;margin:1em 0}
+article ol li::before{content:counter(step);position:absolute;left:0;top:.18em;width:30px;height:30px;border:1px solid var(--accent);color:var(--accent);border-radius:50%;display:grid;place-items:center;font-family:Georgia,serif;font-style:italic;font-size:14px}
+@media(max-width:680px){.cards{grid-template-columns:1fr}.layer{padding:16px 14px}}
 @media(max-width:680px){main{padding-top:44px}#toc-panel ol{grid-template-columns:1fr}article{font-size:17px}.top-title{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -100,19 +124,16 @@ footer a{color:var(--muted)}
 <article>
 <p>对话提炼 / E257 方法 / 提示词 / 行动</p>
 <p>少楠用「重要问题 × 每周三条」筛选信息，雨白用「异见补全」打破视角盲区。这不是让 AI 替你追更多内容，而是让它帮你把有限的注意力，投入真正重要的问题。</p>
-<ol><li>值得关注的新闻 01</li><li>值得阅读的论文 02</li><li>跨领域艺术作品 03</li></ol>
+<div class="layers"><div class="layer" style="margin-inline:12%"><span class="comp-label">01 · NEWS</span><strong class="comp-title">值得关注的新闻</strong><p>会改变当前问题的背景、变量或判断条件</p></div><div class="layer" style="margin-inline:6%"><span class="comp-label">02 · PAPER</span><strong class="comp-title">值得阅读的论文</strong><p>与重要问题直接相关，可略高于当前理解水平</p></div><div class="layer" style="margin-inline:0%"><span class="comp-label">03 · ART</span><strong class="comp-title">跨领域艺术作品</strong><p>与熟悉方向没有直接关系，但存在具体的间接联系</p></div></div>
 <p>含 4 套可复制模板 · 支持离线阅读 · 可打印保存</p>
 <p>直接查看提示词</p>
 <blockquote><p>答案越来越便宜，真正稀缺的是：知道该问什么，以及愿意把注意力放在哪里。</p></blockquote>
 <p>这场对话的关键，不是“怎样让 AI 推荐更多”，而是<strong>怎样让 AI 成为有原则的过滤器</strong>。少楠解决方向与相关性，雨白解决盲区与认知封闭，两者必须搭配。</p>
-<p><strong>先校准问题</strong>：重要，不等于热门；值得长期投入，也不等于无法切入。</p>
-<p><strong>每周只留三条</strong>：新闻、论文、跨领域作品，各自承担不同的认知功能。</p>
-<p><strong>主动寻找异见</strong>：不是为反对而反对，而是公平理解最强的不同解释。</p>
-<p><strong>最后只做一件事</strong>：推荐必须收敛为行动，否则只是另一种信息过载。</p>
+<div class="cards"><div class="comp-card"><span class="comp-label">CALIBRATE</span><strong class="comp-title">先校准问题</strong><p>重要，不等于热门；值得长期投入，也不等于无法切入。</p></div><div class="comp-card"><span class="comp-label">THREE ONLY</span><strong class="comp-title">每周只留三条</strong><p>新闻、论文、跨领域作品，各自承担不同的认知功能。</p></div><div class="comp-card"><span class="comp-label">DISSENT</span><strong class="comp-title">主动寻找异见</strong><p>不是为反对而反对，而是公平理解最强的不同解释。</p></div><div class="comp-card"><span class="comp-label">ONE ACTION</span><strong class="comp-title">最后只做一件事</strong><p>推荐必须收敛为行动，否则只是另一种信息过载。</p></div></div>
 <h2 id="sec-1">从一场关于信息焦虑的对话开始</h2>
 <p>《知行小酒馆》E257《对话少楠：明明 AI 有问必答，我怎么还总是信息焦虑？》，2026 年 11 月 6 日上线。主播雨白，嘉宾是 flomo 浮墨笔记联合创始人少楠。相关方法集中在 48:23 之后。</p>
 <h3>对话的四个核心判断</h3>
-<ol><li><strong>信息焦虑正在变成决策焦虑</strong>：AI 能给出许多看似正确的答案，但你仍需判断哪个答案适合自己的具体处境。</li><li><strong>通用知识的记忆价值下降</strong>：更值得积累的是自己的思考过程、状态、情绪，以及“某个观点为什么改变了我”。</li><li><strong>阅读是一种注意力的承诺</strong>：五分钟摘要很难替代深入理解。可以跟 AI 一章一章讨论，但仍要投入足够时间。</li><li><strong>工具之前，先决定在哪里下注</strong>：不要问“如何把 AI 发挥到极致”，先问“我当下有什么重要问题，需要它帮我解决”。</li></ol>
+<div class="cards"><div class="comp-card"><span class="comp-label">A</span><strong class="comp-title">信息焦虑正在变成决策焦虑</strong><p>AI 能给出许多看似正确的答案，但你仍需判断哪个答案适合自己的具体处境。</p></div><div class="comp-card"><span class="comp-label">B</span><strong class="comp-title">通用知识的记忆价值下降</strong><p>更值得积累的是自己的思考过程、状态、情绪，以及“某个观点为什么改变了我”。</p></div><div class="comp-card"><span class="comp-label">C</span><strong class="comp-title">阅读是一种注意力的承诺</strong><p>五分钟摘要很难替代深入理解。可以跟 AI 一章一章讨论，但仍要投入足够时间。</p></div><div class="comp-card"><span class="comp-label">D</span><strong class="comp-title">工具之前，先决定在哪里下注</strong><p>不要问“如何把 AI 发挥到极致”，先问“我当下有什么重要问题，需要它帮我解决”。</p></div></div>
 <h3>你记忆中的名字，需要这样校正</h3>
 <p>“邵楠”应为少楠；“羽白”应为雨白；《我和我的研究》实际是理查德·汉明的《You and Your Research》，常译《你和你的研究》。</p>
 <p>汉明是数学家理查德·汉明（Richard Hamming）。这篇内容来自他 1986 年 3 月在贝尔通信研究所的演讲，而非一篇常规实验论文。</p>
@@ -121,24 +142,23 @@ footer a{color:var(--muted)}
 <h2 id="sec-2">少楠：重要问题 × 每周三条</h2>
 <p>让更了解你的 AI 替代算法推荐器。先用重要问题确定方向，再用个人上下文提高相关性，最后保留一条跨领域内容，让意外发现仍然可能发生。</p>
 <h3>它究竟怎样运作</h3>
-<ol><li><strong>设定固定节奏</strong>：例如每周六执行一次。数量严格限制为三条，不让 AI 推荐变成另一种信息流。</li><li><strong>先用汉明的视角校准</strong>：不是问“最近什么最热门”，而是问“什么东西与我的长期问题有关，值得我投入注意力”。</li><li><strong>提供真实的个人上下文</strong>：包括研究领域、当前问题、长期兴趣、已读材料、知识盲区和时间预算。关键不只是提示词，更是 AI 是否真的有据可依。</li><li><strong>分别推荐三类内容</strong>：一条新闻、一篇论文、一项艺术或设计类内容。第三条应与此前讨论没有直接关系，但存在间接联系。</li><li><strong>解释“为什么是我”</strong>：每条推荐都要回答它与你有什么关系、应该读什么、如何进入，而不是只给标题和泛泛简介。</li></ol>
+<div class="flow"><div class="comp-card"><span class="comp-label">01</span><strong class="comp-title">设定固定节奏</strong><p>例如每周六执行一次。数量严格限制为三条，不让 AI 推荐变成另一种信息流。</p></div><div class="comp-card"><span class="comp-label">02</span><strong class="comp-title">先用汉明的视角校准</strong><p>不是问“最近什么最热门”，而是问“什么东西与我的长期问题有关，值得我投入注意力”。</p></div><div class="comp-card"><span class="comp-label">03</span><strong class="comp-title">提供真实的个人上下文</strong><p>包括研究领域、当前问题、长期兴趣、已读材料、知识盲区和时间预算。关键不只是提示词，更是 AI 是否真的有据可依。</p></div><div class="comp-card"><span class="comp-label">04</span><strong class="comp-title">分别推荐三类内容</strong><p>一条新闻、一篇论文、一项艺术或设计类内容。第三条应与此前讨论没有直接关系，但存在间接联系。</p></div><div class="comp-card"><span class="comp-label">05</span><strong class="comp-title">解释“为什么是我”</strong><p>每条推荐都要回答它与你有什么关系、应该读什么、如何进入，而不是只给标题和泛泛简介。</p></div></div>
 <p>这不是“AI 猜你喜欢”，而是“重要问题定方向，个人上下文定相关性，跨领域内容保留偶然性”。</p>
 <h3>三条内容，各自承担不同任务</h3>
 <div class="table-wrap"><table><thead><tr><th>类型</th><th>选择标准</th><th>必须解释</th><th>避免的陷阱</th></tr></thead><tbody><tr><td>一条新闻</td><td>会改变当前问题的背景、变量或判断条件</td><td>为什么值得关注，而非为什么热门</td><td>情绪热点、反转标题、未经核实的日期</td></tr><tr><td>一篇论文</td><td>与重要问题直接相关，可略高于当前理解水平</td><td>为什么值得读、先读哪里、需要补什么背景</td><td>编造题名或 DOI、把摘要当全文</td></tr><tr><td>一项跨领域作品</td><td>艺术、设计、游戏、文学、历史等间接相关材料</td><td>间接联系是什么、体验时留意什么细节</td><td>用“拓展思维”掩盖牵强联系</td></tr></tbody></table></div>
 <h3>三个筛选原则</h3>
-<ul><li><strong>让了解你的 AI 做过滤器。</strong>目标是“对我重要”，而不是“让我继续刷”。但个人上下文也可能强化偏好，所以还需要雨白的方法纠偏。</li><li><strong>优先经典，不机械追新。</strong>少楠借用林迪效应，倾向经过时间检验的内容。新闻当然需要时效性；重要的新论文也不必被排除。</li><li><strong>刻意提高离散度。</strong>跨领域条目不是装饰，它负责把熟悉问题放进新的结构、材料或隐喻里。</li></ul>
+<div class="cards"><div class="comp-card"><span class="comp-label">FILTER</span><strong class="comp-title">让了解你的 AI 做过滤器</strong><p>目标是“对我重要”，而不是“让我继续刷”。但个人上下文也可能强化偏好，所以还需要雨白的方法纠偏。</p></div><div class="comp-card"><span class="comp-label">CLASSICS</span><strong class="comp-title">优先经典，不机械追新</strong><p>少楠借用林迪效应，倾向经过时间检验的内容。新闻当然需要时效性；重要的新论文也不必被排除。</p></div><div class="comp-card"><span class="comp-label">DIVERGENCE</span><strong class="comp-title">刻意提高离散度</strong><p>跨领域条目不是装饰，它负责把熟悉问题放进新的结构、材料或隐喻里。</p></div></div>
 <h3>节目中的两个跨领域例子</h3>
-<p><strong>伊势神宫“式年迁宫”</strong>：每二十年按原样重建正殿，旧殿随后拆除。它可能启发你思考传承、复制、更新与“什么保持不变”。</p>
-<p><strong>游戏《Passage》</strong>：杰森·罗勒的作品，用极短流程让人经历一生。它未必立刻服务工作，却可能在未来改变你理解时间、选择或产品的方式。</p>
+<div class="cards"><div class="comp-card"><span class="comp-label">EXAMPLE</span><strong class="comp-title">伊势神宫“式年迁宫”</strong><p>每二十年按原样重建正殿，旧殿随后拆除。它可能启发你思考传承、复制、更新与“什么保持不变”。</p></div><div class="comp-card"><span class="comp-label">EXAMPLE</span><strong class="comp-title">游戏《Passage》</strong><p>杰森·罗勒的作品，用极短流程让人经历一生。它未必立刻服务工作，却可能在未来改变你理解时间、选择或产品的方式。</p></div></div>
 <blockquote><p>每周不是多读三条，而是少被一百条无关紧要的信息牵着走。</p></blockquote>
-<p>默认输出：一个值得优先检验的问题，加三条核心推荐。最后只选一个本周行动，不继续附加大串延伸阅读。</p>
+<aside class="callout"><span class="callout-label">默认输出</span><p>一个值得优先检验的问题，加三条核心推荐。最后只选一个本周行动，不继续附加大串延伸阅读。</p></aside>
 <p>复制轻量版提示词</p>
 <h2 id="sec-3">雨白：用异见补全知识版图</h2>
 <p>根据 AI 对自己的了解，寻找那些与自己观点相距较远、读起来可能不舒服，却能补全知识版图的社会科学思想者。</p>
 <p>普通推荐寻找“我也会赞同”；雨白的方法寻找“我可能不赞同，但不能轻易忽略”。</p>
 <p>它的目标不是被说服，也不是刻意追求冒犯感，而是发现自己此前没有看见的假设、盲点和解释框架。“让我不舒服”只是一个筛选信号，<strong>不是观点真实或有价值的证明</strong>。</p>
 <h3>一次完整的异见补全，需要四步</h3>
-<ol><li><strong>先还原自己的立场</strong>：提供文章、笔记或研究简介，让 AI 区分核心观点、隐含预设，以及它自己的推测。</li><li><strong>寻找实质性分歧</strong>：优先选择论证可靠、具有代表性的思想者，不为冲突而挑选极端或低质量观点。</li><li><strong>公平复述最强论证</strong>：说明对方究竟挑战了哪个预设，能补全什么视角，同时存在什么局限。不要制造稻草人。</li><li><strong>回到原始材料与证据</strong>：推荐原始论文、著作或具体章节，并提出“什么证据可能促使我修正观点”。</li></ol>
+<div class="flow"><div class="comp-card"><span class="comp-label">01</span><strong class="comp-title">先还原自己的立场</strong><p>提供文章、笔记或研究简介，让 AI 区分核心观点、隐含预设，以及它自己的推测。</p></div><div class="comp-card"><span class="comp-label">02</span><strong class="comp-title">寻找实质性分歧</strong><p>优先选择论证可靠、具有代表性的思想者，不为冲突而挑选极端或低质量观点。</p></div><div class="comp-card"><span class="comp-label">03</span><strong class="comp-title">公平复述最强论证</strong><p>说明对方究竟挑战了哪个预设，能补全什么视角，同时存在什么局限。不要制造稻草人。</p></div><div class="comp-card"><span class="comp-label">04</span><strong class="comp-title">回到原始材料与证据</strong><p>推荐原始论文、著作或具体章节，并提出“什么证据可能促使我修正观点”。</p></div></div>
 <h3>先分清：你们究竟在哪一层不同</h3>
 <div class="table-wrap"><table><thead><tr><th>分歧层级</th><th>真正要检查什么</th><th>合适的追问</th></tr></thead><tbody><tr><td>事实分歧</td><td>数据、定义、样本、研究结论是否一致</td><td>哪一项可核验事实会改变判断？</td></tr><tr><td>解释框架分歧</td><td>相同事实为何被不同因果机制或理论解释</td><td>对方看见了哪个被忽略的变量或机制？</td></tr><tr><td>价值判断分歧</td><td>对公平、自由、效率、幸福等目标的排序不同</td><td>分歧是否来自目标不同，而非谁掌握了更多事实？</td></tr></tbody></table></div>
 <h2 id="sec-4">为什么必须组合使用</h2>
@@ -228,16 +248,11 @@ footer a{color:var(--muted)}
 补充材料：</code></pre></div>
 <h2 id="sec-6">把它变成一个简单节奏</h2>
 <p>不要每次从空白对话开始，也不要让 AI 一口气生成几十条。固定频率、持续反馈、限制数量，方法才会逐渐成为自己的过滤系统。</p>
-<ol><li><strong>第一次：填写个人上下文</strong>：领域与当前问题最重要；做异见补全时，再补充代表自身立场的文章或笔记。</li><li><strong>每周：运行“每周三条”</strong>：解决“现在最该关注什么”。读完一条就反馈哪里有用、哪里无用、哪里没看懂。</li><li><strong>每月：运行一次“异见体检”</strong>：解决“判断是否越来越封闭”。形成重要观点或重大决策前，也可以额外执行。</li><li><strong>每次：核验原文与链接</strong>：尤其是论文题名、作者、DOI、新闻日期和直接引语。AI 没读过全文时，不应声称读过。</li><li><strong>最后：只选择一个行动</strong>：明确读哪一篇、看哪一章、花多少时间。其余内容不因为被推荐就变成任务。</li></ol>
+<div class="flow"><div class="comp-card"><span class="comp-label">01</span><strong class="comp-title">第一次：填写个人上下文</strong><p>领域与当前问题最重要；做异见补全时，再补充代表自身立场的文章或笔记。</p></div><div class="comp-card"><span class="comp-label">02</span><strong class="comp-title">每周：运行“每周三条”</strong><p>解决“现在最该关注什么”。读完一条就反馈哪里有用、哪里无用、哪里没看懂。</p></div><div class="comp-card"><span class="comp-label">03</span><strong class="comp-title">每月：运行一次“异见体检”</strong><p>解决“判断是否越来越封闭”。形成重要观点或重大决策前，也可以额外执行。</p></div><div class="comp-card"><span class="comp-label">04</span><strong class="comp-title">每次：核验原文与链接</strong><p>尤其是论文题名、作者、DOI、新闻日期和直接引语。AI 没读过全文时，不应声称读过。</p></div><div class="comp-card"><span class="comp-label">05</span><strong class="comp-title">最后：只选择一个行动</strong><p>明确读哪一篇、看哪一章、花多少时间。其余内容不因为被推荐就变成任务。</p></div></div>
 <h3>交付前的质量红线</h3>
-<ul><li><strong>真实存在</strong>：新闻、论文、书籍和作品的标题、作者、年份与链接均已核验。</li><li><strong>与我有关</strong>：每条都解释了“为什么适合这个用户”，而不是只有泛泛简介。</li><li><strong>功能互补</strong>：新闻提供变量，论文提供深度，跨领域作品提供新结构，不是三条同温层内容。</li><li><strong>异见公平</strong>：对方观点被准确复述，分歧层级明确，局限与修正条件同时存在。</li><li><strong>阅读可执行</strong>：总量符合时间预算，最后只保留一个本周优先行动。</li></ul>
+<div class="cards"><div class="comp-card"><span class="comp-label">VERIFIED</span><strong class="comp-title">真实存在</strong><p>新闻、论文、书籍和作品的标题、作者、年份与链接均已核验。</p></div><div class="comp-card"><span class="comp-label">RELEVANT</span><strong class="comp-title">与我有关</strong><p>每条都解释了“为什么适合这个用户”，而不是只有泛泛简介。</p></div><div class="comp-card"><span class="comp-label">COMPLEMENTARY</span><strong class="comp-title">功能互补</strong><p>新闻提供变量，论文提供深度，跨领域作品提供新结构，不是三条同温层内容。</p></div><div class="comp-card"><span class="comp-label">FAIR</span><strong class="comp-title">异见公平</strong><p>对方观点被准确复述，分歧层级明确，局限与修正条件同时存在。</p></div><div class="comp-card"><span class="comp-label">ACTIONABLE</span><strong class="comp-title">阅读可执行</strong><p>总量符合时间预算，最后只保留一个本周优先行动。</p></div></div>
 <h3>两个常见误区</h3>
-<p><strong>“AI 很懂我，所以推荐一定更适合我。”</strong></p>
-<p>个性化既可能提高相关性，也可能加强确认偏误。不要只看推荐是否让你满意，要定期检查它是否反复给出相同方向，并用异见补全引入真正不同的解释。</p>
-<p><strong>“让我不舒服的内容，才最值得读。”</strong></p>
-<p>不适感可能来自被挑战，也可能来自事实错误、逻辑粗糙或价值观冒犯。筛选标准始终是论证质量、代表性和互补性，而不是情绪强度。</p>
-<p><strong>“有了 AI，就可以直接接受它列出的论文。”</strong></p>
-<p>论文题名、作者、DOI、链接和引语都需要独立核验。只能访问摘要时，就把判断限制在摘要支持的范围；无法核验时，明确标注或更换候选。</p>
+<div class="cards"><div class="comp-card"><span class="comp-label">误区</span><strong class="comp-title">“AI 很懂我，所以推荐一定更适合我。”</strong><p>个性化既可能提高相关性，也可能加强确认偏误。不要只看推荐是否让你满意，要定期检查它是否反复给出相同方向，并用异见补全引入真正不同的解释。</p></div><div class="comp-card"><span class="comp-label">误区</span><strong class="comp-title">“让我不舒服的内容，才最值得读。”</strong><p>不适感可能来自被挑战，也可能来自事实错误、逻辑粗糙或价值观冒犯。筛选标准始终是论证质量、代表性和互补性，而不是情绪强度。</p></div><div class="comp-card"><span class="comp-label">误区</span><strong class="comp-title">“有了 AI，就可以直接接受它列出的论文。”</strong><p>论文题名、作者、DOI、链接和引语都需要独立核验。只能访问摘要时，就把判断限制在摘要支持的范围；无法核验时，明确标注或更换候选。</p></div></div>
 <blockquote><p>少楠法负责“相关性”，雨白法负责“开放性”；出处核验负责让两者不滑向幻觉。</p></blockquote>
 <p>如果只保留一个动作：先填写个人上下文，运行一次轻量版，然后从三条里只读一条。</p>
 <p>先填写个人上下文</p>

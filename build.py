@@ -256,6 +256,53 @@ def md_to_html(md):
         if not stripped:
             i += 1
             continue
+        dm = re.match(r"^:::(layers|cards|flow|callout)\s*(.*)$", stripped)
+        if dm:
+            kind, arg = dm.group(1), dm.group(2).strip()
+            i += 1
+            buf = []
+            while i < n and lines[i].strip() != ":::":
+                if lines[i].strip():
+                    buf.append(lines[i].strip())
+                i += 1
+            i += 1  # 跳过结束 :::
+            if kind == "callout":
+                label = f'<span class="callout-label">{esc(arg)}</span>' if arg else ""
+                inner = "".join(f"<p>{_inline(b)}</p>" for b in buf)
+                out.append(f'<aside class="callout">{label}{inner}</aside>')
+            else:
+                items = []
+                for b in buf:
+                    parts = [x.strip() for x in b.split("|")]
+                    if len(parts) >= 3:
+                        items.append((parts[0], parts[1], "|".join(parts[2:])))
+                    elif len(parts) == 2:
+                        items.append(("", parts[0], parts[1]))
+                    else:
+                        items.append(("", parts[0], ""))
+                if kind == "layers":
+                    total = len(items)
+                    rows = []
+                    for idx, (title, label, desc) in enumerate(items):
+                        inset = (total - 1 - idx) * 6
+                        rows.append(
+                            f'<div class="layer" style="margin-inline:{inset}%">'
+                            f'<span class="comp-label">{esc(label)}</span>'
+                            f'<strong class="comp-title">{_inline(title)}</strong>'
+                            f'<p>{_inline(desc)}</p></div>'
+                        )
+                    out.append('<div class="layers">' + "".join(rows) + "</div>")
+                else:
+                    rows = []
+                    for title, label, desc in items:
+                        rows.append(
+                            '<div class="comp-card">'
+                            f'<span class="comp-label">{esc(label)}</span>'
+                            f'<strong class="comp-title">{_inline(title)}</strong>'
+                            f'<p>{_inline(desc)}</p></div>'
+                        )
+                    out.append(f'<div class="{kind}">' + "".join(rows) + "</div>")
+            continue
         if stripped.startswith("```"):
             buf = []
             i += 1
@@ -322,7 +369,9 @@ def md_to_html(md):
             while i < n and re.match(r"^[-*]\s+", lines[i].strip()):
                 items.append(re.sub(r"^[-*]\s+", "", lines[i].strip()))
                 i += 1
-            out.append("<ul>" + "".join(f"<li>{_inline(x)}</li>" for x in items) + "</ul>")
+            lead = all(x.startswith("**") for x in items) and len(items) >= 2
+            cls = ' class="lead-list"' if lead else ""
+            out.append(f"<ul{cls}>" + "".join(f"<li>{_inline(x)}</li>" for x in items) + "</ul>")
             continue
         if re.match(r"^\d+[.、)]\s+", stripped):
             items = []
@@ -417,6 +466,30 @@ article thead th{font-weight:700;border-bottom:1px solid var(--border);white-spa
 #to-top.show{opacity:1;pointer-events:auto}
 footer{margin-top:72px;padding-top:24px;border-top:1px solid var(--border);color:var(--muted);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 footer a{color:var(--muted)}
+
+.layers{margin:2.2em 0;display:flex;flex-direction:column;gap:10px}
+.layer{border:1px solid var(--border);border-radius:16px;padding:20px 24px;background:var(--surface);text-align:center;box-shadow:0 10px 28px rgba(0,0,0,.05)}
+.layer p{margin:6px 0 0;color:var(--muted);font-size:15.5px;line-height:1.7}
+.comp-label{display:block;font-size:11.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.comp-title{font-family:"Songti SC","STSong","Noto Serif SC",Georgia,serif;font-size:21px;font-weight:700}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:2em 0}
+.comp-card{border:1px solid var(--border);border-radius:16px;padding:20px 22px;background:var(--surface)}
+.comp-card p{margin:8px 0 0;color:var(--muted);font-size:15.5px;line-height:1.75}
+.flow{display:flex;flex-direction:column;margin:2em 0}
+.flow .comp-card{position:relative}
+.flow .comp-card:not(:last-child){margin-bottom:34px}
+.flow .comp-card:not(:last-child)::after{content:"↓";position:absolute;left:50%;bottom:-30px;transform:translateX(-50%);color:var(--accent);font-size:18px}
+.callout-label{display:block;font-size:12px;letter-spacing:.22em;color:var(--accent);margin-bottom:8px;font-weight:700}
+.callout p{margin:0 0 .7em}
+.callout p:last-child{margin-bottom:0}
+article ul.lead-list{padding-left:0}
+article ul.lead-list li{padding:14px 2px;border-bottom:1px dotted var(--border);margin:0}
+article ul.lead-list li:first-child{border-top:1px solid var(--border)}
+article ul.lead-list li::before{display:none}
+article ol{list-style:none;padding-left:0;counter-reset:step}
+article ol li{counter-increment:step;position:relative;padding-left:46px;margin:1em 0}
+article ol li::before{content:counter(step);position:absolute;left:0;top:.18em;width:30px;height:30px;border:1px solid var(--accent);color:var(--accent);border-radius:50%;display:grid;place-items:center;font-family:Georgia,serif;font-style:italic;font-size:14px}
+@media(max-width:680px){.cards{grid-template-columns:1fr}.layer{padding:16px 14px}}
 @media(max-width:680px){main{padding-top:44px}#toc-panel ol{grid-template-columns:1fr}article{font-size:17px}.top-title{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 """

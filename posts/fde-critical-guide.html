@@ -76,6 +76,30 @@ article thead th{font-weight:700;border-bottom:1px solid var(--border);white-spa
 #to-top.show{opacity:1;pointer-events:auto}
 footer{margin-top:72px;padding-top:24px;border-top:1px solid var(--border);color:var(--muted);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 footer a{color:var(--muted)}
+
+.layers{margin:2.2em 0;display:flex;flex-direction:column;gap:10px}
+.layer{border:1px solid var(--border);border-radius:16px;padding:20px 24px;background:var(--surface);text-align:center;box-shadow:0 10px 28px rgba(0,0,0,.05)}
+.layer p{margin:6px 0 0;color:var(--muted);font-size:15.5px;line-height:1.7}
+.comp-label{display:block;font-size:11.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.comp-title{font-family:"Songti SC","STSong","Noto Serif SC",Georgia,serif;font-size:21px;font-weight:700}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:2em 0}
+.comp-card{border:1px solid var(--border);border-radius:16px;padding:20px 22px;background:var(--surface)}
+.comp-card p{margin:8px 0 0;color:var(--muted);font-size:15.5px;line-height:1.75}
+.flow{display:flex;flex-direction:column;margin:2em 0}
+.flow .comp-card{position:relative}
+.flow .comp-card:not(:last-child){margin-bottom:34px}
+.flow .comp-card:not(:last-child)::after{content:"↓";position:absolute;left:50%;bottom:-30px;transform:translateX(-50%);color:var(--accent);font-size:18px}
+.callout-label{display:block;font-size:12px;letter-spacing:.22em;color:var(--accent);margin-bottom:8px;font-weight:700}
+.callout p{margin:0 0 .7em}
+.callout p:last-child{margin-bottom:0}
+article ul.lead-list{padding-left:0}
+article ul.lead-list li{padding:14px 2px;border-bottom:1px dotted var(--border);margin:0}
+article ul.lead-list li:first-child{border-top:1px solid var(--border)}
+article ul.lead-list li::before{display:none}
+article ol{list-style:none;padding-left:0;counter-reset:step}
+article ol li{counter-increment:step;position:relative;padding-left:46px;margin:1em 0}
+article ol li::before{content:counter(step);position:absolute;left:0;top:.18em;width:30px;height:30px;border:1px solid var(--accent);color:var(--accent);border-radius:50%;display:grid;place-items:center;font-family:Georgia,serif;font-style:italic;font-size:14px}
+@media(max-width:680px){.cards{grid-template-columns:1fr}.layer{padding:16px 14px}}
 @media(max-width:680px){main{padding-top:44px}#toc-panel ol{grid-template-columns:1fr}article{font-size:17px}.top-title{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -125,53 +149,14 @@ footer a{color:var(--muted)}
 <blockquote><p>客户价值 = 正确问题 × 真实数据 × 工程部署 × 组织采纳 × 持续度量</p></blockquote>
 <p>这是本导读对作者主线的重构，不是经验证的数学模型。“相乘”只表达短板的破坏性，不代表原书证明了各项之间存在这种定量关系。</p>
 <h3>FDE 与相邻角色，差别到底在哪</h3>
-<p><strong>售前</strong></p>
-<p>售前让客户相信“这事能成”，目标是赢单；<strong>FDE 让这事真的成</strong>，签约后才进入深水区，作品是生产系统。</p>
-<p><strong>驻场外包</strong></p>
-<p>外包按工时、人天收钱，从零现写，人走系统停；<strong>FDE 带产品底座、按结果验收、完成知识转移后撤场。</strong></p>
-<p><strong>咨询顾问</strong></p>
-<p>顾问交付建议，通常不对执行结果负责；FDE 对系统最终运转负责，终点是<strong>客户团队能独立使用</strong>。</p>
-<p><strong>产品工程师</strong></p>
-<p>平台工程师追求“一种能力，服务多个客户”；FDE 追求“<strong>一个客户，调动多种能力</strong>”，先彻底解决眼前问题。</p>
-<p><strong>实施 / 客户成功</strong></p>
-<p>实施偏向验收单，客户成功偏向续费；FDE 同时承担生产代码、业务结果与<strong>现场学习反哺产品</strong>的双重职责。</p>
+<div class="cards"><div class="comp-card"><span class="comp-label">ROLE</span><strong class="comp-title">售前</strong><p>售前让客户相信“这事能成”，目标是赢单；<strong>FDE 让这事真的成</strong>，签约后才进入深水区，作品是生产系统。</p></div><div class="comp-card"><span class="comp-label">ROLE</span><strong class="comp-title">驻场外包</strong><p>外包按工时、人天收钱，从零现写，人走系统停；<strong>FDE 带产品底座、按结果验收、完成知识转移后撤场。</strong></p></div><div class="comp-card"><span class="comp-label">ROLE</span><strong class="comp-title">咨询顾问</strong><p>顾问交付建议，通常不对执行结果负责；FDE 对系统最终运转负责，终点是<strong>客户团队能独立使用</strong>。</p></div><div class="comp-card"><span class="comp-label">ROLE</span><strong class="comp-title">产品工程师</strong><p>平台工程师追求“一种能力，服务多个客户”；FDE 追求“<strong>一个客户，调动多种能力</strong>”，先彻底解决眼前问题。</p></div><div class="comp-card"><span class="comp-label">ROLE</span><strong class="comp-title">实施 / 客户成功</strong><p>实施偏向验收单，客户成功偏向续费；FDE 同时承担生产代码、业务结果与<strong>现场学习反哺产品</strong>的双重职责。</p></div></div>
 <p><strong>官方定义：</strong>驻扎在客户现场，填补“产品能做的事”与“客户需要的事”之间鸿沟的工程师。“驻扎”指工作语境嵌入客户，不一定天天坐办公室。原书 p.11–13</p>
 <p><strong>02 / 全书地图</strong></p>
 <h2 id="sec-3">第 2—7 章，就是一次完整交付的六个阶段</h2>
 <p>先按作者自己的结构还原：第 1 章回答“为什么”，第 2—7 章回答“怎么做”，第 8 章用案例回收前文概念。请注意，这是一张方法地图，不是一张已被对照验证的作战地图。</p>
-<ol><li>第 2 章</li></ol>
-<h3>解决正确的问题</h3>
-<p>这个痛点具体吗、值钱吗、可行吗？拒绝无限期、无指标、无裁判的概念验证。</p>
-<p>交付物：问题与方案契合（PSF）+ 最小可行部署（MVD）</p>
-<ol><li>第 3 章</li></ol>
-<h3>赢得客户</h3>
-<p>选哪个灯塔客户？如何获取信任、通过采购与安全审查，并按稀缺产能排期？</p>
-<p>交付物：灯塔客户 + 可验证的提案 + 合同</p>
-<ol><li>第 4 章</li></ol>
-<h3>激活部署</h3>
-<p>系统上线之后，怎样让用户愿意用、信得过、形成习惯？怎样处理集成与组织阻力？</p>
-<p>交付物：稳定使用行为 + 业务评估体系</p>
-<ol><li>第 5 章</li></ol>
-<h3>守住续约</h3>
-<p>如何防止价值蒸发、支持者离场、质量漂移、成本反噬与供应商锁定反感？</p>
-<p>交付物：客户健康分 + 季度价值证明 + 续约</p>
-<ol><li>第 6 章</li></ol>
-<h3>扩大收入</h3>
-<p>免费验证如何转付费？怎样按结果计价，并从一个部门扩到组织的核心流程？</p>
-<p>交付物：付费转化 + 存量扩张 + 价值度量系统</p>
-<ol><li>第 7 章</li></ol>
-<h3>规模化复制</h3>
-<p>怎样把一次成功变成下一次的起点，而不是永远依赖英雄工程师？</p>
-<p>交付物：手册、组件、平台三级资产</p>
+<div class="flow"><div class="comp-card"><span class="comp-label">第 2 章</span><strong class="comp-title">解决正确的问题</strong><p>这个痛点具体吗、值钱吗、可行吗？拒绝无限期、无指标、无裁判的概念验证。交付物：问题与方案契合（PSF）+ 最小可行部署（MVD）</p></div><div class="comp-card"><span class="comp-label">第 3 章</span><strong class="comp-title">赢得客户</strong><p>选哪个灯塔客户？如何获取信任、通过采购与安全审查，并按稀缺产能排期？交付物：灯塔客户 + 可验证的提案 + 合同</p></div><div class="comp-card"><span class="comp-label">第 4 章</span><strong class="comp-title">激活部署</strong><p>系统上线之后，怎样让用户愿意用、信得过、形成习惯？怎样处理集成与组织阻力？交付物：稳定使用行为 + 业务评估体系</p></div><div class="comp-card"><span class="comp-label">第 5 章</span><strong class="comp-title">守住续约</strong><p>如何防止价值蒸发、支持者离场、质量漂移、成本反噬与供应商锁定反感？交付物：客户健康分 + 季度价值证明 + 续约</p></div><div class="comp-card"><span class="comp-label">第 6 章</span><strong class="comp-title">扩大收入</strong><p>免费验证如何转付费？怎样按结果计价，并从一个部门扩到组织的核心流程？交付物：付费转化 + 存量扩张 + 价值度量系统</p></div><div class="comp-card"><span class="comp-label">第 7 章</span><strong class="comp-title">规模化复制</strong><p>怎样把一次成功变成下一次的起点，而不是永远依赖英雄工程师？交付物：手册、组件、平台三级资产</p></div></div>
 <h3>贯穿六阶段的四条底座</h3>
-<h3>平台底座</h3>
-<p>带着可复用能力进场，而不是每单从零开发。没有平台，先补组件。</p>
-<h3>评估体系</h3>
-<p>把业务专家“什么叫好”的隐性判断，变成可持续运行的质量标准；它同时也是按结果计费的地基。</p>
-<h3>价值度量</h3>
-<p>从第一天采集基线，用客户认可的 3—5 个指标连接交付、续约、扩容和产品决策。</p>
-<h3>知识转移</h3>
-<p>让客户会用人、会培训、会独立扩展。健康的交付以“客户不再依赖你”为终点。</p>
+<div class="cards"><div class="comp-card"><span class="comp-label">FOUNDATION</span><strong class="comp-title">平台底座</strong><p>带着可复用能力进场，而不是每单从零开发。没有平台，先补组件。</p></div><div class="comp-card"><span class="comp-label">FOUNDATION</span><strong class="comp-title">评估体系</strong><p>把业务专家“什么叫好”的隐性判断，变成可持续运行的质量标准；它同时也是按结果计费的地基。</p></div><div class="comp-card"><span class="comp-label">FOUNDATION</span><strong class="comp-title">价值度量</strong><p>从第一天采集基线，用客户认可的 3—5 个指标连接交付、续约、扩容和产品决策。</p></div><div class="comp-card"><span class="comp-label">FOUNDATION</span><strong class="comp-title">知识转移</strong><p>让客户会用人、会培训、会独立扩展。健康的交付以“客户不再依赖你”为终点。</p></div></div>
 <blockquote><p>现场发现 → 小步验证 → 组织采纳 → 价值证明 → 续约扩张 → 资产沉淀 → 下一次更快</p></blockquote>
 <p><strong>03 / 批判性总评</strong></p>
 <h2 id="sec-4">先拆掉一条过快的推理：好故事，不等于好方法已被证明</h2>
@@ -248,9 +233,7 @@ footer a{color:var(--muted)}
 <p>核心问题：写第一行代码之前，怎样确认这个问题值得做、能够做，并且能在真实业务里证明价值？</p>
 <p>2.1 概念验证坟墓 · 2.2 PSF 问题与方案契合 · 2.3 拒绝昂贵验证 · 2.4 痛点是第一原动力 · 2.5 最小可行部署 · 2.6 是否迁就旧环境 · 2.7 行胜于言的调研</p>
 <h4>PSF：一个机会必须连过三关</h4>
-<ol><li><strong>痛点检验：</strong>是不是某个具体人的具体痛？“提升客服效率”只是方向；“主管每周一花三小时从四个系统汇总升级工单”才是痛点。优先解决 CEO 最关心的五个问题之一。</li></ol>
-<ol><li><strong>经济性检验：</strong>每周消耗多少人时、错误一次赔多少、释放的人力能去做什么？真痛不等于值钱，算不清价值就活不过预算季。</li></ol>
-<ol><li><strong>可行性检验：</strong>数据在哪、质量如何、准确率门槛多高？90% 加人工复核可能比追求 99% 更合理。先建真实“考题”，再迭代模型。</li></ol>
+<div class="flow"><div class="comp-card"><span class="comp-label">GATE 1</span><strong class="comp-title">痛点检验</strong><p>是不是某个具体人的具体痛？“提升客服效率”只是方向；“主管每周一花三小时从四个系统汇总升级工单”才是痛点。优先解决 CEO 最关心的五个问题之一。</p></div><div class="comp-card"><span class="comp-label">GATE 2</span><strong class="comp-title">经济性检验</strong><p>每周消耗多少人时、错误一次赔多少、释放的人力能去做什么？真痛不等于值钱，算不清价值就活不过预算季。</p></div><div class="comp-card"><span class="comp-label">GATE 3</span><strong class="comp-title">可行性检验</strong><p>数据在哪、质量如何、准确率门槛多高？90% 加人工复核可能比追求 99% 更合理。先建真实“考题”，再迭代模型。</p></div></div>
 <h4>拒绝概念验证坟墓：三道防线</h4>
 <ul><li><strong>毕业标准前置：</strong>启动时写清多少周、用什么指标、达到什么数值后转付费；达不到就体面散伙。传统 PoC 的死因是“无限期、无指标、无裁判”。</li></ul>
 <ul><li><strong>三类高危信号：</strong>没有明确业务负责人（无主之地）；拒绝提供真实数据（只许看、不给碰）；第一次就要覆盖全公司（宇宙级需求）。出现两个以上就应高度警惕。</li></ul>
@@ -278,11 +261,7 @@ footer a{color:var(--muted)}
 <ul><li><strong>把交付变成客户的社交货币。</strong>给客户支持者准备一个具体数字、一个具体的人、一个具体反差，浓缩成一页纸、三张图、30 秒能讲完的版本。最理想的状态是客户“以用你为荣”。</li></ul>
 <ul><li><strong>内容追求专业信任的预售。</strong>写战壕里的真问题与失败，不写展台话术；公开方法论，争取行业定义权；让客户的内部支持者成为案例英雄。开源组件与工程师社区则触达拥有技术否决权的人。</li></ul>
 <h4>进场尽调：必须画出的五张地图</h4>
-<ol><li><strong>数据地图：</strong>有哪些数据、归谁、质量与权限如何；更重要的是，哪一份真正被员工信任。</li></ol>
-<ol><li><strong>流程地图：</strong>实际流程、例外与变通；标记最耗时、出错代价最大、情绪最激烈的点位。</li></ol>
-<ol><li><strong>组织地图：</strong>谁发起、买单、使用、否决；找到职位不高却人人求助的“知识枢纽”。</li></ol>
-<ol><li><strong>系统地图：</strong>接口、安全边界与变更流程；先问清客户发布一个版本究竟要多久。</li></ol>
-<ol><li><strong>政治地图：</strong>项目动了谁的奶酪、谁可能显得多余；提前为受损者设计新位置，而不是制造地下反对者。</li></ol>
+<div class="cards"><div class="comp-card"><span class="comp-label">MAP 1</span><strong class="comp-title">数据地图</strong><p>有哪些数据、归谁、质量与权限如何；更重要的是，哪一份真正被员工信任。</p></div><div class="comp-card"><span class="comp-label">MAP 2</span><strong class="comp-title">流程地图</strong><p>实际流程、例外与变通；标记最耗时、出错代价最大、情绪最激烈的点位。</p></div><div class="comp-card"><span class="comp-label">MAP 3</span><strong class="comp-title">组织地图</strong><p>谁发起、买单、使用、否决；找到职位不高却人人求助的“知识枢纽”。</p></div><div class="comp-card"><span class="comp-label">MAP 4</span><strong class="comp-title">系统地图</strong><p>接口、安全边界与变更流程；先问清客户发布一个版本究竟要多久。</p></div><div class="comp-card"><span class="comp-label">MAP 5</span><strong class="comp-title">政治地图</strong><p>项目动了谁的奶酪、谁可能显得多余；提前为受损者设计新位置，而不是制造地下反对者。</p></div></div>
 <h4>成交、排期与提案</h4>
 <p>采购、法务、安全不是项目外的阻碍，而是交付的一部分：给采购分阶段报价与结果承诺；把数据处理协议产品化；用预答安全白皮书覆盖常见问卷。生态上可借云厂商、咨询与集成商、客户自己的客户三类伙伴放大触达。</p>
 <p>排期不能只按合同额，要按<strong>灯塔价值 × 学习价值</strong>。等待期也应产品化：提前给数据清单、组织预热与远程诊断；永不承诺超越产能的并行。提案采用倒金字塔：先说业务结果，再写验证路径，然后讲交付方法，最后主动写风险与退出机制。PoC 方案必须同时写清毕业与散伙两种后续。</p>
@@ -333,9 +312,7 @@ footer a{color:var(--muted)}
 <ol><li><strong>成本反噬：</strong>用量增长后模型与运维成本失控，节省下来的人力被账单吃掉。</li></ol>
 <ol><li><strong>供应商戒断：</strong>客户担心自己越来越离不开供应商，主动收回控制权；若交付只制造依赖，续约反而更脆弱。</li></ol>
 <h4>三层度量：行为、健康与财务相互印证</h4>
-<ul><li><strong>使用行为：</strong>目标用户是否激活、核心动作是否高频、使用是否深入真实流程，而非只看登录次数。</li></ul>
-<ul><li><strong>客户健康分：</strong>把使用、价值、关系、商业四类信号合成可持续追踪的预警系统。</li></ul>
-<ul><li><strong>净收入留存（NRR）：</strong>观察同一批客户考虑续约、流失、扩缩容后的收入变化。书中以 100% 为及格线、120% 为优秀参考，但不能脱离客单价和交付成本单独崇拜。</li></ul>
+<div class="layers"><div class="layer" style="margin-inline:12%"><span class="comp-label">财务层</span><strong class="comp-title">净收入留存（NRR）</strong><p>观察同一批客户考虑续约、流失、扩缩容后的收入变化。书中以 100% 为及格线、120% 为优秀参考，但不能脱离客单价和交付成本单独崇拜。</p></div><div class="layer" style="margin-inline:6%"><span class="comp-label">健康层</span><strong class="comp-title">客户健康分</strong><p>把使用、价值、关系、商业四类信号合成可持续追踪的预警系统。</p></div><div class="layer" style="margin-inline:0%"><span class="comp-label">行为层</span><strong class="comp-title">使用行为</strong><p>目标用户是否激活、核心动作是否高频、使用是否深入真实流程，而非只看登录次数。</p></div></div>
 <h4>可靠性四道工事</h4>
 <ol><li><strong>可见的 SLA：</strong>把可用性、响应时间和恢复目标变成客户看得见的状态与承诺，而不是出事后才解释。</li></ol>
 <ol><li><strong>概率性输出的护栏：</strong>对高风险动作设置校验、权限、回退、引用来源和人工复核；不能用传统确定性软件的假设管理模型。</li></ol>
@@ -369,14 +346,7 @@ footer a{color:var(--muted)}
 <ul><li><strong>提前埋价值锚点：</strong>从第一天记录基线、节省时间和业务改善，让价格与已证实的价值对话，而不是与竞品折扣对话。</li></ul>
 <ul><li><strong>不转正也有体面出口：</strong>失败时按约定结束、归还数据、交付复盘和后续建议。可信的退出机制会降低下一次合作的心理门槛。</li></ul>
 <h4>四级计价：收费单位逐步靠近价值单位</h4>
-<p><strong>① 按用量</strong></p>
-<p>按账号、调用量、算力或数据量收费。易理解、易启动，但客户可能为了省费用而少用最有效的功能。</p>
-<p><strong>② 按任务</strong></p>
-<p>按完成的工单、报告、调查或处理单收费。比用量更接近劳动替代，需要定义“完成”和质量门槛。</p>
-<p><strong>③ 按结果</strong></p>
-<p>按解决率、节省工时、转化率或启用范围等验收结果收费。双方必须共享测量与外部因素影响。</p>
-<p><strong>④ 按价值分成</strong></p>
-<p>从新增收入或实际节省中分成，利益绑定最强，但归因、审计、账期和争议处理也最复杂。</p>
+<div class="layers"><div class="layer" style="margin-inline:18%"><span class="comp-label">④ VALUE</span><strong class="comp-title">按价值分成</strong><p>从新增收入或实际节省中分成，利益绑定最强，但归因、审计、账期和争议处理也最复杂。</p></div><div class="layer" style="margin-inline:12%"><span class="comp-label">③ OUTCOME</span><strong class="comp-title">按结果</strong><p>按解决率、节省工时、转化率或启用范围等验收结果收费。双方必须共享测量与外部因素影响。</p></div><div class="layer" style="margin-inline:6%"><span class="comp-label">② TASK</span><strong class="comp-title">按任务</strong><p>按完成的工单、报告、调查或处理单收费。比用量更接近劳动替代，需要定义“完成”和质量门槛。</p></div><div class="layer" style="margin-inline:0%"><span class="comp-label">① USAGE</span><strong class="comp-title">按用量</strong><p>按账号、调用量、算力或数据量收费。易理解、易启动，但客户可能为了省费用而少用最有效的功能。</p></div></div>
 <p>档位不是越靠后越高级。计量不清、归因不稳或客户无法接受风险时，低一档但可执行的合同优于高档却永远扯皮的合同。约翰迪尔按实际启用技术的英亩数订阅，是把收费单位放在使用与价值之间的例子。</p>
 <h4>结果合同必须写清五件事</h4>
 <ol><li><strong>指标定义：</strong>“解决”“节省”“准确”分别指什么，是否含人工复核，哪些情况不计。</li></ol>
@@ -402,9 +372,7 @@ footer a{color:var(--muted)}
 <p>核心问题：怎样把一次成功变成下一次的起点，让收入增长不再线性依赖更多精英工程师？</p>
 <p>7.1 三级复制杠杆 · 7.2 失败转资产 · 7.3 三圈传播 · 7.4 产品扩散 · 7.5 客户组织政治 · 7.6 公司内部机制 · 7.7 场景手册 · 7.8 产品化判断 · 7.9 单位经济性</p>
 <h4>三级复制杠杆：先复制认知，再复制能力</h4>
-<ol><li><strong>知识复制：</strong>把访谈、判断、坑点和验收方法写成场景手册与清单，让下一支团队不必重新理解行业。</li></ol>
-<ol><li><strong>组件复制：</strong>把连接器、评估模板、权限方案、监控和部署脚本做成可组合资产，减少重复工程。</li></ol>
-<ol><li><strong>产品复制：</strong>当共性足够稳定，将能力收编进标准平台，由非现场人员也能配置、运维和扩展。</li></ol>
+<div class="layers"><div class="layer" style="margin-inline:12%"><span class="comp-label">LEVEL 3</span><strong class="comp-title">产品复制</strong><p>当共性足够稳定，将能力收编进标准平台，由非现场人员也能配置、运维和扩展。</p></div><div class="layer" style="margin-inline:6%"><span class="comp-label">LEVEL 2</span><strong class="comp-title">组件复制</strong><p>把连接器、评估模板、权限方案、监控和部署脚本做成可组合资产，减少重复工程。</p></div><div class="layer" style="margin-inline:0%"><span class="comp-label">LEVEL 1</span><strong class="comp-title">知识复制</strong><p>把访谈、判断、坑点和验收方法写成场景手册与清单，让下一支团队不必重新理解行业。</p></div></div>
 <p>三者不是一次完成，而是逐单提高复用比例。关键不是文档数量，而是后续项目的周期、成本和定制量是否真的下降。</p>
 <h4>把失败转成组织资产</h4>
 <ul><li><strong>复盘无罪化：</strong>追究隐瞒和重复犯错，而非惩罚诚实暴露问题，否则失败只会被包装成成功。</li></ul>

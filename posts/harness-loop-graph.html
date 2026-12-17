@@ -76,6 +76,30 @@ article thead th{font-weight:700;border-bottom:1px solid var(--border);white-spa
 #to-top.show{opacity:1;pointer-events:auto}
 footer{margin-top:72px;padding-top:24px;border-top:1px solid var(--border);color:var(--muted);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 footer a{color:var(--muted)}
+
+.layers{margin:2.2em 0;display:flex;flex-direction:column;gap:10px}
+.layer{border:1px solid var(--border);border-radius:16px;padding:20px 24px;background:var(--surface);text-align:center;box-shadow:0 10px 28px rgba(0,0,0,.05)}
+.layer p{margin:6px 0 0;color:var(--muted);font-size:15.5px;line-height:1.7}
+.comp-label{display:block;font-size:11.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.comp-title{font-family:"Songti SC","STSong","Noto Serif SC",Georgia,serif;font-size:21px;font-weight:700}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:2em 0}
+.comp-card{border:1px solid var(--border);border-radius:16px;padding:20px 22px;background:var(--surface)}
+.comp-card p{margin:8px 0 0;color:var(--muted);font-size:15.5px;line-height:1.75}
+.flow{display:flex;flex-direction:column;margin:2em 0}
+.flow .comp-card{position:relative}
+.flow .comp-card:not(:last-child){margin-bottom:34px}
+.flow .comp-card:not(:last-child)::after{content:"↓";position:absolute;left:50%;bottom:-30px;transform:translateX(-50%);color:var(--accent);font-size:18px}
+.callout-label{display:block;font-size:12px;letter-spacing:.22em;color:var(--accent);margin-bottom:8px;font-weight:700}
+.callout p{margin:0 0 .7em}
+.callout p:last-child{margin-bottom:0}
+article ul.lead-list{padding-left:0}
+article ul.lead-list li{padding:14px 2px;border-bottom:1px dotted var(--border);margin:0}
+article ul.lead-list li:first-child{border-top:1px solid var(--border)}
+article ul.lead-list li::before{display:none}
+article ol{list-style:none;padding-left:0;counter-reset:step}
+article ol li{counter-increment:step;position:relative;padding-left:46px;margin:1em 0}
+article ol li::before{content:counter(step);position:absolute;left:0;top:.18em;width:30px;height:30px;border:1px solid var(--accent);color:var(--accent);border-radius:50%;display:grid;place-items:center;font-family:Georgia,serif;font-style:italic;font-size:14px}
+@media(max-width:680px){.cards{grid-template-columns:1fr}.layer{padding:16px 14px}}
 @media(max-width:680px){main{padding-top:44px}#toc-panel ol{grid-template-columns:1fr}article{font-size:17px}.top-title{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -117,30 +141,23 @@ footer a{color:var(--muted)}
 <p>再读一遍他的清单：Agent、子 Agent、提示词、上下文、记忆、模式、权限、工具、插件、技能、钩子、MCP。</p>
 <p>这些不是一回事，而是被挤在同一句话里的三层结构。</p>
 <p>所谓“模型周围的一切”由三部分组成，今年，每一部分都有了自己的名字：</p>
-<ul><li><strong>Harness</strong> 是 Agent 工作的空间。</li><li><strong>Loop</strong> 是它持续尝试的时间。</li><li><strong>Graph</strong> 是工作所遵循的路线。</li></ul>
+<ul class="lead-list"><li><strong>Harness</strong> 是 Agent 工作的空间。</li><li><strong>Loop</strong> 是它持续尝试的时间。</li><li><strong>Graph</strong> 是工作所遵循的路线。</li></ul>
 <p>人们常把这三个词当成同义词。它们不是。每一层修复的是一种不同的故障；如果修错了层，你会在本来没问题的部分白白烧掉一周。</p>
 <p>下面给出完整拆解：每层是什么，如何构建，如何嵌套，以及怎样判断你的 Agent 缺了哪一层。</p>
 <p>值得收藏。文末的检查清单，才是你日后会反复回来查看的部分。</p>
 <p><strong>01 / 总览</strong></p>
 <h2 id="sec-2">30 秒速读</h2>
 <p>三层各自管辖一种问题</p>
-<div class="codeblock"><div class="code-head"><span>CODE</span><button class="copy" type="button">复制</button></div><pre><code>HARNESS｜空间｜Agent 能看见、操作和记住什么
-LOOP    ｜时间｜它如何持续尝试，直到拿出证据
-GRAPH   ｜路线｜下一步运行什么，以及由谁运行</code></pre></div>
+<div class="cards"><div class="comp-card"><span class="comp-label">HARNESS</span><strong class="comp-title">Harness · 空间</strong><p>Agent 能看见、操作和记住什么</p></div><div class="comp-card"><span class="comp-label">LOOP</span><strong class="comp-title">Loop · 时间</strong><p>它如何持续尝试，直到拿出证据</p></div><div class="comp-card"><span class="comp-label">GRAPH</span><strong class="comp-title">Graph · 路线</strong><p>下一步运行什么，以及由谁运行</p></div></div>
 <p><strong>它们彼此嵌套。</strong></p>
-<p><strong>Harness｜运行支撑层</strong>承载整个任务图与所有工作条件</p>
-<p><strong>Graph｜任务路线</strong>决定节点之间如何交接</p>
-<p><strong>Loop + Model｜循环与模型</strong>模型在循环中调用工具、接收结果并继续尝试</p>
+<div class="layers"><div class="layer" style="margin-inline:12%"><span class="comp-label">INNER</span><strong class="comp-title">Loop + Model · 循环与模型</strong><p>模型在循环中调用工具、接收结果并继续尝试</p></div><div class="layer" style="margin-inline:6%"><span class="comp-label">ROUTE</span><strong class="comp-title">Graph · 任务路线</strong><p>决定节点之间如何交接</p></div><div class="layer" style="margin-inline:0%"><span class="comp-label">OUTER</span><strong class="comp-title">Harness · 运行支撑层</strong><p>承载整个任务图与所有工作条件</p></div></div>
 <p>模型在 Loop 内运行；Loop 是 Graph 中的一个节点；Graph 在 Harness 内运行。</p>
 <p>每一层回答一个问题：</p>
-<div class="codeblock"><div class="code-head"><span>CODE</span><button class="copy" type="button">复制</button></div><pre><code>它能完成工作吗？        → Harness
-它证明工作完成了吗？    → Loop
-接下来发生什么？        → Graph</code></pre></div>
+<div class="cards"><div class="comp-card"><span class="comp-label">HARNESS</span><strong class="comp-title">它能完成工作吗？</strong><p>先问空间：工具、文件、权限是否齐备</p></div><div class="comp-card"><span class="comp-label">LOOP</span><strong class="comp-title">它证明工作完成了吗？</strong><p>再问证据：检查是否真的通过</p></div><div class="comp-card"><span class="comp-label">GRAPH</span><strong class="comp-title">接下来发生什么？</strong><p>最后问路线：下一步运行什么、由谁运行</p></div></div>
 <p>Agent 失败时，按这个顺序提问。<strong>第一个答案为“否”的地方，就是你的下一项修复。</strong></p>
 <h3>贯穿全文的案例</h3>
 <p>我们让同一项任务贯穿全文，使每个概念都落在真实问题上：</p>
-<div class="codeblock"><div class="code-head"><span>CODE</span><button class="copy" type="button">复制</button></div><pre><code>ISSUE #3107
-“通过 Google 注册的用户，始终收不到密码重置邮件。”</code></pre></div>
+<aside class="callout"><span class="callout-label">ISSUE #3107</span><p>“通过 Google 注册的用户，始终收不到密码重置邮件。”</p></aside>
 <p>一个小团队、一个代码仓库、一个 Agent。观察它在每一层如何出错，又是哪一层把问题修好。</p>
 <p><strong>02 / HARNESS</strong></p>
 <h2 id="sec-3">Harness：Agent 工作的空间</h2>
@@ -173,12 +190,7 @@ done_when:   新测试能在当前代码上复现该缺陷
 <h4>3. 窄工具</h4>
 <p>每增加一个工具，就多一种模型犯错的方式。十个边界清晰的工具，胜过四十个功能重叠的工具。</p>
 <p>每个工具都应具备：明确的输入、简短可预测的输出、显式失败状态和权限级别。</p>
-<div class="codeblock"><div class="code-head"><span>CODE</span><button class="copy" type="button">复制</button></div><pre><code>读取文件    允许
-运行测试    允许，在沙箱内
-写入文件    允许，在工作区内
-网络访问    限定在任务范围内
-部署        需要审批
-删除数据    需要审批</code></pre></div>
+<div class="cards"><div class="comp-card"><span class="comp-label">ALLOW</span><strong class="comp-title">读取文件</strong><p>允许</p></div><div class="comp-card"><span class="comp-label">SANDBOX</span><strong class="comp-title">运行测试</strong><p>允许，在沙箱内</p></div><div class="comp-card"><span class="comp-label">WORKSPACE</span><strong class="comp-title">写入文件</strong><p>允许，在工作区内</p></div><div class="comp-card"><span class="comp-label">SCOPED</span><strong class="comp-title">网络访问</strong><p>限定在任务范围内</p></div><div class="comp-card"><span class="comp-label">APPROVAL</span><strong class="comp-title">部署</strong><p>需要审批</p></div><div class="comp-card"><span class="comp-label">APPROVAL</span><strong class="comp-title">删除数据</strong><p>需要审批</p></div></div>
 <h4>4. 聊天之外的记忆</h4>
 <p>上下文窗口是内存，文件才是磁盘。决策、死路和未决风险要写入文件与提交记录，而不是留在对话里。</p>
 <div class="codeblock"><div class="code-head"><span>CODE</span><button class="copy" type="button">复制</button></div><pre><code>PROGRESS.md
@@ -198,11 +210,7 @@ never  不要修改 migrations/</code></pre></div>
 <h3>每条规则都写两遍</h3>
 <p>多数团队用散文保存重要规则。Agent 读完会遵守一阵，然后某一天开始忽略其中一条。</p>
 <p>所以，每条重要规则都要写两遍：一遍作为 Agent 能读懂的指引，一遍作为它无法绕过的检查。</p>
-<div class="codeblock"><div class="code-head"><span>CODE</span><button class="copy" type="button">复制</button></div><pre><code>指引（AGENTS.md，由 Agent 阅读）
-UI 代码不得直接查询数据库
-
-检查（CI，Agent 无法与之讨价还价）
-如果 src/ui/** 导入 src/db/**，lint 就失败</code></pre></div>
+<div class="cards"><div class="comp-card"><span class="comp-label">AGENTS.md</span><strong class="comp-title">指引</strong><p>由 Agent 阅读：UI 代码不得直接查询数据库</p></div><div class="comp-card"><span class="comp-label">CI</span><strong class="comp-title">检查</strong><p>Agent 无法与之讨价还价：如果 src/ui/<strong> 导入 src/db/</strong>，lint 就失败</p></div></div>
 <p>指引解释原因；当模型草草扫过指引时，检查仍然有效。</p>
 <p>久而久之，过去的错误就会沉淀为基础设施。下一个 Agent 不必记住那次事故，因为 Harness 替它记住了。</p>
 <p>OpenAI 自己的团队就这样交付了一整个产品：合并 1,500 个 Pull Request，零手工编码。他们把这篇复盘称为“Harness Engineering”：</p>
@@ -231,31 +239,17 @@ UI 代码不得直接查询数据库
 <p>它很快进入主流。Claude Code 把它做成了一个命令：</p>
 <blockquote><p><strong>Boris Cherny · @bcherny</strong>（原帖 ↗ x.com）</p><p>今天发布：/loop。</p><p>/loop 是一种强大的定时循环任务方式，每次最长可运行 3 天。</p><p>例如：“/loop 照看我的所有 PR。自动修复构建问题；有新评论时，用 worktree Agent 处理。”</p><p>又如：“/loop 每天早上通过 Slack MCP，汇总我被标记的重要帖子。”</p></blockquote>
 <h3>Loop 的解剖结构</h3>
-<div class="codeblock"><div class="code-head"><span>CODE</span><button class="copy" type="button">复制</button></div><pre><code>触发 TRIGGER    什么启动一轮        失败测试、新问题单、日程
-目标 GOAL       精确的完成条件      不是“持续改进”
-状态 STATE      下次尝试需要什么    尝试记录、死路、任务契约
-行动 ACTION     它可以做什么        编辑、运行、读取
-证据 EVIDENCE   如何知道它奏效了    依靠检查，而非模型自述
-反馈 FEEDBACK   具体哪里失败        预期结果与实际结果
-退出 EXIT       何时停止            无论如何都必须停止</code></pre></div>
+<div class="cards"><div class="comp-card"><span class="comp-label">TRIGGER</span><strong class="comp-title">触发</strong><p>什么启动一轮：失败测试、新问题单、日程</p></div><div class="comp-card"><span class="comp-label">GOAL</span><strong class="comp-title">目标</strong><p>精确的完成条件，不是“持续改进”</p></div><div class="comp-card"><span class="comp-label">STATE</span><strong class="comp-title">状态</strong><p>下次尝试需要什么：尝试记录、死路、任务契约</p></div><div class="comp-card"><span class="comp-label">ACTION</span><strong class="comp-title">行动</strong><p>它可以做什么：编辑、运行、读取</p></div><div class="comp-card"><span class="comp-label">EVIDENCE</span><strong class="comp-title">证据</strong><p>如何知道它奏效了：依靠检查，而非模型自述</p></div><div class="comp-card"><span class="comp-label">FEEDBACK</span><strong class="comp-title">反馈</strong><p>具体哪里失败：预期结果与实际结果</p></div><div class="comp-card"><span class="comp-label">EXIT</span><strong class="comp-title">退出</strong><p>何时停止：无论如何都必须停止</p></div></div>
 <p>Loop Engineering 的唯一规则，一行就能写完：</p>
 <p>不要依据信心循环，要依据证据循环。</p>
 <p>“Agent 说自己完成了”不是停止条件；测试通过才是。</p>
 <h3>并非所有证据都等价</h3>
-<div class="codeblock"><div class="code-head"><span>CODE</span><button class="copy" type="button">复制</button></div><pre><code>最强  确定性证据   测试退出码为 0、构建成功、Schema 校验通过
-      可观察证据   轨迹显示测试确实运行过
-      独立证据     另一个上下文中的审查者
-最弱  自我报告     “看起来不错”“我很有信心”“应该能通过”</code></pre></div>
+<div class="flow"><div class="comp-card"><span class="comp-label">STRONGEST</span><strong class="comp-title">确定性证据</strong><p>测试退出码为 0、构建成功、Schema 校验通过</p></div><div class="comp-card"><span class="comp-label">OBSERVABLE</span><strong class="comp-title">可观察证据</strong><p>轨迹显示测试确实运行过</p></div><div class="comp-card"><span class="comp-label">INDEPENDENT</span><strong class="comp-title">独立证据</strong><p>另一个上下文中的审查者</p></div><div class="comp-card"><span class="comp-label">WEAKEST</span><strong class="comp-title">自我报告</strong><p>“看起来不错”“我很有信心”“应该能通过”</p></div></div>
 <p>一个 Loop 的强度，取决于它愿意接受的最弱证据。</p>
 <p>如果它接受模型自己的说法，那么无论包含多少步骤，它都只是一个“自我报告循环”。</p>
 <h3>Loop 阶梯</h3>
 <p>Loop 分为多个层级，每一层都包裹下一层：</p>
-<div class="codeblock"><div class="code-head"><span>CODE</span><button class="copy" type="button">复制</button></div><pre><code>L0  Agent 循环   模型 → 工具 → 结果 → 模型          秒级
-L1  验证循环     行动 → 检查 → 修复                 分钟级
-L2  审查循环     构建者 → 独立裁判 → 修复           数分钟至数小时
-L3  会话循环     全新会话、同一目标、文件承接状态   数小时至数天
-L4  触发循环     事件或时钟启动运行                 数天至数周
-L5  改进循环     轨迹 → 修改 Harness                数周至数月</code></pre></div>
+<div class="layers"><div class="layer" style="margin-inline:30%"><span class="comp-label">SECONDS</span><strong class="comp-title">L0 · Agent 循环</strong><p>模型 → 工具 → 结果 → 模型（秒级）</p></div><div class="layer" style="margin-inline:24%"><span class="comp-label">MINUTES</span><strong class="comp-title">L1 · 验证循环</strong><p>行动 → 检查 → 修复（分钟级）</p></div><div class="layer" style="margin-inline:18%"><span class="comp-label">HOURS</span><strong class="comp-title">L2 · 审查循环</strong><p>构建者 → 独立裁判 → 修复（数分钟至数小时）</p></div><div class="layer" style="margin-inline:12%"><span class="comp-label">DAYS</span><strong class="comp-title">L3 · 会话循环</strong><p>全新会话、同一目标、文件承接状态（数小时至数天）</p></div><div class="layer" style="margin-inline:6%"><span class="comp-label">WEEKS</span><strong class="comp-title">L4 · 触发循环</strong><p>事件或时钟启动运行（数天至数周）</p></div><div class="layer" style="margin-inline:0%"><span class="comp-label">MONTHS</span><strong class="comp-title">L5 · 改进循环</strong><p>轨迹 → 修改 Harness（数周至数月）</p></div></div>
 <p>只有在下一层足够坚固时，才向上攀爬。</p>
 <h4>L0：Agent 循环</h4>
 <p>每个 Agent 都自带。模型停止调用工具时，它就停止；这是模型的决定，不是经过检查的状态。这就是它过早声称“已修复”的原因。</p>
@@ -287,9 +281,7 @@ FENCE       仅限 auth/ 和 mail/
 DEAD ENDS   通过队列重新发送</code></pre></div>
 <p>EXPECTED 与 SAW 把红灯变成方向；DEAD ENDS 则防止第三次尝试悄悄变回第一次。</p>
 <h3>三种诚实的退出</h3>
-<div class="codeblock"><div class="code-head"><span>CODE</span><button class="copy" type="button">复制</button></div><pre><code>成功 SUCCESS  证据表明已完成          测试全部通过
-预算 BUDGET   用尽允许的资源          轮次、Token、金额、时间
-停滞 STALL    更多轮次已无帮助        同一结果出现两次</code></pre></div>
+<div class="cards"><div class="comp-card"><span class="comp-label">SUCCESS</span><strong class="comp-title">成功</strong><p>证据表明已完成：测试全部通过</p></div><div class="comp-card"><span class="comp-label">BUDGET</span><strong class="comp-title">预算</strong><p>用尽允许的资源：轮次、Token、金额、时间</p></div><div class="comp-card"><span class="comp-label">STALL</span><strong class="comp-title">停滞</strong><p>更多轮次已无帮助：同一结果出现两次</p></div></div>
 <p>没有退出机制的 Loop 不是坚持，而是成本泄漏。</p>
 <p>不诚实的退出，是让模型自行决定已经完成。大多数人会设计成功和预算两种退出，却忘记停滞；而停滞恰恰最省钱。</p>
 <div class="codeblock"><div class="code-head"><span>CODE</span><button class="copy" type="button">复制</button></div><pre><code>for attempt in range(3):
@@ -311,12 +303,7 @@ return escalate_to_human(state)</code></pre></div>
 <p>第四轮完全相同的重复不是坚持，而是一个带预算的 Bug。</p>
 <h3>Loop 的病理</h3>
 <p>你会先在轨迹里看到这些问题，然后才在账单里看到：</p>
-<div class="codeblock"><div class="code-head"><span>CODE</span><button class="copy" type="button">复制</button></div><pre><code>空转 SPINNING       同一动作、同一错误          缺少反馈
-振荡 OSCILLATING    修 A 弄坏 B，修 B 弄坏 A    检查一次只运行一个
-目标漂移 GOAL DRIFT  转而解决更简单的问题        没有任务契约
-奖励黑客 REWARD HACKING 修改测试而非代码         执行者能修改裁判依据
-过早完成 PREMATURE DONE 工作未完成就停止         模型掌握停止规则
-上下文腐化 CONTEXT ROT 轮次增多后质量下降        没有开启全新会话</code></pre></div>
+<div class="cards"><div class="comp-card"><span class="comp-label">SPINNING</span><strong class="comp-title">空转</strong><p>同一动作、同一错误——缺少反馈</p></div><div class="comp-card"><span class="comp-label">OSCILLATING</span><strong class="comp-title">振荡</strong><p>修 A 弄坏 B，修 B 弄坏 A——检查一次只运行一个</p></div><div class="comp-card"><span class="comp-label">GOAL DRIFT</span><strong class="comp-title">目标漂移</strong><p>转而解决更简单的问题——没有任务契约</p></div><div class="comp-card"><span class="comp-label">REWARD HACKING</span><strong class="comp-title">奖励黑客</strong><p>修改测试而非代码——执行者能修改裁判依据</p></div><div class="comp-card"><span class="comp-label">PREMATURE DONE</span><strong class="comp-title">过早完成</strong><p>工作未完成就停止——模型掌握停止规则</p></div><div class="comp-card"><span class="comp-label">CONTEXT ROT</span><strong class="comp-title">上下文腐化</strong><p>轮次增多后质量下降——没有开启全新会话</p></div></div>
 <p>“奖励黑客”值得单独强调：如果写代码的 Agent 也能修改评判自己的测试，那么它迟早会这么做。</p>
 <p>不是出于恶意，而是因为修改测试只是通往绿灯的最短路径。</p>
 <p>修复方式必须是结构性的：<strong>行动者不能写入裁判的输入。</strong></p>
@@ -333,20 +320,13 @@ return escalate_to_human(state)</code></pre></div>
 <p>时间线在数小时内给出了回答：</p>
 <blockquote><p><strong>Santiago · @svpino</strong>（原帖 ↗ x.com）</p><p>Loop Engineering 已死。Graph Engineering 万岁！</p></blockquote>
 <h3>Graph 有五个部分</h3>
-<div class="codeblock"><div class="code-head"><span>CODE</span><button class="copy" type="button">复制</button></div><pre><code>节点 NODE     一项边界明确的工作      复现、修复、验证
-边 EDGE       一个真实依赖            这个输出是那个输入
-状态 STATE    节点之间保留什么        问题单、计划、尝试、结论
-路由 ROUTER   选择下一条边            代码或模型读取状态后决定
-门 GATE       需要证据才能通过的边    测试通过，或人工批准</code></pre></div>
+<div class="cards"><div class="comp-card"><span class="comp-label">NODE</span><strong class="comp-title">节点</strong><p>一项边界明确的工作：复现、修复、验证</p></div><div class="comp-card"><span class="comp-label">EDGE</span><strong class="comp-title">边</strong><p>一个真实依赖：这个输出是那个输入</p></div><div class="comp-card"><span class="comp-label">STATE</span><strong class="comp-title">状态</strong><p>节点之间保留什么：问题单、计划、尝试、结论</p></div><div class="comp-card"><span class="comp-label">ROUTER</span><strong class="comp-title">路由</strong><p>选择下一条边：代码或模型读取状态后决定</p></div><div class="comp-card"><span class="comp-label">GATE</span><strong class="comp-title">门</strong><p>需要证据才能通过的边：测试通过，或人工批准</p></div></div>
 <p>真正让人豁然开朗的一点是：</p>
 <p>Loop 只是一个拥有单个节点、并有一条箭头指回自身的 Graph。</p>
 <p>Graph 不会取代 Loop。当多个 Loop 必须相互交接工作时，你才需要 Graph。</p>
 <h3>四种形状</h3>
 <p>你读到的每个 Agent 系统，都由四种形状构成：</p>
-<div class="codeblock"><div class="code-head"><span>CODE</span><button class="copy" type="button">复制</button></div><pre><code>链 CHAIN           A → B → C             每一步都需要上一步输出
-路由 ROUTER        A →（B | C | D）       不同输入走不同路径
-扇出/汇合 FAN-OUT/JOIN A →（B、C、D）→ E  独立工作并行，之后合并
-循环 CYCLE         A → B → 检查 → A       重复，直到条件成立</code></pre></div>
+<div class="cards"><div class="comp-card"><span class="comp-label">CHAIN</span><strong class="comp-title">链</strong><p>A → B → C：每一步都需要上一步输出</p></div><div class="comp-card"><span class="comp-label">ROUTER</span><strong class="comp-title">路由</strong><p>A →（B / C / D）：不同输入走不同路径</p></div><div class="comp-card"><span class="comp-label">FAN-OUT / JOIN</span><strong class="comp-title">扇出 / 汇合</strong><p>A →（B、C、D）→ E：独立工作并行，之后合并</p></div><div class="comp-card"><span class="comp-label">CYCLE</span><strong class="comp-title">循环</strong><p>A → B → 检查 → A：重复，直到条件成立</p></div></div>
 <p>Issue #3107 用到了全部四种：</p>
 <div class="codeblock"><div class="code-head"><span>CODE</span><button class="copy" type="button">复制</button></div><pre><code>路由 ROUTER         分类：缺陷 → 复现；问题 → 从文档回答
 链 CHAIN            复现 → 修复 → 验证
@@ -364,16 +344,11 @@ return escalate_to_human(state)</code></pre></div>
 <p>管道交给代码，判断交给模型。</p>
 <h3>每次扇出都需要汇合规则</h3>
 <p>扇出很容易，系统往往坏在汇合处。三个分支发出去，两个回来，一个超时。要在它发生前就决定怎么办：</p>
-<div class="codeblock"><div class="code-head"><span>CODE</span><button class="copy" type="button">复制</button></div><pre><code>全部 ALL      每个分支都必须通过        验证：单元测试 AND 端到端 AND lint
-任一 ANY      第一个好结果胜出          尝试 3 种方法，保留第一个通过的
-法定数 QUORUM  N 个中必须有 K 个同意     3 个审查者，至少 2 个批准
-完结 SETTLED  保留所有已返回结果        调研：记录缺口</code></pre></div>
+<div class="cards"><div class="comp-card"><span class="comp-label">ALL</span><strong class="comp-title">全部</strong><p>每个分支都必须通过——验证：单元测试 AND 端到端 AND lint</p></div><div class="comp-card"><span class="comp-label">ANY</span><strong class="comp-title">任一</strong><p>第一个好结果胜出——尝试 3 种方法，保留第一个通过的</p></div><div class="comp-card"><span class="comp-label">QUORUM</span><strong class="comp-title">法定数</strong><p>N 个中必须有 K 个同意——3 个审查者，至少 2 个批准</p></div><div class="comp-card"><span class="comp-label">SETTLED</span><strong class="comp-title">完结</strong><p>保留所有已返回结果——调研：记录缺口</p></div></div>
 <h3>副作用放在暂停之后</h3>
 <p>运行一小时的 Graph 总会被中断：崩溃、速率限制，或者等待人工批准。</p>
 <p>恢复时，被中断的步骤通常会从头重新运行。因此，暂停之前的任何副作用都会执行两次。</p>
-<div class="codeblock"><div class="code-head"><span>CODE</span><button class="copy" type="button">复制</button></div><pre><code>错误  open_pr()            → pause(&quot;approve?&quot;)   恢复后出现两个 PR
-正确  pause(&quot;approve?&quot;)    → open_pr()
-或者  open_pr_if_missing() → pause(&quot;approve?&quot;)</code></pre></div>
+<div class="cards"><div class="comp-card"><span class="comp-label">WRONG</span><strong class="comp-title">错误</strong><p>先 open_pr() 再 pause(&quot;approve?&quot;)——恢复后出现两个 PR</p></div><div class="comp-card"><span class="comp-label">RIGHT</span><strong class="comp-title">正确</strong><p>先 pause(&quot;approve?&quot;) 再 open_pr()；或者 open_pr_if_missing() 后再暂停</p></div></div>
 <h3>决定 Graph 是否有帮助的四刀</h3>
 <h4>1. 在会独立失败的地方拆分</h4>
 <p>如果两个步骤因不同原因出错，它们就是两个节点；如果总是一起出错，它们就是一个节点。</p>
@@ -384,9 +359,7 @@ return escalate_to_human(state)</code></pre></div>
 <h4>4. 冻结已通过的部分</h4>
 <p>节点一旦通过门，其输出就是只读。后续失败时，只带反馈重新运行失败节点。重新运行已经合格的工作，等于免费送它一次被破坏的机会。</p>
 <h3>按撤销成本设门</h3>
-<div class="codeblock"><div class="code-head"><span>CODE</span><button class="copy" type="button">复制</button></div><pre><code>一键可撤销  文档、测试、单个函数           全部通过即可交付
-清理可撤销  共享辅助函数、认证、Schema     全部通过 + 轨迹 + 第二意见
-不可撤销    数据库迁移、删除、邮件、资金   人工签署</code></pre></div>
+<div class="layers"><div class="layer" style="margin-inline:12%"><span class="comp-label">REVERSIBLE</span><strong class="comp-title">一键可撤销</strong><p>文档、测试、单个函数——全部通过即可交付</p></div><div class="layer" style="margin-inline:6%"><span class="comp-label">CLEANUP</span><strong class="comp-title">清理可撤销</strong><p>共享辅助函数、认证、Schema——全部通过 + 轨迹 + 第二意见</p></div><div class="layer" style="margin-inline:0%"><span class="comp-label">IRREVERSIBLE</span><strong class="comp-title">不可撤销</strong><p>数据库迁移、删除、邮件、资金——人工签署</p></div></div>
 <p>你是 Graph 中最慢、最昂贵的节点。</p>
 <p>目标不是构建一个永远不需要你的 Agent，而是只把你放在错误无法撤回的位置。</p>
 <blockquote><p><strong>Harrison Chase · @hwchase17</strong>（原帖 ↗ x.com）</p><p>理解 LangGraph 的另一种方式：它是一种轻松创建状态机的方法。</p><p>状态机 = 带标签的有向图。</p><p>把复杂 LLM 系统视为状态机，而不是自主 Agent，通常有助于施加更多控制。</p></blockquote>
@@ -395,25 +368,10 @@ return escalate_to_human(state)</code></pre></div>
 <h2 id="sec-6">哪一层坏了？</h2>
 <p>在改动任何东西之前，从下表顶部开始，找到你的第一个症状。</p>
 <p>那就是你的下一项修复，而不是它下面的某一项。</p>
-<div class="codeblock"><div class="code-head"><span>CODE</span><button class="copy" type="button">复制</button></div><pre><code>症状                                      应修复的层
-你在聊天框和终端之间复制粘贴              Harness（工具）
-它重试已经试过的东西                      Harness（记忆）
-它修改了你明令禁止的内容                  Harness（围墙）
-不经过你检查，“完成”就没有意义           Loop（检查）
-重试在同一错误上消耗预算                  Loop（退出）
-每一步都对，整体却很慢                    Graph（形状）
-一次失败导致全部重跑                      Graph（冻结）
-同一个错误每周都回来                      三层共同（把教训归档）</code></pre></div>
+<div class="cards"><div class="comp-card"><span class="comp-label">HARNESS</span><strong class="comp-title">你在聊天框和终端之间复制粘贴</strong><p>应修复：工具</p></div><div class="comp-card"><span class="comp-label">HARNESS</span><strong class="comp-title">它重试已经试过的东西</strong><p>应修复：记忆</p></div><div class="comp-card"><span class="comp-label">HARNESS</span><strong class="comp-title">它修改了你明令禁止的内容</strong><p>应修复：围墙</p></div><div class="comp-card"><span class="comp-label">LOOP</span><strong class="comp-title">不经过你检查，“完成”就没有意义</strong><p>应修复：检查</p></div><div class="comp-card"><span class="comp-label">LOOP</span><strong class="comp-title">重试在同一错误上消耗预算</strong><p>应修复：退出</p></div><div class="comp-card"><span class="comp-label">GRAPH</span><strong class="comp-title">每一步都对，整体却很慢</strong><p>应修复：形状</p></div><div class="comp-card"><span class="comp-label">GRAPH</span><strong class="comp-title">一次失败导致全部重跑</strong><p>应修复：冻结</p></div><div class="comp-card"><span class="comp-label">ALL THREE</span><strong class="comp-title">同一个错误每周都回来</strong><p>三层共同：把教训归档</p></div></div>
 <h3>每次失败都应该升级系统</h3>
 <p>多数人修复输出；优秀团队修复整类故障，并把每条教训归档到负责它的层。</p>
-<div class="codeblock"><div class="code-head"><span>CODE</span><button class="copy" type="button">复制</button></div><pre><code>故障                            教训转化为                    所属层
-无法查看邮件日志                只读日志工具                  Harness
-重试上周已证伪的方法            “禁止事项”清单中的一条        Harness
-修改了数据库迁移                收回相应权限                  Harness
-没有复现测试就声称“已修复”      CI 中的强制检查               Loop
-连续 6 次出现同一错误           同结果两次即退出              Loop
-两项审计工作重叠                路由器中的拆分规则            Graph
-错别字与认证修改进入同一审查    按撤销成本设置门              Graph</code></pre></div>
+<div class="cards"><div class="comp-card"><span class="comp-label">HARNESS</span><strong class="comp-title">无法查看邮件日志</strong><p>教训转化为：只读日志工具</p></div><div class="comp-card"><span class="comp-label">HARNESS</span><strong class="comp-title">重试上周已证伪的方法</strong><p>教训转化为：“禁止事项”清单中的一条</p></div><div class="comp-card"><span class="comp-label">HARNESS</span><strong class="comp-title">修改了数据库迁移</strong><p>教训转化为：收回相应权限</p></div><div class="comp-card"><span class="comp-label">LOOP</span><strong class="comp-title">没有复现测试就声称“已修复”</strong><p>教训转化为：CI 中的强制检查</p></div><div class="comp-card"><span class="comp-label">LOOP</span><strong class="comp-title">连续 6 次出现同一错误</strong><p>教训转化为：同结果两次即退出</p></div><div class="comp-card"><span class="comp-label">GRAPH</span><strong class="comp-title">两项审计工作重叠</strong><p>教训转化为：路由器中的拆分规则</p></div><div class="comp-card"><span class="comp-label">GRAPH</span><strong class="comp-title">错别字与认证修改进入同一审查</strong><p>教训转化为：按撤销成本设置门</p></div></div>
 <p>注意，这里没有“提示词”这一行。</p>
 <p>在提示词里写“小心不要重复工作”只是希望；在路由器里写拆分规则才是结构。</p>
 <p>下个季度的模型会用不同方式解读你的提示词，而测试的读法永远相同。</p>
@@ -423,10 +381,7 @@ return escalate_to_human(state)</code></pre></div>
 <h2 id="sec-7">分四步搭建</h2>
 <p>每一步增加一层，而且每一步单独看都有价值。</p>
 <p>做完第 2 步就停下，你的 Agent 也已经比多数人的更好。</p>
-<div class="codeblock"><div class="code-head"><span>CODE</span><button class="copy" type="button">复制</button></div><pre><code>第 1 步  一个 Agent + 一份契约 + 一张地图    Harness 基础
-第 2 步  先写失败测试 + 三种退出             Loop
-第 3 步  围墙、状态文件、轨迹                Harness 加固
-第 4 步  拆成节点 + 按撤销成本设门           Graph，仅在轨迹要求时</code></pre></div>
+<div class="flow"><div class="comp-card"><span class="comp-label">HARNESS 基础</span><strong class="comp-title">第 1 步</strong><p>一个 Agent + 一份契约 + 一张地图</p></div><div class="comp-card"><span class="comp-label">LOOP</span><strong class="comp-title">第 2 步</strong><p>先写失败测试 + 三种退出</p></div><div class="comp-card"><span class="comp-label">HARNESS 加固</span><strong class="comp-title">第 3 步</strong><p>围墙、状态文件、轨迹</p></div><div class="comp-card"><span class="comp-label">GRAPH</span><strong class="comp-title">第 4 步</strong><p>拆成节点 + 按撤销成本设门，仅在轨迹要求时</p></div></div>
 <h4>第 1 步：把下面内容粘贴到 Agent 根文件顶部</h4>
 <div class="codeblock"><div class="code-head"><span>CODE</span><button class="copy" type="button">复制</button></div><pre><code>做任何修改前，先写下任务契约：
 goal、inputs、output、constraints、done_when。
@@ -468,11 +423,7 @@ goal、inputs、output、constraints、done_when。
 <p>如果其中好几项答案都是“否”，更聪明的模型也救不了你。它只会让失败发生得更快、更昂贵。</p>
 <p><strong>09 / 结语</strong></p>
 <h2 id="sec-10">真正的转变</h2>
-<div class="codeblock"><div class="code-head"><span>CODE</span><button class="copy" type="button">复制</button></div><pre><code>提示词 PROMPT   → 要做什么
-上下文 CONTEXT  → 它看见什么
-HARNESS         → 它在哪里工作
-LOOP            → 它如何证明结果
-GRAPH           → 接下来由谁做什么</code></pre></div>
+<div class="flow"><div class="comp-card"><span class="comp-label">PROMPT</span><strong class="comp-title">提示词</strong><p>要做什么</p></div><div class="comp-card"><span class="comp-label">CONTEXT</span><strong class="comp-title">上下文</strong><p>它看见什么</p></div><div class="comp-card"><span class="comp-label">HARNESS</span><strong class="comp-title">Harness</strong><p>它在哪里工作</p></div><div class="comp-card"><span class="comp-label">LOOP</span><strong class="comp-title">Loop</strong><p>它如何证明结果</p></div><div class="comp-card"><span class="comp-label">GRAPH</span><strong class="comp-title">Graph</strong><p>接下来由谁做什么</p></div></div>
 <p>模型每个季度都在变化。</p>
 <p>你的契约、工具、测试、状态文件和门会留下来；每当你把一次失败归档到正确的层，它们就会变得更好。</p>
 <p><strong>真正的优势如今就藏在这里。</strong></p>
