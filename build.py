@@ -258,7 +258,11 @@ def md_to_html(md):
                 buf.append(lines[i])
                 i += 1
             i += 1
-            out.append("<pre><code>" + esc("\n".join(buf)) + "</code></pre>")
+            out.append(
+                '<div class="codeblock"><div class="code-head"><span>CODE</span>'
+                '<button class="copy" type="button">复制</button></div>'
+                "<pre><code>" + esc("\n".join(buf)) + "</code></pre></div>"
+            )
             continue
         m = re.match(r"^(#{1,4})\s+(.*)$", stripped)
         if m:
@@ -339,58 +343,83 @@ def md_to_html(md):
 
 
 POST_CSS = """
-:root{--bg:#f6f4ef;--surface:rgba(255,255,255,.72);--text:#171410;--muted:#6f6a5f;--border:rgba(23,20,16,.09);--accent:#6d28d9;--code-bg:#171410;--code-text:#f3f1ea;--glow1:rgba(167,139,250,.16);--glow2:rgba(249,168,212,.13)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d0c11;--surface:rgba(255,255,255,.045);--text:#f3f1ea;--muted:#a49e90;--border:rgba(255,255,255,.09);--accent:#a78bfa;--code-bg:#000;--glow1:rgba(124,58,237,.16);--glow2:rgba(219,39,119,.11)}}
-:root[data-theme="dark"]{--bg:#0d0c11;--surface:rgba(255,255,255,.045);--text:#f3f1ea;--muted:#a49e90;--border:rgba(255,255,255,.09);--accent:#a78bfa;--code-bg:#000;--glow1:rgba(124,58,237,.16);--glow2:rgba(219,39,119,.11)}
+:root{--bg:#f6f4ef;--surface:rgba(255,255,255,.78);--text:#211c14;--muted:#756e60;--border:rgba(33,28,20,.11);--accent:#6d28d9;--code-bg:#211c14;--code-text:#f3efe4;--callout:rgba(109,40,217,.055);--glow1:rgba(167,139,250,.14);--glow2:rgba(249,168,212,.11)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121116;--surface:rgba(255,255,255,.05);--text:#ece8dd;--muted:#a79f8f;--border:rgba(255,255,255,.11);--accent:#b79cff;--code-bg:#08080a;--callout:rgba(167,139,250,.08);--glow1:rgba(124,58,237,.14);--glow2:rgba(219,39,119,.09)}}
+:root[data-theme="dark"]{--bg:#121116;--surface:rgba(255,255,255,.05);--text:#ece8dd;--muted:#a79f8f;--border:rgba(255,255,255,.11);--accent:#b79cff;--code-bg:#08080a;--callout:rgba(167,139,250,.08);--glow1:rgba(124,58,237,.14);--glow2:rgba(219,39,119,.09)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;transition:background .35s,color .35s}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;font-weight:400;-webkit-font-smoothing:antialiased;transition:background .35s,color .35s}
 .ambient{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
-.orb{position:absolute;border-radius:50%;filter:blur(70px)}
-.orb1{width:520px;height:520px;background:var(--glow1);top:-280px;left:-140px}
-.orb2{width:440px;height:440px;background:var(--glow2);top:-220px;right:-160px}
-main{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:28px 20px 80px}
-.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:56px}
-.back{color:var(--muted);text-decoration:none;font-size:14px}
+.orb{position:absolute;border-radius:50%;filter:blur(80px)}
+.orb1{width:520px;height:520px;background:var(--glow1);top:-300px;left:-160px}
+.orb2{width:440px;height:440px;background:var(--glow2);top:-240px;right:-180px}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--accent);z-index:60}
+.topbar{position:sticky;top:0;z-index:50;background:var(--surface);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);border-bottom:1px solid var(--border)}
+.topbar-in{max-width:820px;margin:0 auto;padding:0 20px;height:54px;display:flex;align-items:center;gap:14px}
+.back{color:var(--muted);text-decoration:none;font-size:14px;white-space:nowrap}
 .back:hover{color:var(--accent)}
-#theme{width:40px;height:40px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;display:grid;place-items:center}
-#theme svg{width:18px;height:18px}
-.eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
-h1{font-family:"Songti SC","STSong","Noto Serif SC",Georgia,serif;font-size:clamp(30px,5.4vw,44px);line-height:1.3;margin:16px 0 18px}
-.meta{color:var(--muted);font-size:13.5px;letter-spacing:.04em;margin:0 0 14px}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.top-title{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;color:var(--muted)}
+.top-btn{border:1px solid var(--border);background:transparent;color:var(--text);border-radius:999px;padding:6px 16px;font-size:13.5px;cursor:pointer;white-space:nowrap}
+.top-btn:hover{border-color:var(--accent);color:var(--accent)}
+#theme{width:36px;height:36px;padding:0;border-radius:50%;display:grid;place-items:center;flex:none}
+#theme svg{width:17px;height:17px}
+#toc-panel{display:none;border-top:1px dotted var(--border)}
+#toc-panel.open{display:block}
+#toc-panel ol{max-width:820px;margin:0 auto;padding:16px 20px 20px;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:4px 36px;counter-reset:toc}
+#toc-panel li{counter-increment:toc;border-bottom:1px dotted var(--border);padding:7px 0}
+#toc-panel a{color:var(--text);text-decoration:none;font-size:14.5px}
+#toc-panel a::before{content:counter(toc,decimal-leading-zero);color:var(--accent);font-family:Georgia,serif;font-style:italic;margin-right:10px;font-size:13px}
+#toc-panel a:hover{color:var(--accent)}
+main{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:64px 20px 80px}
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+.eyebrow::before{content:"";width:28px;height:2px;background:var(--accent)}
+h1{font-family:"Songti SC","STSong","Noto Serif SC",Georgia,serif;font-size:clamp(32px,5.6vw,46px);line-height:1.28;margin:20px 0 18px;font-weight:700}
+.lede{font-size:19px;line-height:1.75;color:var(--muted);margin:0 0 28px}
+.meta-row{display:flex;flex-wrap:wrap;gap:10px 34px;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:14px 0;margin:0 0 18px;font-size:13.5px}
+.meta-row span{color:var(--muted);letter-spacing:.08em;margin-right:10px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0}
 .tag{font-size:12px;padding:2px 11px;border-radius:999px;color:hsl(var(--h) 38% 38%);background:hsl(var(--h) 45% 55%/.10);border:1px solid hsl(var(--h) 40% 55%/.20)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .tag{color:hsl(var(--h) 55% 76%)}}
 :root[data-theme="dark"] .tag{color:hsl(var(--h) 55% 76%)}
-.rule{border:0;border-top:1px solid var(--border);margin:32px 0}
-.toc{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px 24px;margin-bottom:40px}
-.toc p{margin:0 0 10px;font-size:12px;letter-spacing:.2em;color:var(--muted)}
-.toc ol{margin:0;padding-left:20px}
-.toc li{margin:5px 0}
-.toc a{color:var(--text);text-decoration:none;font-size:15px}
-.toc a:hover{color:var(--accent)}
-article{font-size:17px;line-height:1.9}
-article p{margin:0 0 1.25em}
-article h2{font-family:"Songti SC","STSong","Noto Serif SC",Georgia,serif;font-size:26px;line-height:1.4;margin:2em 0 .8em;scroll-margin-top:24px}
-article h3{font-size:19px;margin:1.8em 0 .7em}
-article h4{font-size:17px;margin:1.6em 0 .6em}
-article ul,article ol{margin:0 0 1.25em;padding-left:1.5em}
-article li{margin:.45em 0}
-article blockquote{margin:1.6em 0;padding:4px 0 4px 20px;border-left:3px solid var(--accent);color:var(--muted)}
+article{font-size:17.5px;line-height:1.9;margin-top:44px;counter-reset:sec}
+article p{margin:0 0 1.35em}
+article h2{counter-increment:sec;font-family:"Songti SC","STSong","Noto Serif SC",Georgia,serif;font-size:27px;line-height:1.4;margin:2.6em 0 .9em;padding-top:1.1em;border-top:1px solid var(--border);scroll-margin-top:76px}
+article h2::before{content:counter(sec,decimal-leading-zero);display:block;font-family:Georgia,serif;font-style:italic;font-size:14px;color:var(--accent);letter-spacing:.18em;margin-bottom:10px}
+article h3{font-size:19px;margin:2em 0 .7em}
+article h4{font-size:17px;margin:1.7em 0 .6em}
+article ul,article ol{margin:0 0 1.4em;padding-left:1.4em}
+article li{margin:.55em 0}
+article ul{list-style:none;padding-left:.2em}
+article ul li{position:relative;padding-left:1.3em}
+article ul li::before{content:"";position:absolute;left:.15em;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--accent);opacity:.65}
+article blockquote{margin:1.8em 0;padding:6px 0 6px 22px;border-left:2px solid var(--accent);font-family:"Songti SC","STSong",Georgia,serif;font-size:18px}
 article blockquote p{margin:0 0 .8em}
-article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:1px 6px}
-article pre{background:var(--code-bg);color:var(--code-text);border-radius:14px;padding:18px 20px;overflow-x:auto;margin:0 0 1.4em}
-article pre code{background:none;border:0;padding:0;color:inherit;font-size:14px;line-height:1.7}
+article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86em;background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:1px 8px}
+.codeblock{background:var(--code-bg);color:var(--code-text);border-radius:14px;margin:0 0 1.5em;overflow:hidden}
+.codeblock .code-head{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-bottom:1px dotted rgba(255,255,255,.25);font-size:12.5px;letter-spacing:.1em;color:rgba(243,239,228,.65)}
+.codeblock .copy{border:1px solid rgba(255,255,255,.3);background:transparent;color:var(--code-text);border-radius:999px;padding:3px 14px;font-size:12.5px;cursor:pointer}
+.codeblock pre{margin:0;padding:16px 20px;overflow-x:auto}
+.codeblock code{background:none;border:0;padding:0;color:inherit;font-size:14px;line-height:1.75;border-radius:0}
 article a{color:var(--accent);text-decoration:none;border-bottom:1px solid currentColor}
-article hr{border:0;border-top:1px solid var(--border);margin:2.4em auto;width:56px}
-.table-wrap{overflow-x:auto;margin:0 0 1.4em;border:1px solid var(--border);border-radius:14px}
-article table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.6}
-article th,article td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
-article thead th{background:var(--surface);font-weight:600;white-space:nowrap}
-article tbody tr:last-child td{border-bottom:0}
-.fig-note{margin:1.6em 0;padding:20px;border:1px dashed var(--border);border-radius:14px;color:var(--muted);font-size:14px;text-align:center}
-footer{margin-top:64px;padding-top:24px;border-top:1px solid var(--border);color:var(--muted);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+article hr{border:0;border-top:1px solid var(--border);margin:2.6em auto;width:56px}
+.table-wrap{overflow-x:auto;margin:0 0 1.5em}
+article table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.65}
+article th,article td{padding:12px 14px 12px 0;text-align:left;border-bottom:1px dotted var(--border);vertical-align:top}
+article thead th{font-weight:700;border-bottom:1px solid var(--border);white-space:nowrap}
+.fig-note{margin:1.8em 0;padding:22px;border:1px dashed var(--border);border-radius:14px;color:var(--muted);font-size:14px;text-align:center}
+.callout{background:var(--callout);border:1px solid var(--border);border-radius:14px;padding:18px 22px;margin:0 0 1.5em;font-size:16px}
+#to-top{position:fixed;right:22px;bottom:26px;width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:var(--surface);backdrop-filter:blur(10px);color:var(--text);cursor:pointer;font-size:18px;opacity:0;pointer-events:none;transition:opacity .3s;z-index:50}
+#to-top.show{opacity:1;pointer-events:auto}
+footer{margin-top:72px;padding-top:24px;border-top:1px solid var(--border);color:var(--muted);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 footer a{color:var(--muted)}
+@media(max-width:680px){main{padding-top:44px}#toc-panel ol{grid-template-columns:1fr}article{font-size:17px}.top-title{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 """
+
+
+def _short_title(text, limit=22):
+    text = re.sub(r"^[0-9０-９]+[.、)）\s]*", "", text).strip()
+    return text if len(text) <= limit else text[:limit] + "…"
 
 
 def render_post(article, md_text):
@@ -399,15 +428,15 @@ def render_post(article, md_text):
     tag_html = "".join(
         f'<span class="tag" style="--h:{hue_of(t)}">{esc(t)}</span>' for t in tags
     )
-    meta = " · ".join(
-        x for x in [esc(article.get("date", "")), esc(article.get("source", ""))] if x
-    )
     toc_html = ""
+    toc_btn = ""
     if len(toc) >= 3:
         items = "".join(
-            f'<li><a href="#{anchor}">{esc(text)}</a></li>' for anchor, text in toc
+            f'<li><a href="#{anchor}">{esc(_short_title(text))}</a></li>'
+            for anchor, text in toc
         )
-        toc_html = f'<nav class="toc"><p>目录</p><ol>{items}</ol></nav>'
+        toc_html = f'<nav id="toc-panel"><ol>{items}</ol></nav>'
+        toc_btn = '<button class="top-btn" id="toc-btn">目录</button>'
     original = article.get("original_url", "")
     original_html = (
         f'<a href="{esc(original)}" target="_blank" rel="noopener">查看 Kimi 原页 ↗</a>'
@@ -426,29 +455,49 @@ def render_post(article, md_text):
 </head>
 <body>
 <div class="ambient" aria-hidden="true"><div class="orb orb1"></div><div class="orb orb2"></div></div>
+<div id="progress"></div>
+<div class="topbar"><div class="topbar-in">
+<a class="back" href="../index.html">← 个人博客</a>
+<span class="top-title">{esc(article.get('title', ''))}</span>
+{toc_btn}
+<button class="top-btn" id="theme" aria-label="切换深浅色" title="切换深浅色"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+</div>{toc_html}</div>
 <main>
-<div class="topbar"><a class="back" href="../index.html">← 个人博客</a>
-<button id="theme" aria-label="切换深浅色" title="切换深浅色"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div>
 <header>
 <span class="eyebrow">{esc(article.get('source', 'AI'))} · Article</span>
 <h1>{esc(article.get('title', ''))}</h1>
-<p class="meta">{meta}</p>
+<p class="lede">{esc(article.get('summary', ''))}</p>
+<div class="meta-row"><div><span>收录</span>{esc(article.get('date', ''))}</div><div><span>来源</span>{esc(article.get('source', ''))}</div></div>
 <p class="tags">{tag_html}</p>
 </header>
-<hr class="rule">
-{toc_html}
 <article>
 {body}
 </article>
 <footer><span>个人博客 · 与 AI 对话生成的文章</span>{original_html}</footer>
 </main>
+<button id="to-top" aria-label="回到顶部">↑</button>
 <script>
+const root=document.documentElement;
 document.getElementById('theme').addEventListener('click',()=>{{
-  const root=document.documentElement;
   const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
   root.dataset.theme=dark?'light':'dark';
   try{{localStorage.setItem('aiblog-theme',root.dataset.theme)}}catch(e){{}}
 }});
+const tocBtn=document.getElementById('toc-btn'),tocPanel=document.getElementById('toc-panel');
+if(tocBtn)tocBtn.addEventListener('click',()=>tocPanel.classList.toggle('open'));
+if(tocPanel)tocPanel.addEventListener('click',e=>{{if(e.target.tagName==='A')tocPanel.classList.remove('open')}});
+const progress=document.getElementById('progress'),toTop=document.getElementById('to-top');
+addEventListener('scroll',()=>{{
+  const h=document.documentElement,max=h.scrollHeight-h.clientHeight;
+  progress.style.width=(max>0?h.scrollTop/max*100:0)+'%';
+  toTop.classList.toggle('show',h.scrollTop>600);
+}},{{passive:true}});
+toTop.addEventListener('click',()=>scrollTo({{top:0,behavior:'smooth'}}));
+document.querySelectorAll('.codeblock .copy').forEach(btn=>btn.addEventListener('click',async()=>{{
+  const code=btn.closest('.codeblock').querySelector('code').innerText;
+  try{{await navigator.clipboard.writeText(code);btn.textContent='已复制'}}catch(e){{btn.textContent='复制失败'}}
+  setTimeout(()=>btn.textContent='复制',1600);
+}}));
 </script>
 </body>
 </html>
@@ -542,17 +591,16 @@ details .body{{margin-top:12px;font-size:15.5px;line-height:1.85}}
 </head>
 <body>
 <div class="ambient" aria-hidden="true"><div class="orb orb1"></div><div class="orb orb2"></div></div>
+<div class="topbar"><div class="topbar-in"><a class="back" href="../index.html">← 个人博客</a><span class="top-title">二次函数与线段 BC 的交点</span>
+<button class="top-btn" id="theme" aria-label="切换深浅色" title="切换深浅色"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div></div>
 <main>
-<div class="topbar"><a class="back" href="../index.html">← 个人博客</a>
-<button id="theme" aria-label="切换深浅色" title="切换深浅色"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div>
 <header>
 <span class="eyebrow">二次函数 · 参数实验</span>
 <h1>抛物线与线段 BC 的交点</h1>
 <p class="meta">{meta} · y = a(x + 1)(x − 3)，a ≠ 0</p>
 <p class="tags">{tag_html}</p>
 </header>
-<hr class="rule">
-<section class="demo">
+<section class="demo" style="margin-top:36px">
 <h3>函数图象</h3>
 <p class="hint">拖动滑块，观察抛物线如何穿过线段 BC（B(0, 4) 到 C(5, 4)）。红色圆点表示当前实际交点。</p>
 <canvas id="plot" width="720" height="600"></canvas>

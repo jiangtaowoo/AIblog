@@ -7,104 +7,144 @@
 <meta name="description" content="2006 年夏季刊长文中文全译：借木工与师徒经验，阐释手艺如何训练身体、注意力与判断，使人通过制作认识世界与自我。">
 <script>try{var t=localStorage.getItem('aiblog-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
-:root{--bg:#f6f4ef;--surface:rgba(255,255,255,.72);--text:#171410;--muted:#6f6a5f;--border:rgba(23,20,16,.09);--accent:#6d28d9;--code-bg:#171410;--code-text:#f3f1ea;--glow1:rgba(167,139,250,.16);--glow2:rgba(249,168,212,.13)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d0c11;--surface:rgba(255,255,255,.045);--text:#f3f1ea;--muted:#a49e90;--border:rgba(255,255,255,.09);--accent:#a78bfa;--code-bg:#000;--glow1:rgba(124,58,237,.16);--glow2:rgba(219,39,119,.11)}}
-:root[data-theme="dark"]{--bg:#0d0c11;--surface:rgba(255,255,255,.045);--text:#f3f1ea;--muted:#a49e90;--border:rgba(255,255,255,.09);--accent:#a78bfa;--code-bg:#000;--glow1:rgba(124,58,237,.16);--glow2:rgba(219,39,119,.11)}
+:root{--bg:#f6f4ef;--surface:rgba(255,255,255,.78);--text:#211c14;--muted:#756e60;--border:rgba(33,28,20,.11);--accent:#6d28d9;--code-bg:#211c14;--code-text:#f3efe4;--callout:rgba(109,40,217,.055);--glow1:rgba(167,139,250,.14);--glow2:rgba(249,168,212,.11)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121116;--surface:rgba(255,255,255,.05);--text:#ece8dd;--muted:#a79f8f;--border:rgba(255,255,255,.11);--accent:#b79cff;--code-bg:#08080a;--callout:rgba(167,139,250,.08);--glow1:rgba(124,58,237,.14);--glow2:rgba(219,39,119,.09)}}
+:root[data-theme="dark"]{--bg:#121116;--surface:rgba(255,255,255,.05);--text:#ece8dd;--muted:#a79f8f;--border:rgba(255,255,255,.11);--accent:#b79cff;--code-bg:#08080a;--callout:rgba(167,139,250,.08);--glow1:rgba(124,58,237,.14);--glow2:rgba(219,39,119,.09)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;transition:background .35s,color .35s}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;font-weight:400;-webkit-font-smoothing:antialiased;transition:background .35s,color .35s}
 .ambient{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
-.orb{position:absolute;border-radius:50%;filter:blur(70px)}
-.orb1{width:520px;height:520px;background:var(--glow1);top:-280px;left:-140px}
-.orb2{width:440px;height:440px;background:var(--glow2);top:-220px;right:-160px}
-main{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:28px 20px 80px}
-.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:56px}
-.back{color:var(--muted);text-decoration:none;font-size:14px}
+.orb{position:absolute;border-radius:50%;filter:blur(80px)}
+.orb1{width:520px;height:520px;background:var(--glow1);top:-300px;left:-160px}
+.orb2{width:440px;height:440px;background:var(--glow2);top:-240px;right:-180px}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--accent);z-index:60}
+.topbar{position:sticky;top:0;z-index:50;background:var(--surface);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);border-bottom:1px solid var(--border)}
+.topbar-in{max-width:820px;margin:0 auto;padding:0 20px;height:54px;display:flex;align-items:center;gap:14px}
+.back{color:var(--muted);text-decoration:none;font-size:14px;white-space:nowrap}
 .back:hover{color:var(--accent)}
-#theme{width:40px;height:40px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;display:grid;place-items:center}
-#theme svg{width:18px;height:18px}
-.eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
-h1{font-family:"Songti SC","STSong","Noto Serif SC",Georgia,serif;font-size:clamp(30px,5.4vw,44px);line-height:1.3;margin:16px 0 18px}
-.meta{color:var(--muted);font-size:13.5px;letter-spacing:.04em;margin:0 0 14px}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.top-title{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;color:var(--muted)}
+.top-btn{border:1px solid var(--border);background:transparent;color:var(--text);border-radius:999px;padding:6px 16px;font-size:13.5px;cursor:pointer;white-space:nowrap}
+.top-btn:hover{border-color:var(--accent);color:var(--accent)}
+#theme{width:36px;height:36px;padding:0;border-radius:50%;display:grid;place-items:center;flex:none}
+#theme svg{width:17px;height:17px}
+#toc-panel{display:none;border-top:1px dotted var(--border)}
+#toc-panel.open{display:block}
+#toc-panel ol{max-width:820px;margin:0 auto;padding:16px 20px 20px;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:4px 36px;counter-reset:toc}
+#toc-panel li{counter-increment:toc;border-bottom:1px dotted var(--border);padding:7px 0}
+#toc-panel a{color:var(--text);text-decoration:none;font-size:14.5px}
+#toc-panel a::before{content:counter(toc,decimal-leading-zero);color:var(--accent);font-family:Georgia,serif;font-style:italic;margin-right:10px;font-size:13px}
+#toc-panel a:hover{color:var(--accent)}
+main{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:64px 20px 80px}
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+.eyebrow::before{content:"";width:28px;height:2px;background:var(--accent)}
+h1{font-family:"Songti SC","STSong","Noto Serif SC",Georgia,serif;font-size:clamp(32px,5.6vw,46px);line-height:1.28;margin:20px 0 18px;font-weight:700}
+.lede{font-size:19px;line-height:1.75;color:var(--muted);margin:0 0 28px}
+.meta-row{display:flex;flex-wrap:wrap;gap:10px 34px;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:14px 0;margin:0 0 18px;font-size:13.5px}
+.meta-row span{color:var(--muted);letter-spacing:.08em;margin-right:10px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0}
 .tag{font-size:12px;padding:2px 11px;border-radius:999px;color:hsl(var(--h) 38% 38%);background:hsl(var(--h) 45% 55%/.10);border:1px solid hsl(var(--h) 40% 55%/.20)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .tag{color:hsl(var(--h) 55% 76%)}}
 :root[data-theme="dark"] .tag{color:hsl(var(--h) 55% 76%)}
-.rule{border:0;border-top:1px solid var(--border);margin:32px 0}
-.toc{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px 24px;margin-bottom:40px}
-.toc p{margin:0 0 10px;font-size:12px;letter-spacing:.2em;color:var(--muted)}
-.toc ol{margin:0;padding-left:20px}
-.toc li{margin:5px 0}
-.toc a{color:var(--text);text-decoration:none;font-size:15px}
-.toc a:hover{color:var(--accent)}
-article{font-size:17px;line-height:1.9}
-article p{margin:0 0 1.25em}
-article h2{font-family:"Songti SC","STSong","Noto Serif SC",Georgia,serif;font-size:26px;line-height:1.4;margin:2em 0 .8em;scroll-margin-top:24px}
-article h3{font-size:19px;margin:1.8em 0 .7em}
-article h4{font-size:17px;margin:1.6em 0 .6em}
-article ul,article ol{margin:0 0 1.25em;padding-left:1.5em}
-article li{margin:.45em 0}
-article blockquote{margin:1.6em 0;padding:4px 0 4px 20px;border-left:3px solid var(--accent);color:var(--muted)}
+article{font-size:17.5px;line-height:1.9;margin-top:44px;counter-reset:sec}
+article p{margin:0 0 1.35em}
+article h2{counter-increment:sec;font-family:"Songti SC","STSong","Noto Serif SC",Georgia,serif;font-size:27px;line-height:1.4;margin:2.6em 0 .9em;padding-top:1.1em;border-top:1px solid var(--border);scroll-margin-top:76px}
+article h2::before{content:counter(sec,decimal-leading-zero);display:block;font-family:Georgia,serif;font-style:italic;font-size:14px;color:var(--accent);letter-spacing:.18em;margin-bottom:10px}
+article h3{font-size:19px;margin:2em 0 .7em}
+article h4{font-size:17px;margin:1.7em 0 .6em}
+article ul,article ol{margin:0 0 1.4em;padding-left:1.4em}
+article li{margin:.55em 0}
+article ul{list-style:none;padding-left:.2em}
+article ul li{position:relative;padding-left:1.3em}
+article ul li::before{content:"";position:absolute;left:.15em;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--accent);opacity:.65}
+article blockquote{margin:1.8em 0;padding:6px 0 6px 22px;border-left:2px solid var(--accent);font-family:"Songti SC","STSong",Georgia,serif;font-size:18px}
 article blockquote p{margin:0 0 .8em}
-article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:1px 6px}
-article pre{background:var(--code-bg);color:var(--code-text);border-radius:14px;padding:18px 20px;overflow-x:auto;margin:0 0 1.4em}
-article pre code{background:none;border:0;padding:0;color:inherit;font-size:14px;line-height:1.7}
+article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86em;background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:1px 8px}
+.codeblock{background:var(--code-bg);color:var(--code-text);border-radius:14px;margin:0 0 1.5em;overflow:hidden}
+.codeblock .code-head{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-bottom:1px dotted rgba(255,255,255,.25);font-size:12.5px;letter-spacing:.1em;color:rgba(243,239,228,.65)}
+.codeblock .copy{border:1px solid rgba(255,255,255,.3);background:transparent;color:var(--code-text);border-radius:999px;padding:3px 14px;font-size:12.5px;cursor:pointer}
+.codeblock pre{margin:0;padding:16px 20px;overflow-x:auto}
+.codeblock code{background:none;border:0;padding:0;color:inherit;font-size:14px;line-height:1.75;border-radius:0}
 article a{color:var(--accent);text-decoration:none;border-bottom:1px solid currentColor}
-article hr{border:0;border-top:1px solid var(--border);margin:2.4em auto;width:56px}
-.table-wrap{overflow-x:auto;margin:0 0 1.4em;border:1px solid var(--border);border-radius:14px}
-article table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.6}
-article th,article td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
-article thead th{background:var(--surface);font-weight:600;white-space:nowrap}
-article tbody tr:last-child td{border-bottom:0}
-.fig-note{margin:1.6em 0;padding:20px;border:1px dashed var(--border);border-radius:14px;color:var(--muted);font-size:14px;text-align:center}
-footer{margin-top:64px;padding-top:24px;border-top:1px solid var(--border);color:var(--muted);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+article hr{border:0;border-top:1px solid var(--border);margin:2.6em auto;width:56px}
+.table-wrap{overflow-x:auto;margin:0 0 1.5em}
+article table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.65}
+article th,article td{padding:12px 14px 12px 0;text-align:left;border-bottom:1px dotted var(--border);vertical-align:top}
+article thead th{font-weight:700;border-bottom:1px solid var(--border);white-space:nowrap}
+.fig-note{margin:1.8em 0;padding:22px;border:1px dashed var(--border);border-radius:14px;color:var(--muted);font-size:14px;text-align:center}
+.callout{background:var(--callout);border:1px solid var(--border);border-radius:14px;padding:18px 22px;margin:0 0 1.5em;font-size:16px}
+#to-top{position:fixed;right:22px;bottom:26px;width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:var(--surface);backdrop-filter:blur(10px);color:var(--text);cursor:pointer;font-size:18px;opacity:0;pointer-events:none;transition:opacity .3s;z-index:50}
+#to-top.show{opacity:1;pointer-events:auto}
+footer{margin-top:72px;padding-top:24px;border-top:1px solid var(--border);color:var(--muted);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 footer a{color:var(--muted)}
+@media(max-width:680px){main{padding-top:44px}#toc-panel ol{grid-template-columns:1fr}article{font-size:17px}.top-title{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <div class="ambient" aria-hidden="true"><div class="orb orb1"></div><div class="orb orb2"></div></div>
+<div id="progress"></div>
+<div class="topbar"><div class="topbar-in">
+<a class="back" href="../index.html">← 个人博客</a>
+<span class="top-title">工艺课：一种灵魂技艺｜中文全译</span>
+<button class="top-btn" id="toc-btn">目录</button>
+<button class="top-btn" id="theme" aria-label="切换深浅色" title="切换深浅色"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+</div><nav id="toc-panel"><ol><li><a href="#sec-1">核心论点</a></li><li><a href="#sec-2">导言：工艺课正在消失</a></li><li><a href="#sec-3">体力劳动的心灵吸引力</a></li><li><a href="#sec-4">体力劳动的认知要求</a></li><li><a href="#sec-5">工艺美术运动与流水线</a></li><li><a href="#sec-6">蓝领工作的退化</a></li><li><a href="#sec-7">白领工作的退化</a></li><li><a href="#sec-8">作为斯多葛主义者的工匠</a></li><li><a href="#sec-9">作者说明</a></li><li><a href="#sec-10">阅读提示</a></li></ol></nav></div>
 <main>
-<div class="topbar"><a class="back" href="../index.html">← 个人博客</a>
-<button id="theme" aria-label="切换深浅色" title="切换深浅色"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div>
 <header>
 <span class="eyebrow">Kimi · Article</span>
 <h1>工艺课：一种灵魂技艺｜中文全译</h1>
-<p class="meta">2026-12-18 · Kimi</p>
+<p class="lede">2006 年夏季刊长文中文全译：借木工与师徒经验，阐释手艺如何训练身体、注意力与判断，使人通过制作认识世界与自我。</p>
+<div class="meta-row"><div><span>收录</span>2026-12-18</div><div><span>来源</span>Kimi</div></div>
 <p class="tags"><span class="tag" style="--h:283">手工艺</span><span class="tag" style="--h:322">木工</span><span class="tag" style="--h:17">灵魂技艺</span></p>
 </header>
-<hr class="rule">
-<nav class="toc"><p>目录</p><ol><li><a href="#sec-1">核心论点</a></li><li><a href="#sec-2">1. 导言：工艺课正在消失</a></li><li><a href="#sec-3">2. 体力劳动的心灵吸引力</a></li><li><a href="#sec-4">3. 体力劳动的认知要求</a></li><li><a href="#sec-5">4. 工艺美术运动与流水线</a></li><li><a href="#sec-6">5. 蓝领工作的退化</a></li><li><a href="#sec-7">6. 白领工作的退化</a></li><li><a href="#sec-8">7. 作为斯多葛主义者的工匠</a></li><li><a href="#sec-9">8. 作者说明</a></li><li><a href="#sec-10">阅读提示</a></li></ol></nav>
 <article>
-<p>这是马修·B·克劳福德（Matthew B. Crawford）的文章《Shop Class as Soulcraft》，2006 年发表于美国季刊 <em>The New Atlantis</em> 夏季刊。他做过电工、开过摩托车修理店，也在大学和智库待过；文章写的正是这两种生活之间的张力。</p>
+<p>这是马修·B·克劳福德（Matthew B. Crawford）的文章《Shop Class as Soulcraft》，2006 年发表于美国季刊 <em>The New Atlantis</em> 夏季刊。克劳福德十四岁做电工助手，开过电气承包公司，在智库工作过，又辞职去修摩托车。文章写的正是两种生活之间的张力：一种工作让你觉得自己是个完整的人，另一种慢慢把判断力从你手里抽走。</p>
 <h2 id="sec-1">核心论点</h2>
-<p>熟练的体力劳动不只是谋生：它同时给人内在的满足、真实的认知挑战，和一种不依附他人评价的自尊。学校取消工艺课、把所有人推向「知识工作」，可能恰恰把年轻人送进越来越不需要判断力的工作。值得追求的，是能充分调用人的能力的工作。</p>
+<p>克劳福德的主张可以压缩成三句。第一，熟练的体力劳动同时提供三样东西：内在的满足感、真实的认知挑战、以及一种不依附他人评价的自尊。第二，学校取消工艺课、把所有人推向「知识工作」，建立在「未来属于纯粹信息经济」的可疑想象上；实际上技工行业并未消失，办公室工作却正经历同样的退化。第三，值得追求的工作标准只有一个：尽可能充分调用人的能力。这条标准恰恰与现代经济把「思考」与「执行」切开的逻辑相冲突。</p>
 <h2 id="sec-2">1. 导言：工艺课正在消失</h2>
-<p>学校在处理旧机床，工艺课被裁撤，学生被一律培养成「知识工作者」；日常器物也越来越被设计成不可拆、不可懂的黑箱。克劳福德质疑「未来属于纯粹信息经济」的想象：技工行业并未消失，消失的只是社会对它的尊重。<strong>关键概念：虚拟主义、动手能力。</strong></p>
+<p>文章从一个具体场景切入：弗吉尼亚州的二手设备仓库和 eBay 上，堆满了从学校流出的车床、铣床和台锯——工艺课正在被裁撤。与此同时，日常器物越来越被设计成不可拆、不可懂的黑箱：汽车引擎盖下还有一层盖子，小家电要用特殊螺丝刀才能打开，而几十年前西尔斯的商品目录还会附上分解零件图。克劳福德把这种变化读作一种栖居方式的转变：人变得更被动、更依赖他人，亲手处置事物的机会越来越少。他随即质疑两种「务实」的反对意见——经济学家说自己动手有机会成本，教育者说培养技工不负责任——指出它们其实源于一种唯心主义：执意把年轻人引向最缥缈、最缺乏实体感的工作。他称这种未来想象为「虚拟主义」：仿佛人可以摆脱物质现实，在纯粹的信息经济中滑行。而现实是，制造业岗位可以外移，露台和汽车却没法外包，建筑与汽修长期缺人。<strong>关键概念：虚拟主义、动手能力、黑箱化。</strong></p>
 <h2 id="sec-3">2. 体力劳动的心灵吸引力</h2>
-<p>电工合上开关、灯亮起来的瞬间，是胜任力最直接的证明，无需谁来颁发「自尊」；作品的成败由现实裁判，无法靠话术掩盖。借阿伦特与桑内特，克劳福德指出耐用器物承载记忆，而工匠服从事物本身的客观标准，这种确切感能抵御消费主义与煽动话术。<strong>关键概念：工匠精神、客观标准。</strong></p>
+<p>这一节写满足感的来源。电工合上开关、灯亮起来的瞬间，是能动性与胜任力最直接的体验；导管在配电箱前弯成流畅曲线、最后汇于同一平面的工艺，会让同行肃然起敬，哪怕作品最终被封进墙里。克劳福德把工匠精神定义为「为了把事情本身做好而渴望把它做好」，并借科耶夫说明：劳动者在自己改造过的世界中认出自己，自我显现因此有了客观凭据，不必喋喋不休地解释自身价值——大楼立在那里，汽车重新发动了。借阿伦特，他谈耐用器物如何承载记忆——自己做的桃花心木咖啡桌，缺陷与划痕都会成为未来生活的记忆层。借桑内特，他指出工匠服从事物本身的客观标准，与追逐新奇的消费主义正相反；懂生产过程的人也不易被广告操纵，这种服从「正确做法」的习惯还给人抵御煽动的心理立足点。<strong>关键概念：工匠精神、客观标准、自我显现。</strong></p>
 <h2 id="sec-4">3. 体力劳动的认知要求</h2>
-<p>体力劳动同样是脑力劳动：蒸汽机与游标尺说明工艺实践常走在科学理论前面；折纸软件的例子说明，数学上正确的方案未必「切实可行」。他修理老摩托车的经验是本节高潮——诊断需要想象因果链、权衡排查风险、依靠声音与气味的经验库，很难被算法化。<strong>关键概念：实践认知、诊断判断。</strong></p>
+<p>本节正面反驳「体力劳动不动脑」。克劳福德先举两个历史例子：蒸汽机是机械师在观察体积、压力、温度关系中发明的，理论科学家当时还困在热质说里，工艺实践走在了科学理解前面；1631 年的游标尺把连续测量变成离散数字，是一种早于微积分的「机械微积分」。再举折纸软件 HyperGami 的例子：程序给出的展开图数学上正确，却把八个细长三角形拼到同一顶点，实际根本做不出来——「切实可行」无法只用数学术语形式化，约束只能从身体实践中获知。文章的高潮是他修理老摩托车的经验：诊断要先想象因果链、评估各种故障的可能性，依靠声音、气味、触感的经验库，还要把排查路径本身的风险算进去（比如本田发动机盖上滑丝的螺钉，拆它可能引入新故障）。老车的故障知识靠机械师社群口耳相传，判断靠经验直觉而非规则。他的结论是：修理店里的思考比智库还多，而且「摩托车机械师」在社会中立刻被理解、被需要，这种嵌入感是智库工作给不了的。<strong>关键概念：实践认知、诊断判断、切实可行。</strong></p>
 <h2 id="sec-5">4. 工艺美术运动与流水线</h2>
-<p>世纪之交的工艺美术运动，一面是中上层阶级逃离办公室异化的自我疗愈，一面被用来安抚工人：只要心态正确，任何工作都可「富有艺术性」。1917 年《史密斯—休斯法案》把动手训练分成两轨——素质教育与流水线预备训练，思与行的分割由此制度化为「白领／蓝领」二分。<strong>关键概念：工艺意识形态、双轨教育。</strong></p>
+<p>这一节回溯历史，解释工艺课何以消亡。世纪之交，官僚化让文书工作激增，中上层阶级兴起工艺美术运动：办公室职员周末躲进地下室工坊，用手工活恢复精神，工艺成了逃离异化的自我疗愈。但同一套话语也被用来安抚工人——只要心态正确，任何工作都可以「富有艺术性」，注意力于是从劳动条件被转移到劳动者心态。1917 年《史密斯—休斯法案》把动手训练制度化为两轨：管理阶层孩子的工艺课是素质补充，劳工孩子的「工业工艺」则是流水线预备训练。这恰好映射了流水线对劳动的切割：认知与执行分离，「白领／蓝领」二分由此而来，而它包含两个错误——假定蓝领工作无须动脑，又假定白领工作仍明显具有脑力性质。<strong>关键概念：工艺意识形态、双轨教育、思行分割。</strong></p>
 <h2 id="sec-6">5. 蓝领工作的退化</h2>
-<p>借布雷弗曼的分析，克劳福德指出泰勒「科学管理」的实质：把工人头脑中的知识收归管理层，再以细密指令发还，让熟练工可被廉价的非熟练工替代。福特流水线则说明，工人最初的厌恶如何被翻倍工资与消费债务驯服。<strong>关键概念：科学管理、抽象劳动。</strong></p>
+<p>借布雷弗曼《劳动与垄断资本》的分析，克劳福德指出泰勒「科学管理」的实质不是效率，而是成本：把分散在工人头脑中的传统知识收归管理层，分类列表成规则公式，再以细密指令发还给工人，于是熟练工可以被更廉价的非熟练工替代，整个熟练工种随之消失。时间与动作分析把人的能力拆解为抽象动作，流水线是其最纯粹的形态。福特 1913 年引入流水线时工人大批离职，每增加 100 名员工要招 963 人；工人的「习惯化」靠的是日工资翻倍（福特自承这是最出色的削减成本措施，因为可以借此加快传送带）和消费债务——分期付款把欲望变成规训。<strong>关键概念：科学管理、抽象劳动、工资作为补偿。</strong></p>
 <h2 id="sec-7">6. 白领工作的退化</h2>
-<p>同样的逻辑在办公室重演：「专家系统」抽取专家的经验法则固化进软件，多数从业者不再原创判断，只是传播系统给出的建议。知识工作并未普遍升级，而是认知要素向少数精英集中，其余人滑向文员式的例行操作。<strong>关键概念：专家系统、认知分层。</strong></p>
+<p>同样的逻辑正在办公室重演。「专家系统」最初为军方和产业开发，后来进入医疗、金融、法律：知识工程师花数周访谈专家，把成百上千条经验法则固化进软件，判断力就此从从业者转移到雇主。被克隆的专家获得永生，被取代的是其他专家和未来专家——多数人不再原创判断，只是传播系统给出的建议。克劳福德提醒，不要相信「知识工作普遍升级」的图景：认知要素正向越来越少的精英集中，其余人面对的是文员工作的汪洋。用「未来工作」的言辞把所有学生赶进办公隔间，可能恰恰是一种培养文员的工具，正如当年的工艺意识形态为流水线预备工人。<strong>关键概念：专家系统、认知分层、时间与思维研究。</strong></p>
 <h2 id="sec-8">7. 作为斯多葛主义者的工匠</h2>
-<p>克劳福德不提供行动纲领，只指出木工、管道、汽修这类非例行化手艺因现场千变万化，仍要求完整的人在场。给年轻人的建议是：照样上大学、认真读通识，但暑假去学一门手艺。<strong>关键概念：斯多葛式理想、非例行化劳动。</strong></p>
+<p>克劳福德不提供行动纲领，只作一个观察：工厂之外的非例行化体力劳动——木工、管道、汽修——因现场物理条件千变万化，难以被交给流程执行，仍要求审慎与随机应变，要求完整的人在场。对于想凭自身能力生活的人，技工行业是天然归宿：既摆脱令人麻木的抽象化，也摆脱经济生活里阴险的希望与不安全感，这就是他说的斯多葛式理想。给年轻人的建议出人意料地温和：照样上大学，带着工匠精神认真读通识人文学科和科学；暑假里，学一门手艺。<strong>关键概念：斯多葛式理想、非例行化劳动。</strong></p>
 <h2 id="sec-9">8. 作者说明</h2>
-<p>克劳福德时任弗吉尼亚大学文化高等研究院博士后研究员，并担任 <em>The New Atlantis</em> 特约编辑——这解释了文章的质地：既是哲学随笔，也带着一线手艺人的现场感。</p>
+<p>克劳福德时任弗吉尼亚大学文化高等研究院博士后研究员，并担任 <em>The New Atlantis</em> 特约编辑。这解释了文章的质地：它既是带哲学引用的随笔，也带着一线手艺人的现场感，论证在书斋与车间之间来回穿行。</p>
 <h2 id="sec-10">阅读提示</h2>
-<p>最动人的不在结论，而在论证的质地，摩托车修理店的段落尤其值得细读。不妨对照今天的 AI 浪潮想一想：当判断力被系统接管，人还剩下什么？中文全译见原页：<a href="https://2do4jvwrjejpo.ok.kimi.link" target="_blank" rel="noopener">工艺课：一种灵魂技艺｜中文全译</a>。</p>
+<p>这篇文章最动人的不在结论，而在论证的质地：导管的曲线、桃花心木桌子、化油器的气味，抽象命题总有具体锚点，摩托车修理段落是全篇认知论点的证据核心。不妨对照今天的 AI 浪潮想一想：当判断力被系统接管，人还剩下什么？中文全译见原页：<a href="https://2do4jvwrjejpo.ok.kimi.link" target="_blank" rel="noopener">工艺课：一种灵魂技艺｜中文全译</a>。</p>
 </article>
 <footer><span>个人博客 · 与 AI 对话生成的文章</span><a href="https://2do4jvwrjejpo.ok.kimi.link" target="_blank" rel="noopener">查看 Kimi 原页 ↗</a></footer>
 </main>
+<button id="to-top" aria-label="回到顶部">↑</button>
 <script>
+const root=document.documentElement;
 document.getElementById('theme').addEventListener('click',()=>{
-  const root=document.documentElement;
   const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
   root.dataset.theme=dark?'light':'dark';
   try{localStorage.setItem('aiblog-theme',root.dataset.theme)}catch(e){}
 });
+const tocBtn=document.getElementById('toc-btn'),tocPanel=document.getElementById('toc-panel');
+if(tocBtn)tocBtn.addEventListener('click',()=>tocPanel.classList.toggle('open'));
+if(tocPanel)tocPanel.addEventListener('click',e=>{if(e.target.tagName==='A')tocPanel.classList.remove('open')});
+const progress=document.getElementById('progress'),toTop=document.getElementById('to-top');
+addEventListener('scroll',()=>{
+  const h=document.documentElement,max=h.scrollHeight-h.clientHeight;
+  progress.style.width=(max>0?h.scrollTop/max*100:0)+'%';
+  toTop.classList.toggle('show',h.scrollTop>600);
+},{passive:true});
+toTop.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+document.querySelectorAll('.codeblock .copy').forEach(btn=>btn.addEventListener('click',async()=>{
+  const code=btn.closest('.codeblock').querySelector('code').innerText;
+  try{await navigator.clipboard.writeText(code);btn.textContent='已复制'}catch(e){btn.textContent='复制失败'}
+  setTimeout(()=>btn.textContent='复制',1600);
+}));
 </script>
 </body>
 </html>
