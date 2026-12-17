@@ -281,13 +281,12 @@ def md_to_html(md):
                     else:
                         items.append(("", parts[0], ""))
                 if kind == "layers":
-                    total = len(items)
                     rows = []
                     for idx, (title, label, desc) in enumerate(items):
-                        inset = (total - 1 - idx) * 6
+                        if idx:
+                            rows.append('<div class="layer-arrow" aria-hidden="true"><svg viewBox="0 0 24 36" width="18" height="27"><path d="M12 2v28M5 23l7 8 7-8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>')
                         rows.append(
-                            f'<div class="layer" style="margin-inline:{inset}%">'
-                            f'<span class="comp-label">{esc(label)}</span>'
+                            '<div class="layer">'
                             f'<strong class="comp-title">{_inline(title)}</strong>'
                             f'<p>{_inline(desc)}</p></div>'
                         )
@@ -415,6 +414,7 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,B
 .top-title{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;color:var(--muted)}
 .top-btn{border:1px solid var(--border);background:transparent;color:var(--text);border-radius:999px;padding:6px 16px;font-size:13.5px;cursor:pointer;white-space:nowrap}
 .top-btn:hover{border-color:var(--accent);color:var(--accent)}
+a.top-btn{text-decoration:none;display:inline-block}
 #theme{width:36px;height:36px;padding:0;border-radius:50%;display:grid;place-items:center;flex:none}
 #theme svg{width:17px;height:17px}
 #toc-panel{display:none;border-top:1px dotted var(--border)}
@@ -467,19 +467,22 @@ article thead th{font-weight:700;border-bottom:1px solid var(--border);white-spa
 footer{margin-top:72px;padding-top:24px;border-top:1px solid var(--border);color:var(--muted);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 footer a{color:var(--muted)}
 
-.layers{margin:2.2em 0;display:flex;flex-direction:column;gap:10px}
-.layer{border:1px solid var(--border);border-radius:16px;padding:20px 24px;background:var(--surface);text-align:center;box-shadow:0 10px 28px rgba(0,0,0,.05)}
-.layer p{margin:6px 0 0;color:var(--muted);font-size:15.5px;line-height:1.7}
+.layers{margin:2.4em 0}
+.layer{border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:26px 16px;text-align:center}
+.layer p{margin:8px 0 0;color:var(--muted);font-size:15.5px;line-height:1.7}
+.layer-arrow{display:flex;justify-content:center;padding:14px 0;color:var(--accent)}
 .comp-label{display:block;font-size:11.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
-.comp-title{font-family:"Songti SC","STSong","Noto Serif SC",Georgia,serif;font-size:21px;font-weight:700}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:2em 0}
-.comp-card{border:1px solid var(--border);border-radius:16px;padding:20px 22px;background:var(--surface)}
+.comp-title{font-family:"Songti SC","STSong","Noto Serif SC",Georgia,serif;font-size:22px;font-weight:700}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;margin:2em 0}
+.comp-card{border-top:1px solid var(--border);padding:20px 2px 22px}
 .comp-card p{margin:8px 0 0;color:var(--muted);font-size:15.5px;line-height:1.75}
 .flow{display:flex;flex-direction:column;margin:2em 0}
-.flow .comp-card{position:relative}
-.flow .comp-card:not(:last-child){margin-bottom:34px}
-.flow .comp-card:not(:last-child)::after{content:"↓";position:absolute;left:50%;bottom:-30px;transform:translateX(-50%);color:var(--accent);font-size:18px}
-.callout-label{display:block;font-size:12px;letter-spacing:.22em;color:var(--accent);margin-bottom:8px;font-weight:700}
+.flow .comp-card{position:relative;border-top:0;border-bottom:1px dotted var(--border);padding:18px 2px 20px}
+.flow .comp-card:first-child{border-top:1px solid var(--border)}
+.flow .comp-card:not(:last-child){margin-bottom:30px}
+.flow .comp-card:not(:last-child)::after{content:"↓";position:absolute;left:50%;bottom:-27px;transform:translateX(-50%);color:var(--accent);font-size:17px}
+.callout{background:transparent;border:1px dashed var(--border);border-radius:4px}
+.callout-label{display:block;font-size:12.5px;letter-spacing:.14em;color:var(--accent);margin-bottom:8px;font-weight:700}
 .callout p{margin:0 0 .7em}
 .callout p:last-child{margin-bottom:0}
 article ul.lead-list{padding-left:0}
@@ -487,9 +490,10 @@ article ul.lead-list li{padding:14px 2px;border-bottom:1px dotted var(--border);
 article ul.lead-list li:first-child{border-top:1px solid var(--border)}
 article ul.lead-list li::before{display:none}
 article ol{list-style:none;padding-left:0;counter-reset:step}
-article ol li{counter-increment:step;position:relative;padding-left:46px;margin:1em 0}
-article ol li::before{content:counter(step);position:absolute;left:0;top:.18em;width:30px;height:30px;border:1px solid var(--accent);color:var(--accent);border-radius:50%;display:grid;place-items:center;font-family:Georgia,serif;font-style:italic;font-size:14px}
-@media(max-width:680px){.cards{grid-template-columns:1fr}.layer{padding:16px 14px}}
+article ol li{counter-increment:step;position:relative;padding:16px 0 16px 52px;margin:0;border-bottom:1px solid var(--border)}
+article ol li:first-child{border-top:1px solid var(--border)}
+article ol li::before{content:counter(step);position:absolute;left:2px;top:12px;font-family:Georgia,serif;font-size:26px;color:var(--accent)}
+@media(max-width:680px){.cards{grid-template-columns:1fr}.layer{padding:22px 8px}}
 @media(max-width:680px){main{padding-top:44px}#toc-panel ol{grid-template-columns:1fr}article{font-size:17px}.top-title{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 """
@@ -521,6 +525,11 @@ def render_post(article, md_text):
         if original
         else ""
     )
+    original_btn = (
+        f'<a class="top-btn" href="{esc(original)}" target="_blank" rel="noopener">Kimi 原文 ↗</a>'
+        if original
+        else ""
+    )
     return f"""<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -537,6 +546,7 @@ def render_post(article, md_text):
 <div class="topbar"><div class="topbar-in">
 <a class="back" href="../index.html">← 个人博客</a>
 <span class="top-title">{esc(article.get('title', ''))}</span>
+{original_btn}
 {toc_btn}
 <button class="top-btn" id="theme" aria-label="切换深浅色" title="切换深浅色"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
 </div>{toc_html}</div>
