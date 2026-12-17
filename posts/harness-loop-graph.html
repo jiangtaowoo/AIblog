@@ -105,6 +105,20 @@ article ol li{counter-increment:step;position:relative;padding:16px 0 16px 52px;
 article ol li:first-child{border-top:1px solid var(--border)}
 article ol li::before{content:counter(step);position:absolute;left:2px;top:12px;font-family:Georgia,serif;font-size:26px;color:var(--accent)}
 @media(max-width:680px){.cards{grid-template-columns:1fr}.layer{padding:22px 8px}}
+
+.nest{margin:2.4em 0}
+.nest-level{border:1px solid var(--border);border-radius:2px;padding:24px 28px 20px;background:var(--surface)}
+.nest-level .nest-level{margin:20px 9% 4px;background:transparent}
+.nest-head p{margin:6px 0 0;color:var(--muted);font-size:15.5px;line-height:1.7}
+.nest-core{background:var(--bg)}
+@media(max-width:680px){.nest-level{padding:18px 14px 14px}.nest-level .nest-level{margin-inline:4%}}
+
+.panel{border:1px solid var(--border);border-radius:2px;background:var(--surface);margin:2em 0;padding:6px 24px}
+.panel-row{padding:16px 0;border-bottom:1px dotted var(--border)}
+.panel-row:last-child{border-bottom:0}
+.panel-title{font-size:17px;font-weight:700}
+.panel-row p{margin:5px 0 0;color:var(--muted);font-size:15.5px;line-height:1.7}
+.panel-row .comp-label{margin-bottom:3px}
 @media(max-width:680px){main{padding-top:44px}#toc-panel ol{grid-template-columns:1fr}article{font-size:17px}.top-title{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -156,7 +170,7 @@ article ol li::before{content:counter(step);position:absolute;left:2px;top:12px;
 <p>三层各自管辖一种问题</p>
 <div class="cards"><div class="comp-card"><span class="comp-label">HARNESS</span><strong class="comp-title">Harness · 空间</strong><p>Agent 能看见、操作和记住什么</p></div><div class="comp-card"><span class="comp-label">LOOP</span><strong class="comp-title">Loop · 时间</strong><p>它如何持续尝试，直到拿出证据</p></div><div class="comp-card"><span class="comp-label">GRAPH</span><strong class="comp-title">Graph · 路线</strong><p>下一步运行什么，以及由谁运行</p></div></div>
 <p><strong>它们彼此嵌套。</strong></p>
-<div class="layers"><div class="layer"><strong class="comp-title">Loop + Model · 循环与模型</strong><p>模型在循环中调用工具、接收结果并继续尝试</p></div><div class="layer-arrow" aria-hidden="true"><svg viewBox="0 0 24 36" width="18" height="27"><path d="M12 2v28M5 23l7 8 7-8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="layer"><strong class="comp-title">Graph · 任务路线</strong><p>决定节点之间如何交接</p></div><div class="layer-arrow" aria-hidden="true"><svg viewBox="0 0 24 36" width="18" height="27"><path d="M12 2v28M5 23l7 8 7-8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="layer"><strong class="comp-title">Harness · 运行支撑层</strong><p>承载整个任务图与所有工作条件</p></div></div>
+<div class="nest"><div class="nest-level"><div class="nest-head"><span class="comp-label">OUTER</span><strong class="comp-title">Harness · 运行支撑层</strong><p>承载整个任务图与所有工作条件</p></div><div class="nest-level"><div class="nest-head"><span class="comp-label">ROUTE</span><strong class="comp-title">Graph · 任务路线</strong><p>决定节点之间如何交接</p></div><div class="nest-level nest-core"><div class="nest-head"><span class="comp-label">INNER</span><strong class="comp-title">Loop + Model · 循环与模型</strong><p>模型在循环中调用工具、接收结果并继续尝试</p></div></div></div></div></div>
 <p>模型在 Loop 内运行；Loop 是 Graph 中的一个节点；Graph 在 Harness 内运行。</p>
 <p>每一层回答一个问题：</p>
 <div class="cards"><div class="comp-card"><span class="comp-label">HARNESS</span><strong class="comp-title">它能完成工作吗？</strong><p>先问空间：工具、文件、权限是否齐备</p></div><div class="comp-card"><span class="comp-label">LOOP</span><strong class="comp-title">它证明工作完成了吗？</strong><p>再问证据：检查是否真的通过</p></div><div class="comp-card"><span class="comp-label">GRAPH</span><strong class="comp-title">接下来发生什么？</strong><p>最后问路线：下一步运行什么、由谁运行</p></div></div>
@@ -255,7 +269,7 @@ never  不要修改 migrations/</code></pre></div>
 <p>如果它接受模型自己的说法，那么无论包含多少步骤，它都只是一个“自我报告循环”。</p>
 <h3>Loop 阶梯</h3>
 <p>Loop 分为多个层级，每一层都包裹下一层：</p>
-<div class="layers"><div class="layer"><strong class="comp-title">L0 · Agent 循环</strong><p>模型 → 工具 → 结果 → 模型（秒级）</p></div><div class="layer-arrow" aria-hidden="true"><svg viewBox="0 0 24 36" width="18" height="27"><path d="M12 2v28M5 23l7 8 7-8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="layer"><strong class="comp-title">L1 · 验证循环</strong><p>行动 → 检查 → 修复（分钟级）</p></div><div class="layer-arrow" aria-hidden="true"><svg viewBox="0 0 24 36" width="18" height="27"><path d="M12 2v28M5 23l7 8 7-8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="layer"><strong class="comp-title">L2 · 审查循环</strong><p>构建者 → 独立裁判 → 修复（数分钟至数小时）</p></div><div class="layer-arrow" aria-hidden="true"><svg viewBox="0 0 24 36" width="18" height="27"><path d="M12 2v28M5 23l7 8 7-8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="layer"><strong class="comp-title">L3 · 会话循环</strong><p>全新会话、同一目标、文件承接状态（数小时至数天）</p></div><div class="layer-arrow" aria-hidden="true"><svg viewBox="0 0 24 36" width="18" height="27"><path d="M12 2v28M5 23l7 8 7-8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="layer"><strong class="comp-title">L4 · 触发循环</strong><p>事件或时钟启动运行（数天至数周）</p></div><div class="layer-arrow" aria-hidden="true"><svg viewBox="0 0 24 36" width="18" height="27"><path d="M12 2v28M5 23l7 8 7-8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="layer"><strong class="comp-title">L5 · 改进循环</strong><p>轨迹 → 修改 Harness（数周至数月）</p></div></div>
+<div class="panel"><div class="panel-row"><span class="comp-label">SECONDS</span><strong class="panel-title">L0 · Agent 循环</strong><p>模型 → 工具 → 结果 → 模型（秒级）</p></div><div class="panel-row"><span class="comp-label">MINUTES</span><strong class="panel-title">L1 · 验证循环</strong><p>行动 → 检查 → 修复（分钟级）</p></div><div class="panel-row"><span class="comp-label">HOURS</span><strong class="panel-title">L2 · 审查循环</strong><p>构建者 → 独立裁判 → 修复（数分钟至数小时）</p></div><div class="panel-row"><span class="comp-label">DAYS</span><strong class="panel-title">L3 · 会话循环</strong><p>全新会话、同一目标、文件承接状态（数小时至数天）</p></div><div class="panel-row"><span class="comp-label">WEEKS</span><strong class="panel-title">L4 · 触发循环</strong><p>事件或时钟启动运行（数天至数周）</p></div><div class="panel-row"><span class="comp-label">MONTHS</span><strong class="panel-title">L5 · 改进循环</strong><p>轨迹 → 修改 Harness（数周至数月）</p></div></div>
 <p>只有在下一层足够坚固时，才向上攀爬。</p>
 <h4>L0：Agent 循环</h4>
 <p>每个 Agent 都自带。模型停止调用工具时，它就停止；这是模型的决定，不是经过检查的状态。这就是它过早声称“已修复”的原因。</p>
@@ -365,7 +379,7 @@ return escalate_to_human(state)</code></pre></div>
 <h4>4. 冻结已通过的部分</h4>
 <p>节点一旦通过门，其输出就是只读。后续失败时，只带反馈重新运行失败节点。重新运行已经合格的工作，等于免费送它一次被破坏的机会。</p>
 <h3>按撤销成本设门</h3>
-<div class="layers"><div class="layer"><strong class="comp-title">一键可撤销</strong><p>文档、测试、单个函数——全部通过即可交付</p></div><div class="layer-arrow" aria-hidden="true"><svg viewBox="0 0 24 36" width="18" height="27"><path d="M12 2v28M5 23l7 8 7-8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="layer"><strong class="comp-title">清理可撤销</strong><p>共享辅助函数、认证、Schema——全部通过 + 轨迹 + 第二意见</p></div><div class="layer-arrow" aria-hidden="true"><svg viewBox="0 0 24 36" width="18" height="27"><path d="M12 2v28M5 23l7 8 7-8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="layer"><strong class="comp-title">不可撤销</strong><p>数据库迁移、删除、邮件、资金——人工签署</p></div></div>
+<div class="panel"><div class="panel-row"><span class="comp-label">REVERSIBLE</span><strong class="panel-title">一键可撤销</strong><p>文档、测试、单个函数——全部通过即可交付</p></div><div class="panel-row"><span class="comp-label">CLEANUP</span><strong class="panel-title">清理可撤销</strong><p>共享辅助函数、认证、Schema——全部通过 + 轨迹 + 第二意见</p></div><div class="panel-row"><span class="comp-label">IRREVERSIBLE</span><strong class="panel-title">不可撤销</strong><p>数据库迁移、删除、邮件、资金——人工签署</p></div></div>
 <p>你是 Graph 中最慢、最昂贵的节点。</p>
 <p>目标不是构建一个永远不需要你的 Agent，而是只把你放在错误无法撤回的位置。</p>
 <blockquote><p><strong>Harrison Chase · @hwchase17</strong>（原帖 ↗ x.com）</p><p>理解 LangGraph 的另一种方式：它是一种轻松创建状态机的方法。</p><p>状态机 = 带标签的有向图。</p><p>把复杂 LLM 系统视为状态机，而不是自主 Agent，通常有助于施加更多控制。</p></blockquote>

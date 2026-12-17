@@ -105,6 +105,20 @@ article ol li{counter-increment:step;position:relative;padding:16px 0 16px 52px;
 article ol li:first-child{border-top:1px solid var(--border)}
 article ol li::before{content:counter(step);position:absolute;left:2px;top:12px;font-family:Georgia,serif;font-size:26px;color:var(--accent)}
 @media(max-width:680px){.cards{grid-template-columns:1fr}.layer{padding:22px 8px}}
+
+.nest{margin:2.4em 0}
+.nest-level{border:1px solid var(--border);border-radius:2px;padding:24px 28px 20px;background:var(--surface)}
+.nest-level .nest-level{margin:20px 9% 4px;background:transparent}
+.nest-head p{margin:6px 0 0;color:var(--muted);font-size:15.5px;line-height:1.7}
+.nest-core{background:var(--bg)}
+@media(max-width:680px){.nest-level{padding:18px 14px 14px}.nest-level .nest-level{margin-inline:4%}}
+
+.panel{border:1px solid var(--border);border-radius:2px;background:var(--surface);margin:2em 0;padding:6px 24px}
+.panel-row{padding:16px 0;border-bottom:1px dotted var(--border)}
+.panel-row:last-child{border-bottom:0}
+.panel-title{font-size:17px;font-weight:700}
+.panel-row p{margin:5px 0 0;color:var(--muted);font-size:15.5px;line-height:1.7}
+.panel-row .comp-label{margin-bottom:3px}
 @media(max-width:680px){main{padding-top:44px}#toc-panel ol{grid-template-columns:1fr}article{font-size:17px}.top-title{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>

@@ -256,7 +256,7 @@ def md_to_html(md):
         if not stripped:
             i += 1
             continue
-        dm = re.match(r"^:::(layers|cards|flow|callout)\s*(.*)$", stripped)
+        dm = re.match(r"^:::(layers|cards|flow|callout|nest|rows)\s*(.*)$", stripped)
         if dm:
             kind, arg = dm.group(1), dm.group(2).strip()
             i += 1
@@ -291,6 +291,31 @@ def md_to_html(md):
                             f'<p>{_inline(desc)}</p></div>'
                         )
                     out.append('<div class="layers">' + "".join(rows) + "</div>")
+                elif kind == "nest":
+                    # items 自外而内：逐层包裹，内层在最里面
+                    inner = ""
+                    for title, label, desc in reversed(items):
+                        core = " nest-core" if not inner else ""
+                        inner = (
+                            f'<div class="nest-level{core}">'
+                            '<div class="nest-head">'
+                            f'<span class="comp-label">{esc(label)}</span>'
+                            f'<strong class="comp-title">{_inline(title)}</strong>'
+                            f'<p>{_inline(desc)}</p></div>'
+                            + inner
+                            + "</div>"
+                        )
+                    out.append('<div class="nest">' + inner + "</div>")
+                elif kind == "rows":
+                    rows = []
+                    for title, label, desc in items:
+                        rows.append(
+                            '<div class="panel-row">'
+                            f'<span class="comp-label">{esc(label)}</span>'
+                            f'<strong class="panel-title">{_inline(title)}</strong>'
+                            f'<p>{_inline(desc)}</p></div>'
+                        )
+                    out.append('<div class="panel">' + "".join(rows) + "</div>")
                 else:
                     rows = []
                     for title, label, desc in items:
@@ -494,6 +519,20 @@ article ol li{counter-increment:step;position:relative;padding:16px 0 16px 52px;
 article ol li:first-child{border-top:1px solid var(--border)}
 article ol li::before{content:counter(step);position:absolute;left:2px;top:12px;font-family:Georgia,serif;font-size:26px;color:var(--accent)}
 @media(max-width:680px){.cards{grid-template-columns:1fr}.layer{padding:22px 8px}}
+
+.nest{margin:2.4em 0}
+.nest-level{border:1px solid var(--border);border-radius:2px;padding:24px 28px 20px;background:var(--surface)}
+.nest-level .nest-level{margin:20px 9% 4px;background:transparent}
+.nest-head p{margin:6px 0 0;color:var(--muted);font-size:15.5px;line-height:1.7}
+.nest-core{background:var(--bg)}
+@media(max-width:680px){.nest-level{padding:18px 14px 14px}.nest-level .nest-level{margin-inline:4%}}
+
+.panel{border:1px solid var(--border);border-radius:2px;background:var(--surface);margin:2em 0;padding:6px 24px}
+.panel-row{padding:16px 0;border-bottom:1px dotted var(--border)}
+.panel-row:last-child{border-bottom:0}
+.panel-title{font-size:17px;font-weight:700}
+.panel-row p{margin:5px 0 0;color:var(--muted);font-size:15.5px;line-height:1.7}
+.panel-row .comp-label{margin-bottom:3px}
 @media(max-width:680px){main{padding-top:44px}#toc-panel ol{grid-template-columns:1fr}article{font-size:17px}.top-title{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 """

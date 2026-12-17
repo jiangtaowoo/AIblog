@@ -74,10 +74,10 @@ Graph · 路线 | GRAPH | 下一步运行什么，以及由谁运行
 
 **它们彼此嵌套。**
 
-:::layers
-Loop + Model · 循环与模型 | INNER | 模型在循环中调用工具、接收结果并继续尝试
-Graph · 任务路线 | ROUTE | 决定节点之间如何交接
+:::nest
 Harness · 运行支撑层 | OUTER | 承载整个任务图与所有工作条件
+Graph · 任务路线 | ROUTE | 决定节点之间如何交接
+Loop + Model · 循环与模型 | INNER | 模型在循环中调用工具、接收结果并继续尝试
 :::
 
 模型在 Loop 内运行；Loop 是 Graph 中的一个节点；Graph 在 Harness 内运行。
@@ -315,7 +315,7 @@ Loop Engineering 的唯一规则，一行就能写完：
 
 Loop 分为多个层级，每一层都包裹下一层：
 
-:::layers
+:::rows
 L0 · Agent 循环 | SECONDS | 模型 → 工具 → 结果 → 模型（秒级）
 L1 · 验证循环 | MINUTES | 行动 → 检查 → 修复（分钟级）
 L2 · 审查循环 | HOURS | 构建者 → 独立裁判 → 修复（数分钟至数小时）
@@ -582,7 +582,7 @@ Issue #3107 用到了全部四种：
 
 ### 按撤销成本设门
 
-:::layers
+:::rows
 一键可撤销 | REVERSIBLE | 文档、测试、单个函数——全部通过即可交付
 清理可撤销 | CLEANUP | 共享辅助函数、认证、Schema——全部通过 + 轨迹 + 第二意见
 不可撤销 | IRREVERSIBLE | 数据库迁移、删除、邮件、资金——人工签署
