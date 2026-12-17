@@ -210,6 +210,499 @@ def main():
     out = ROOT / "index.html"
     out.write_text(render(data), encoding="utf-8")
     print(f"index.html 已生成：{len(data.get('articles', []))} 篇文章，{out.stat().st_size} 字节")
+    built = build_posts(data)
+    if built:
+        print("文章页已生成：" + ", ".join(built))
+
+
+
+# ---------- 文章页：content/<slug>.md -> posts/<slug>.html ----------
+import re
+
+
+def _inline(text):
+    text = esc(text)
+    text = re.sub(r"`([^`]+)`", r"<code>\1</code>", text)
+    text = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", text)
+    text = re.sub(r"(?<!\*)\*([^*\n]+)\*(?!\*)", r"<em>\1</em>", text)
+    text = re.sub(
+        r"\[([^\]]+)\]\((https?://[^)\s]+)\)",
+        r'<a href="\2" target="_blank" rel="noopener">\1</a>',
+        text,
+    )
+    return text
+
+
+def md_to_html(md):
+    """极简 Markdown 转 HTML：标题/段落/列表/引用/表格/代码块/分隔线。返回 (html, toc)。"""
+    lines = md.splitlines()
+    # 去掉 YAML 头
+    if lines and lines[0].strip() == "---":
+        for i in range(1, len(lines)):
+            if lines[i].strip() == "---":
+                lines = lines[i + 1:]
+                break
+    out, toc = [], []
+    i, n = 0, len(lines)
+    sec = 0
+    while i < n:
+        line = lines[i].rstrip()
+        stripped = line.strip()
+        if not stripped:
+            i += 1
+            continue
+        if stripped.startswith("```"):
+            buf = []
+            i += 1
+            while i < n and not lines[i].strip().startswith("```"):
+                buf.append(lines[i])
+                i += 1
+            i += 1
+            out.append("<pre><code>" + esc("\n".join(buf)) + "</code></pre>")
+            continue
+        m = re.match(r"^(#{1,4})\s+(.*)$", stripped)
+        if m:
+            level, text = len(m.group(1)), m.group(2).strip()
+            if level == 1:
+                i += 1
+                continue  # 文章大标题由模板渲染
+            if level == 2:
+                sec += 1
+                anchor = f"sec-{sec}"
+                toc.append((anchor, text))
+                out.append(f'<h2 id="{anchor}">{_inline(text)}</h2>')
+            else:
+                out.append(f"<h{level}>{_inline(text)}</h{level}>")
+            i += 1
+            continue
+        if re.match(r"^(-{3,}|\*{3,})$", stripped):
+            out.append("<hr>")
+            i += 1
+            continue
+        if stripped.startswith("|") and i + 1 < n and re.match(
+            r"^\|[\s:|-]+\|$", lines[i + 1].strip()
+        ):
+            def cells(row):
+                return [c.strip() for c in row.strip().strip("|").split("|")]
+            head = cells(stripped)
+            i += 2
+            rows = []
+            while i < n and lines[i].strip().startswith("|"):
+                rows.append(cells(lines[i]))
+                i += 1
+            th = "".join(f"<th>{_inline(c)}</th>" for c in head)
+            trs = "".join(
+                "<tr>" + "".join(f"<td>{_inline(c)}</td>" for c in r) + "</tr>"
+                for r in rows
+            )
+            out.append(
+                f'<div class="table-wrap"><table><thead><tr>{th}</tr></thead>'
+                f"<tbody>{trs}</tbody></table></div>"
+            )
+            continue
+        if stripped.startswith(">"):
+            buf = []
+            while i < n and lines[i].strip().startswith(">"):
+                buf.append(lines[i].strip().lstrip(">").strip())
+                i += 1
+            inner = "".join(f"<p>{_inline(b)}</p>" for b in buf if b)
+            out.append(f"<blockquote>{inner}</blockquote>")
+            continue
+        if re.match(r"^[-*]\s+", stripped):
+            items = []
+            while i < n and re.match(r"^[-*]\s+", lines[i].strip()):
+                items.append(re.sub(r"^[-*]\s+", "", lines[i].strip()))
+                i += 1
+            out.append("<ul>" + "".join(f"<li>{_inline(x)}</li>" for x in items) + "</ul>")
+            continue
+        if re.match(r"^\d+[.、)]\s+", stripped):
+            items = []
+            while i < n and re.match(r"^\d+[.、)]\s+", lines[i].strip()):
+                items.append(re.sub(r"^\d+[.、)]\s+", "", lines[i].strip()))
+                i += 1
+            out.append("<ol>" + "".join(f"<li>{_inline(x)}</li>" for x in items) + "</ol>")
+            continue
+        if stripped.startswith("[图：") or stripped.startswith("[图:"):
+            out.append(f'<figure class="fig-note">{esc(stripped.strip("[]"))}</figure>')
+            i += 1
+            continue
+        buf = [stripped]
+        i += 1
+        while i < n:
+            nxt = lines[i].strip()
+            if not nxt or re.match(r"^(#{1,4}\s|>|[-*]\s|\d+[.、)]\s|\||```)", nxt):
+                break
+            buf.append(nxt)
+            i += 1
+        out.append(f"<p>{_inline(''.join(buf))}</p>")
+    return "\n".join(out), toc
+
+
+POST_CSS = """
+:root{--bg:#f6f4ef;--surface:rgba(255,255,255,.72);--text:#171410;--muted:#6f6a5f;--border:rgba(23,20,16,.09);--accent:#6d28d9;--code-bg:#171410;--code-text:#f3f1ea;--glow1:rgba(167,139,250,.16);--glow2:rgba(249,168,212,.13)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d0c11;--surface:rgba(255,255,255,.045);--text:#f3f1ea;--muted:#a49e90;--border:rgba(255,255,255,.09);--accent:#a78bfa;--code-bg:#000;--glow1:rgba(124,58,237,.16);--glow2:rgba(219,39,119,.11)}}
+:root[data-theme="dark"]{--bg:#0d0c11;--surface:rgba(255,255,255,.045);--text:#f3f1ea;--muted:#a49e90;--border:rgba(255,255,255,.09);--accent:#a78bfa;--code-bg:#000;--glow1:rgba(124,58,237,.16);--glow2:rgba(219,39,119,.11)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;transition:background .35s,color .35s}
+.ambient{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.orb{position:absolute;border-radius:50%;filter:blur(70px)}
+.orb1{width:520px;height:520px;background:var(--glow1);top:-280px;left:-140px}
+.orb2{width:440px;height:440px;background:var(--glow2);top:-220px;right:-160px}
+main{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:28px 20px 80px}
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:56px}
+.back{color:var(--muted);text-decoration:none;font-size:14px}
+.back:hover{color:var(--accent)}
+#theme{width:40px;height:40px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;display:grid;place-items:center}
+#theme svg{width:18px;height:18px}
+.eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:"Songti SC","STSong","Noto Serif SC",Georgia,serif;font-size:clamp(30px,5.4vw,44px);line-height:1.3;margin:16px 0 18px}
+.meta{color:var(--muted);font-size:13.5px;letter-spacing:.04em;margin:0 0 14px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.tag{font-size:12px;padding:2px 11px;border-radius:999px;color:hsl(var(--h) 38% 38%);background:hsl(var(--h) 45% 55%/.10);border:1px solid hsl(var(--h) 40% 55%/.20)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .tag{color:hsl(var(--h) 55% 76%)}}
+:root[data-theme="dark"] .tag{color:hsl(var(--h) 55% 76%)}
+.rule{border:0;border-top:1px solid var(--border);margin:32px 0}
+.toc{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px 24px;margin-bottom:40px}
+.toc p{margin:0 0 10px;font-size:12px;letter-spacing:.2em;color:var(--muted)}
+.toc ol{margin:0;padding-left:20px}
+.toc li{margin:5px 0}
+.toc a{color:var(--text);text-decoration:none;font-size:15px}
+.toc a:hover{color:var(--accent)}
+article{font-size:17px;line-height:1.9}
+article p{margin:0 0 1.25em}
+article h2{font-family:"Songti SC","STSong","Noto Serif SC",Georgia,serif;font-size:26px;line-height:1.4;margin:2em 0 .8em;scroll-margin-top:24px}
+article h3{font-size:19px;margin:1.8em 0 .7em}
+article h4{font-size:17px;margin:1.6em 0 .6em}
+article ul,article ol{margin:0 0 1.25em;padding-left:1.5em}
+article li{margin:.45em 0}
+article blockquote{margin:1.6em 0;padding:4px 0 4px 20px;border-left:3px solid var(--accent);color:var(--muted)}
+article blockquote p{margin:0 0 .8em}
+article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:1px 6px}
+article pre{background:var(--code-bg);color:var(--code-text);border-radius:14px;padding:18px 20px;overflow-x:auto;margin:0 0 1.4em}
+article pre code{background:none;border:0;padding:0;color:inherit;font-size:14px;line-height:1.7}
+article a{color:var(--accent);text-decoration:none;border-bottom:1px solid currentColor}
+article hr{border:0;border-top:1px solid var(--border);margin:2.4em auto;width:56px}
+.table-wrap{overflow-x:auto;margin:0 0 1.4em;border:1px solid var(--border);border-radius:14px}
+article table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.6}
+article th,article td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
+article thead th{background:var(--surface);font-weight:600;white-space:nowrap}
+article tbody tr:last-child td{border-bottom:0}
+.fig-note{margin:1.6em 0;padding:20px;border:1px dashed var(--border);border-radius:14px;color:var(--muted);font-size:14px;text-align:center}
+footer{margin-top:64px;padding-top:24px;border-top:1px solid var(--border);color:var(--muted);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+footer a{color:var(--muted)}
+"""
+
+
+def render_post(article, md_text):
+    body, toc = md_to_html(md_text)
+    tags = article.get("tags", [])
+    tag_html = "".join(
+        f'<span class="tag" style="--h:{hue_of(t)}">{esc(t)}</span>' for t in tags
+    )
+    meta = " · ".join(
+        x for x in [esc(article.get("date", "")), esc(article.get("source", ""))] if x
+    )
+    toc_html = ""
+    if len(toc) >= 3:
+        items = "".join(
+            f'<li><a href="#{anchor}">{esc(text)}</a></li>' for anchor, text in toc
+        )
+        toc_html = f'<nav class="toc"><p>目录</p><ol>{items}</ol></nav>'
+    original = article.get("original_url", "")
+    original_html = (
+        f'<a href="{esc(original)}" target="_blank" rel="noopener">查看 Kimi 原页 ↗</a>'
+        if original
+        else ""
+    )
+    return f"""<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(article.get('title', ''))} · 个人博客</title>
+<meta name="description" content="{esc(article.get('summary', ''))}">
+<script>try{{var t=localStorage.getItem('aiblog-theme');if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script>
+<style>{POST_CSS}</style>
+</head>
+<body>
+<div class="ambient" aria-hidden="true"><div class="orb orb1"></div><div class="orb orb2"></div></div>
+<main>
+<div class="topbar"><a class="back" href="../index.html">← 个人博客</a>
+<button id="theme" aria-label="切换深浅色" title="切换深浅色"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div>
+<header>
+<span class="eyebrow">{esc(article.get('source', 'AI'))} · Article</span>
+<h1>{esc(article.get('title', ''))}</h1>
+<p class="meta">{meta}</p>
+<p class="tags">{tag_html}</p>
+</header>
+<hr class="rule">
+{toc_html}
+<article>
+{body}
+</article>
+<footer><span>个人博客 · 与 AI 对话生成的文章</span>{original_html}</footer>
+</main>
+<script>
+document.getElementById('theme').addEventListener('click',()=>{{
+  const root=document.documentElement;
+  const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+  root.dataset.theme=dark?'light':'dark';
+  try{{localStorage.setItem('aiblog-theme',root.dataset.theme)}}catch(e){{}}
+}});
+</script>
+</body>
+</html>
+"""
+
+
+def build_posts(data):
+    built = []
+    for a in data.get("articles", []):
+        slug = a.get("slug")
+        if not slug:
+            continue
+        src = ROOT / "content" / f"{slug}.md"
+        if not src.exists():
+            print(f"跳过 {slug}：content/{slug}.md 不存在")
+            continue
+        out = ROOT / "posts" / f"{slug}.html"
+        out.parent.mkdir(exist_ok=True)
+        if slug == "quadratic-bc":
+            out.write_text(render_quadratic(a), encoding="utf-8")
+        else:
+            out.write_text(
+                render_post(a, src.read_text(encoding="utf-8")), encoding="utf-8"
+            )
+        built.append(slug)
+    return built
+
+
+
+def render_quadratic(article):
+    """按博客风格重建的二次函数交互演示页（参数与原页一致）。"""
+    tags = article.get("tags", [])
+    tag_html = "".join(
+        f'<span class="tag" style="--h:{hue_of(t)}">{esc(t)}</span>' for t in tags
+    )
+    meta = " · ".join(
+        x for x in [esc(article.get("date", "")), esc(article.get("source", ""))] if x
+    )
+    original = article.get("original_url", "")
+    return f"""<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(article.get('title', ''))} · 个人博客</title>
+<meta name="description" content="{esc(article.get('summary', ''))}">
+<script>try{{var t=localStorage.getItem('aiblog-theme');if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script>
+<style>{POST_CSS}
+.demo{{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:20px;margin:0 0 28px}}
+.demo h3{{margin:0 0 4px;font-size:16px}}
+.demo .hint{{color:var(--muted);font-size:13.5px;margin:0 0 14px}}
+#plot{{width:100%;height:auto;display:block}}
+.legend{{display:flex;gap:18px;font-size:13px;color:var(--muted);margin:10px 2px 0}}
+.legend i{{display:inline-block;width:22px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}}
+.controls{{margin-top:22px}}
+.a-row{{display:flex;align-items:baseline;gap:14px}}
+.a-label{{font-size:15px;color:var(--muted)}}
+#a-value{{font-family:Georgia,serif;font-size:34px;color:var(--accent);min-width:110px}}
+input[type=range]{{width:100%;accent-color:var(--accent);height:32px}}
+.scale{{display:flex;justify-content:space-between;color:var(--muted);font-size:12.5px;margin-top:-4px}}
+.presets{{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}}
+.preset{{padding:6px 16px;border:1px solid var(--border);border-radius:999px;background:transparent;color:var(--text);font-size:14px;cursor:pointer}}
+.preset.active{{background:var(--text);color:var(--bg);border-color:var(--text)}}
+.exact{{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:14px;color:var(--muted)}}
+.exact input{{width:130px;padding:8px 12px;border:1px solid var(--border);border-radius:10px;background:var(--bg);color:var(--text);font-size:15px}}
+.btn{{padding:8px 18px;border:1px solid var(--border);border-radius:999px;background:transparent;color:var(--text);font-size:14px;cursor:pointer}}
+.btn:hover{{border-color:var(--accent);color:var(--accent)}}
+.readouts{{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:0 0 28px}}
+.readout{{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px 18px}}
+.readout p{{margin:0;color:var(--muted);font-size:12.5px;letter-spacing:.06em}}
+.readout strong{{display:block;font-size:17px;margin-top:4px;font-weight:600}}
+.result{{display:flex;flex-wrap:wrap;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px 20px;margin:0 0 28px}}
+.result .count{{font-family:"Songti SC","STSong",Georgia,serif;font-size:22px}}
+.badge-ok,.badge-no{{font-size:12.5px;border-radius:999px;padding:3px 12px}}
+.badge-ok{{color:#166534;background:rgba(34,197,94,.14);border:1px solid rgba(34,197,94,.35)}}
+.badge-no{{color:#991b1b;background:rgba(239,68,68,.10);border:1px solid rgba(239,68,68,.3)}}
+@media(prefers-color-scheme:dark){{:root:not([data-theme="light"]) .badge-ok{{color:#86efac}}:root:not([data-theme="light"]) .badge-no{{color:#fca5a5}}}}
+:root[data-theme="dark"] .badge-ok{{color:#86efac}}
+:root[data-theme="dark"] .badge-no{{color:#fca5a5}}
+#points{{color:var(--muted);font-size:14.5px}}
+.conclusion{{border-left:3px solid var(--accent);padding:4px 0 4px 20px;margin:0 0 28px}}
+.conclusion p{{margin:0 0 8px}}
+.conclusion .formula{{font-family:Georgia,serif;font-size:21px}}
+details{{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px 22px;margin:0 0 28px}}
+summary{{cursor:pointer;font-weight:600}}
+details .body{{margin-top:12px;font-size:15.5px;line-height:1.85}}
+.crit{{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:14px}}
+.crit div{{border:1px solid var(--border);border-radius:14px;padding:14px 16px;font-size:14px}}
+.crit strong{{display:block;margin-bottom:6px}}
+</style>
+</head>
+<body>
+<div class="ambient" aria-hidden="true"><div class="orb orb1"></div><div class="orb orb2"></div></div>
+<main>
+<div class="topbar"><a class="back" href="../index.html">← 个人博客</a>
+<button id="theme" aria-label="切换深浅色" title="切换深浅色"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div>
+<header>
+<span class="eyebrow">二次函数 · 参数实验</span>
+<h1>抛物线与线段 BC 的交点</h1>
+<p class="meta">{meta} · y = a(x + 1)(x − 3)，a ≠ 0</p>
+<p class="tags">{tag_html}</p>
+</header>
+<hr class="rule">
+<section class="demo">
+<h3>函数图象</h3>
+<p class="hint">拖动滑块，观察抛物线如何穿过线段 BC（B(0, 4) 到 C(5, 4)）。红色圆点表示当前实际交点。</p>
+<canvas id="plot" width="720" height="600"></canvas>
+<div class="legend"><span><i style="background:#dc2626"></i>抛物线</span><span><i style="background:#16a34a"></i>线段 BC</span></div>
+<div class="controls">
+<div class="a-row"><span class="a-label">参数 a =</span><span id="a-value">1/3</span></div>
+<input id="slider" type="range" min="-3" max="3" step="0.01" value="0.333333" aria-label="参数 a，范围负 3 到 3，不包含 0">
+<div class="scale"><span>−3</span><span>0（跳过）</span><span>3</span></div>
+<div class="presets" id="presets"></div>
+<div class="exact">
+<label>精确输入 a（−10 到 10，且不为 0）<input id="exact" type="number" step="any" value="0.333333"></label>
+<button class="btn" id="apply">应用</button>
+<button class="btn" id="play">播放变化</button>
+<button class="btn" id="reset">复位</button>
+</div>
+</div>
+</section>
+<div class="result"><span class="count" id="count"></span><span id="badge"></span><span id="points"></span></div>
+<div class="readouts">
+<div class="readout"><p>与 x 轴交点</p><strong>(−1, 0)、(3, 0)</strong></div>
+<div class="readout"><p>顶点</p><strong id="vertex"></strong></div>
+<div class="readout"><p>开口</p><strong id="opening"></strong></div>
+</div>
+<section class="conclusion">
+<p>原题结论：抛物线与线段 BC 恰有一个公共点时，</p>
+<p class="formula">a &lt; −4/3 &nbsp;或&nbsp; a = −1 &nbsp;或&nbsp; a ≥ 1/3</p>
+<p>特别注意：a = −1 是孤立值；a = −4/3 时有两个交点，不能取。</p>
+</section>
+<details>
+<summary>查看图象分析与临界值</summary>
+<div class="body">
+<p>a &gt; 0 时开口向上，顶点 (1, −4a) 在 x 轴下方。恰有一个交点等价于抛物线在 x = 5 处的函数值不小于 4，即 12a ≥ 4，也就是 a ≥ 1/3；此时另一根落在线段之外。</p>
+<p>a &lt; 0 时开口向下，顶点 (1, −4a) 升到 x 轴上方。y = 4 过顶点时 a = −1，相切于一点；a &lt; −4/3 时只有右侧下降分支穿过线段一次；−4/3 &lt; a &lt; 0 且 a ≠ −1 时则穿过两次或零次。</p>
+<div class="crit">
+<div><strong>a = −4/3</strong>交于 B(0, 4) 与 (2, 4)，共两个交点，排除。</div>
+<div><strong>a = −1</strong>顶点 (1, 4) 恰在线段上，相切一点，保留。</div>
+<div><strong>a = 1/3</strong>另一根在线段外，仅交于 C(5, 4)，保留。</div>
+</div>
+</div>
+</details>
+<footer><span>交点坐标由 a(x + 1)(x − 3) = 4 实时求解</span><a href="{esc(original)}" target="_blank" rel="noopener">查看 Kimi 原页 ↗</a></footer>
+</main>
+<script>
+const X_MIN=-4.6,X_MAX=6.8,Y_MIN=-11,Y_MAX=15;
+let a=1/3,playing=false,raf=null;
+const canvas=document.getElementById('plot'),ctx=canvas.getContext('2d');
+const slider=document.getElementById('slider'),exact=document.getElementById('exact');
+const PRESETS=[[-2,'−2'],[-4/3,'−4/3'],[-1.2,'−1.2'],[-1,'−1'],[-0.5,'−0.5'],[1/3,'1/3'],[1,'1']];
+const presetsEl=document.getElementById('presets');
+for(const [v,label] of PRESETS){{
+  const b=document.createElement('button');b.className='preset';b.textContent=label;b.dataset.v=v;
+  b.addEventListener('click',()=>setA(v));presetsEl.appendChild(b);
+}}
+function fmt(x,d=3){{const s=x.toFixed(d);return s.replace(/\\.?0+$/,'')||'0'}}
+function intersections(a){{
+  const disc=16*a*(a+1);if(disc<0)return[];
+  const r=Math.sqrt(1+1/a),xs=disc===0?[1]:[1-2*r,1+2*r];
+  return xs.filter(x=>x>=-1e-9&&x<=5+1e-9).map(x=>[x,4]);
+}}
+function draw(){{
+  const W=canvas.width,H=canvas.height,pad=34;
+  const px=x=>pad+(x-X_MIN)/(X_MAX-X_MIN)*(W-2*pad);
+  const py=y=>H-pad-(y-Y_MIN)/(Y_MAX-Y_MIN)*(H-2*pad);
+  const dark=document.documentElement.dataset.theme==='dark'||(!document.documentElement.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches);
+  ctx.clearRect(0,0,W,H);
+  ctx.lineWidth=1;ctx.font='12px sans-serif';
+  for(let x=Math.ceil(X_MIN);x<=X_MAX;x++){{
+    ctx.strokeStyle=dark?'rgba(255,255,255,.07)':'rgba(0,0,0,.06)';
+    ctx.beginPath();ctx.moveTo(px(x),pad);ctx.lineTo(px(x),H-pad);ctx.stroke();
+    ctx.fillStyle=dark?'#a49e90':'#6f6a5f';ctx.textAlign='center';
+    ctx.fillText(x===0?'O':x,px(x),py(0)+16);
+  }}
+  for(let y=Math.ceil(Y_MIN);y<=Y_MAX;y++){{
+    ctx.strokeStyle=dark?'rgba(255,255,255,.07)':'rgba(0,0,0,.06)';
+    ctx.beginPath();ctx.moveTo(pad,py(y));ctx.lineTo(W-pad,py(y));ctx.stroke();
+    if(y%2===0&&y!==0){{ctx.fillStyle=dark?'#a49e90':'#6f6a5f';ctx.textAlign='right';ctx.fillText(y,px(0)-7,py(y)+4);}}
+  }}
+  ctx.strokeStyle=dark?'rgba(255,255,255,.4)':'rgba(0,0,0,.45)';ctx.lineWidth=1.4;
+  ctx.beginPath();ctx.moveTo(pad,py(0));ctx.lineTo(W-pad,py(0));ctx.stroke();
+  ctx.beginPath();ctx.moveTo(px(0),pad);ctx.lineTo(px(0),H-pad);ctx.stroke();
+  ctx.strokeStyle='#dc2626';ctx.lineWidth=2.6;ctx.beginPath();
+  let started=false;
+  for(let i=0;i<=400;i++){{
+    const x=X_MIN+(X_MAX-X_MIN)*i/400,y=a*(x+1)*(x-3);
+    if(y<Y_MIN-2||y>Y_MAX+2){{started=false;continue}}
+    if(!started){{ctx.moveTo(px(x),py(y));started=true}}else ctx.lineTo(px(x),py(y));
+  }}
+  ctx.stroke();
+  ctx.strokeStyle='#16a34a';ctx.lineWidth=4;ctx.lineCap='round';
+  ctx.beginPath();ctx.moveTo(px(0),py(4));ctx.lineTo(px(5),py(4));ctx.stroke();
+  ctx.fillStyle=dark?'#f3f1ea':'#171410';ctx.font='600 14px sans-serif';ctx.textAlign='center';
+  ctx.fillText('B(0, 4)',px(0),py(4)-12);ctx.fillText('C(5, 4)',px(5),py(4)-12);
+  const dot=(x,y,color,r)=>{{ctx.fillStyle=color;ctx.beginPath();ctx.arc(px(x),py(y),r,0,7);ctx.fill()}};
+  dot(-1,0,dark?'#f3f1ea':'#171410',4);dot(3,0,dark?'#f3f1ea':'#171410',4);
+  dot(1,-4*a,'#7c3aed',4.5);
+  for(const [x,y] of intersections(a))dot(x,y,'#dc2626',6);
+}}
+function render(){{
+  const label=Math.abs(a-1/3)<1e-9?'1/3':(Math.abs(a+4/3)<1e-9?'−4/3':fmt(a,2).replace('-','−'));
+  document.getElementById('a-value').textContent=label;
+  document.getElementById('vertex').textContent='(1, '+fmt(-4*a).replace('-','−')+')';
+  document.getElementById('opening').textContent=(a>0?'向上':'向下')+'，|a| = '+Math.abs(a).toFixed(3);
+  const pts=intersections(a);
+  document.getElementById('count').textContent=pts.length+' 个公共点';
+  const badge=document.getElementById('badge');
+  badge.textContent=pts.length===1?"符合「恰有一个」":"不符合「恰有一个」";
+  badge.className=pts.length===1?'badge-ok':'badge-no';
+  document.getElementById('points').textContent=pts.map((p,i)=>'P'+(i+1)+' ('+fmt(p[0])+', 4)').join('　');
+  document.querySelectorAll('.preset').forEach(b=>b.classList.toggle('active',Math.abs(parseFloat(b.dataset.v)-a)<1e-9));
+  if(document.activeElement!==exact)exact.value=fmt(a,6);
+  if(document.activeElement!==slider)slider.value=Math.max(-3,Math.min(3,a));
+  draw();
+}}
+function setA(v){{
+  if(!isFinite(v)||v===0)return;
+  a=Math.max(-10,Math.min(10,v));render();
+}}
+slider.addEventListener('input',()=>{{
+  let v=parseFloat(slider.value);
+  if(v===0)v=slider.dataset.prev&&parseFloat(slider.dataset.prev)>0?-0.01:0.01;
+  slider.dataset.prev=v;setA(v);
+}});
+document.getElementById('apply').addEventListener('click',()=>setA(parseFloat(exact.value)));
+document.getElementById('reset').addEventListener('click',()=>{{stopPlay();setA(1/3)}});
+const playBtn=document.getElementById('play');
+function stopPlay(){{playing=false;if(raf)cancelAnimationFrame(raf);playBtn.textContent='播放变化'}}
+playBtn.addEventListener('click',()=>{{
+  if(playing){{stopPlay();return}}
+  playing=true;playBtn.textContent='暂停';
+  let t=Math.asin(Math.max(-1,Math.min(1,a/3)));
+  const step=()=>{{
+    if(!playing)return;
+    t+=0.008;let v=3*Math.sin(t);
+    if(Math.abs(v)<0.02)v=v<0?-0.02:0.02;
+    setA(v);raf=requestAnimationFrame(step);
+  }};
+  step();
+}});
+document.getElementById('theme').addEventListener('click',()=>{{
+  const root=document.documentElement;
+  const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+  root.dataset.theme=dark?'light':'dark';
+  try{{localStorage.setItem('aiblog-theme',root.dataset.theme)}}catch(e){{}}
+  draw();
+}});
+render();
+</script>
+</body>
+</html>
+"""
 
 
 if __name__ == "__main__":
