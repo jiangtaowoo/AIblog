@@ -58,10 +58,15 @@ def render(data):
         )
         featured = " featured" if i == 0 and len(articles) > 2 else ""
         badge = '<span class="badge">最新收录</span>' if featured else ""
+        ext = (
+            ' target="_blank" rel="noopener"'
+            if str(a.get("url", "")).startswith("http")
+            else ""
+        )
         cards.append(
             f'<article class="card{featured}" data-tags="{esc("|".join(tags))}" '
             f'data-search="{esc(search_text)}" style="animation-delay:{min(i * 60, 480)}ms">'
-            f'<a class="card-link" href="{esc(a.get("url", "#"))}">'
+            f'<a class="card-link" href="{esc(a.get("url", "#"))}"{ext}>'
             f'<div class="card-top"><span class="num">{i + 1:02d}</span>{badge}'
             f'<span class="arrow" aria-hidden="true">↗</span></div>'
             f'<h2>{esc(a.get("title", "未命名"))}</h2>'
@@ -508,8 +513,8 @@ def build_posts(data):
     built = []
     for a in data.get("articles", []):
         slug = a.get("slug")
-        if not slug:
-            continue
+        if not slug or str(a.get("url", "")).startswith("http"):
+            continue  # 外链文章（如全译类直链 Kimi 原页）不生成站内页
         src = ROOT / "content" / f"{slug}.md"
         if not src.exists():
             print(f"跳过 {slug}：content/{slug}.md 不存在")
