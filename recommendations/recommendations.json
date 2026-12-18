@@ -1,0 +1,141 @@
+{
+  "site": {
+    "title": "阅读推荐",
+    "subtitle": "围绕具体、可检验的技术与系统问题筛选的轻量阅读清单——每期新闻、论文、跨领域各一项，所有链接均经实测核验。",
+    "blog_home": "../"
+  },
+  "issues": [
+    {
+      "date": "2026-12-08",
+      "title": "软件分层转型与 Agent 闭环边界",
+      "question": "把一个已有软件改造成“底座 + CLI/知识库/Skill + 多 Agent 自动化闭环”时，哪些接口边界、协作规则与反馈设计决定它越跑越稳，而不是失控返工？",
+      "file": "2026-12-08-软件分层转型与Agent闭环边界.md",
+      "budget": "30 分钟"
+    },
+    {
+      "date": "2026-12-04",
+      "title": "AI 能力卸载与判断力沉淀",
+      "question": "把初级执行交给 AI 后，人会在什么条件下长出更高一层的判断与复用能力，又会在什么条件下悄悄失去排查问题和独立交付的根基？",
+      "file": "2026-12-04-AI能力卸载与判断力沉淀.md",
+      "budget": "30 分钟"
+    }
+  ],
+  "items": [
+    {
+      "id": "2026-12-08-aws-ops-agent",
+      "issue_date": "2026-12-08",
+      "issue_title": "软件分层转型与 Agent 闭环边界",
+      "issue_file": "2026-12-08-软件分层转型与Agent闭环边界.md",
+      "category": "新闻",
+      "title": "AWS Ops Agent: The Next Evolution of AWS DevOps Agent",
+      "url": "https://aws.amazon.com/blogs/mt/aws-ops-agent-evolution-of-aws-devops-agent/",
+      "extra_links": [],
+      "author_date": "AWS Cloud Operations Blog · 2026-12-02",
+      "summary": "AWS 将 DevOps Agent 升级为 Ops Agent，从被动查根因走向主动防错与标准化 runbook 执行，并把关键决策控制权留给人——可作为生产级开发/运维闭环设计的参照。",
+      "where_to_start": "读开头四段背景，再跳到 Move from reactive to proactive operations 与 Run operations from one command center 两节。",
+      "duration": "8–10 分钟（全文约 15 分钟）",
+      "primary_action": false,
+      "blog_slug": ""
+    },
+    {
+      "id": "2026-12-08-mast-multi-agent-fail",
+      "issue_date": "2026-12-08",
+      "issue_title": "软件分层转型与 Agent 闭环边界",
+      "issue_file": "2026-12-08-软件分层转型与Agent闭环边界.md",
+      "category": "论文",
+      "title": "Why Do Multi-Agent LLM Systems Fail?",
+      "url": "https://arxiv.org/abs/2503.13657",
+      "extra_links": [
+        {
+          "label": "HTML 在线版",
+          "url": "https://arxiv.org/html/2503.13657"
+        }
+      ],
+      "author_date": "Mert Cemri 等（UC Berkeley）· 2025-10 v3",
+      "summary": "基于 7 个主流框架的 1,600+ 条执行轨迹归纳出 MAST 失败分类法（三类 14 种模式）：系统规格问题、Agent 间通信对齐失调、任务验证与终止失败。",
+      "where_to_start": "直接读 HTML 版的 Section 4（The Multi-Agent System Failure Taxonomy），有余力再看 Section 5。",
+      "duration": "先读 12–15 分钟（全文约 40–50 分钟）",
+      "primary_action": true,
+      "blog_slug": ""
+    },
+    {
+      "id": "2026-12-08-pace-layering",
+      "issue_date": "2026-12-08",
+      "issue_title": "软件分层转型与 Agent 闭环边界",
+      "issue_file": "2026-12-08-软件分层转型与Agent闭环边界.md",
+      "category": "跨领域",
+      "title": "Pace Layering: How Complex Systems Learn and Keep Learning",
+      "url": "https://longnow.org/ideas/pace-layers/",
+      "extra_links": [],
+      "author_date": "Stewart Brand · 2018（Long Now 开放版）",
+      "summary": "建筑与复杂系统领域的步速分层原则（Fast learns, slow remembers）：快层试错创新、慢层稳定承重，解释软件底座与外围扩展失衡时的两种典型翻车路径。",
+      "where_to_start": "重点读六层步速分工与“快慢层失衡时如何互相破坏”的段落。",
+      "duration": "先读 10–12 分钟（全文约 20 分钟）",
+      "primary_action": false,
+      "blog_slug": "pace-layering"
+    },
+    {
+      "id": "2026-12-04-aws-fde-competency",
+      "issue_date": "2026-12-04",
+      "issue_title": "AI 能力卸载与判断力沉淀",
+      "issue_file": "2026-12-04-AI能力卸载与判断力沉淀.md",
+      "category": "新闻",
+      "title": "Move agentic AI into production with AWS Forward Deployed Engineering Competency Partners",
+      "url": "https://aws.amazon.com/blogs/apn/aws-forward-deployed-engineering-competency/",
+      "extra_links": [
+        {
+          "label": "AWS What's New 简讯",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/fde-competency-services-partners/"
+        }
+      ],
+      "author_date": "AWS APN Blog · 2026-11-29",
+      "summary": "AWS 将 FDE（前线部署工程）做成官方能力认证，明确把交付底座复用（Demonstrated Harness Reuse）和客户可独立运维列为硬标准。",
+      "where_to_start": "看开头与 Benefits、Partners: Become an FDE Competency Partner 两节。",
+      "duration": "8–10 分钟（简讯 2 分钟）",
+      "primary_action": false,
+      "blog_slug": ""
+    },
+    {
+      "id": "2026-12-04-ai-skill-formation",
+      "issue_date": "2026-12-04",
+      "issue_title": "AI 能力卸载与判断力沉淀",
+      "issue_file": "2026-12-04-AI能力卸载与判断力沉淀.md",
+      "category": "论文",
+      "title": "How AI Impacts Skill Formation",
+      "url": "https://arxiv.org/abs/2601.20245",
+      "extra_links": [
+        {
+          "label": "Anthropic 官方解读",
+          "url": "https://www.anthropic.com/research/AI-assistance-coding-skills"
+        }
+      ],
+      "author_date": "Judy Hanwen Shen & Alex Tamkin · 2026-01",
+      "summary": "随机对照实验检验 AI 辅助对编程技能形成的影响：AI 组事后测验低 17%、调试退化最重，并拆出 6 种高/低认知参与的交互模式。",
+      "where_to_start": "先读 Anthropic 官方研究解读页及六种交互模式对比部分。",
+      "duration": "先读 10–12 分钟（全文约 35–45 分钟）",
+      "primary_action": true,
+      "blog_slug": ""
+    },
+    {
+      "id": "2026-12-04-shop-class-soulcraft",
+      "issue_date": "2026-12-04",
+      "issue_title": "AI 能力卸载与判断力沉淀",
+      "issue_file": "2026-12-04-AI能力卸载与判断力沉淀.md",
+      "category": "跨领域",
+      "title": "Shop Class as Soulcraft",
+      "url": "https://www.thenewatlantis.com/publications/shop-class-as-soulcraft",
+      "extra_links": [
+        {
+          "label": "原刊 PDF",
+          "url": "https://www.thenewatlantis.com/wp-content/uploads/legacy-pdfs/TNA13-Crawford.pdf"
+        }
+      ],
+      "author_date": "Matthew B. Crawford · The New Atlantis, 2006",
+      "summary": "从摩托车维修与黑盒化工业设计出发，剖析失去动手排查的真实摩擦为何会削弱人的诊断直觉与掌控感。",
+      "where_to_start": "从开头辞掉智库工作去开修车铺的自述读到“黑盒化导致维修直觉退化”一节。",
+      "duration": "先读 10–15 分钟（全文约 40–50 分钟）",
+      "primary_action": false,
+      "blog_slug": "craft-lesson"
+    }
+  ]
+}
