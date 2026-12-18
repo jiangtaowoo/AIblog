@@ -6,6 +6,13 @@
   },
   "issues": [
     {
+      "date": "2026-12-18",
+      "title": "AI 编程检查点与增量验证",
+      "question": "在 AI 编程工作流里，究竟把验证信号和人的检查点放在哪几个环节，才能既避免“全自动空转跑偏烧光成本”，又不退回成沉重的手工流程？",
+      "file": "2026-12-18-AI编程检查点与增量验证.md",
+      "budget": "30 分钟"
+    },
+    {
       "date": "2026-12-08",
       "title": "软件分层转型与 Agent 闭环边界",
       "question": "把一个已有软件改造成“底座 + CLI/知识库/Skill + 多 Agent 自动化闭环”时，哪些接口边界、协作规则与反馈设计决定它越跑越稳，而不是失控返工？",
@@ -21,6 +28,59 @@
     }
   ],
   "items": [
+    {
+      "id": "2026-12-18-claude-code-mcp-events",
+      "issue_date": "2026-12-18",
+      "issue_title": "AI 编程检查点与增量验证",
+      "issue_file": "2026-12-18-AI编程检查点与增量验证.md",
+      "category": "新闻",
+      "title": "MCP events are now in beta in Claude Code",
+      "url": "https://claude.com/changelog/mcp-event-subscriptions-in-claude-code",
+      "extra_links": [],
+      "author_date": "Anthropic（Claude Code Changelog）· 2026-12-15",
+      "summary": "Claude Code 开启 MCP 事件订阅（Beta），允许编码 Agent 订阅构建或测试完成等外部事件再唤醒响应，把自动化工作流从盲目轮询推向事件驱动检查点。",
+      "where_to_start": "全文很短，直接读完公告正文并按需查看文内 Docs 入口。",
+      "duration": "3–5 分钟（看 Docs 约 10 分钟）",
+      "primary_action": false,
+      "blog_slug": ""
+    },
+    {
+      "id": "2026-12-18-metr-dev-productivity",
+      "issue_date": "2026-12-18",
+      "issue_title": "AI 编程检查点与增量验证",
+      "issue_file": "2026-12-18-AI编程检查点与增量验证.md",
+      "category": "论文",
+      "title": "Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity",
+      "url": "https://arxiv.org/abs/2507.09089",
+      "extra_links": [
+        {
+          "label": "HTML 在线版",
+          "url": "https://arxiv.org/html/2507.09089"
+        }
+      ],
+      "author_date": "Joel Becker 等（METR）· 2025-07",
+      "summary": "资深开源开发者 RCT 实证：体感提速 20%，实际计时却因上下文缺口、评审清理与返工慢了 19%，精准拆出拖慢 AI 开发工作流的真实因子。",
+      "where_to_start": "先读摘要，再跳到 HTML 版的 Appendix C（Factor Analysis）查看慢化因子拆解。",
+      "duration": "先读 12–15 分钟（全文约 45–60 分钟）",
+      "primary_action": false,
+      "blog_slug": ""
+    },
+    {
+      "id": "2026-12-18-feynman-shuttle-appendix-f",
+      "issue_date": "2026-12-18",
+      "issue_title": "AI 编程检查点与增量验证",
+      "issue_file": "2026-12-18-AI编程检查点与增量验证.md",
+      "category": "跨领域",
+      "title": "Personal Observations on the Reliability of the Shuttle (Appendix F)",
+      "url": "https://www.nasa.gov/history/rogersrep/v2appf.htm",
+      "extra_links": [],
+      "author_date": "Richard P. Feynman · NASA, June 1986",
+      "summary": "费曼在“挑战者号”调查附录中尖锐对比了“自上而下整机硬拼（SSME 发动机）”与“自下而上小步独立验证（Avionics 航电软件）”，直指工程检查点的本质。",
+      "where_to_start": "直接读 Liquid Fuel Engine (SSME)、Avionics 与 Conclusions 三节。",
+      "duration": "10–15 分钟（全文约 30 分钟）",
+      "primary_action": true,
+      "blog_slug": ""
+    },
     {
       "id": "2026-12-08-aws-ops-agent",
       "issue_date": "2026-12-08",
