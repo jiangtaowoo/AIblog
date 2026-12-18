@@ -2,6 +2,104 @@
   "articles": [
     {
       "date": "2026-12-18",
+      "source": "Antigravity",
+      "summary": "理查德·费曼 1986 年“挑战者号”事故调查报告附录 F 完整中文译稿：对比主发动机自上而下硬拼与航电软件小步增量独立验证，揭示工程可靠性与客观现实的铁律。",
+      "tags": [
+        "工程可靠性",
+        "费曼",
+        "增量验证"
+      ],
+      "title": "航天飞机可靠性个人观察（挑战者号事故调查报告附录 F）｜中文全译",
+      "url": "posts/feynman-shuttle-reliability.html",
+      "original_url": "https://www.nasa.gov/history/rogersrep/v2appf.htm",
+      "slug": "feynman-shuttle-reliability"
+    },
+    {
+      "date": "2026-12-18",
+      "source": "Antigravity",
+      "summary": "METR 随机对照实验中文深度精读：16 名资深开源开发者完成 246 项真实任务，体感提速 20% 实测却反慢 19%，完整拆解 Appendix C 全部 21 项慢化与加速因子。",
+      "tags": [
+        "AI 编程",
+        "实证研究",
+        "工程效率"
+      ],
+      "title": "AI 工具真的让资深开发者更快了吗？METR 随机对照实验｜中文深度精读",
+      "url": "posts/metr-ai-dev-productivity.html",
+      "original_url": "https://arxiv.org/abs/2507.09089",
+      "slug": "metr-ai-dev-productivity"
+    },
+    {
+      "date": "2026-12-18",
+      "source": "Antigravity",
+      "summary": "UC Berkeley 多智能体失败分类法（MAST）中文深度精读：基于 7 大框架 1,642 条轨迹拆解 3 大类 14 种具体失败模式（规格设计、通信对齐、任务验收）与结构性改进路线。",
+      "tags": [
+        "AI Agent",
+        "多智能体",
+        "系统可靠性"
+      ],
+      "title": "为什么多智能体（Multi-Agent）LLM 系统会失败？MAST 失败分类法｜中文深度精读",
+      "url": "posts/mast-multi-agent-failures.html",
+      "original_url": "https://arxiv.org/abs/2503.13657",
+      "slug": "mast-multi-agent-failures"
+    },
+    {
+      "date": "2026-12-18",
+      "source": "Antigravity",
+      "summary": "Anthropic 随机对照实验中文深度精读：52 名开发者学习 Trio 异步库，AI 组事后测验明显走低且调试退化最重；完整剖析 6 种高/低认知参与交互模式与方法边界。",
+      "tags": [
+        "AI 编程",
+        "技能形成",
+        "实证研究"
+      ],
+      "title": "AI 如何影响技能形成（Anthropic 随机对照实验）｜中文深度精读",
+      "url": "posts/ai-skill-formation.html",
+      "original_url": "https://arxiv.org/abs/2601.20245",
+      "slug": "ai-skill-formation"
+    },
+    {
+      "date": "2026-12-18",
+      "source": "Antigravity",
+      "summary": "AWS Ops Agent 发布公告中文详细导读：从 DevOps Agent 迈向主动式自主运维，拆解四大垂直领域能力、事故风险评估、统一 Command Center 与人机决策边界。",
+      "tags": [
+        "AI Agent",
+        "智能运维",
+        "AWS"
+      ],
+      "title": "AWS Ops Agent：从 DevOps Agent 迈向主动式智能运维｜中文详细导读",
+      "url": "posts/aws-ops-agent.html",
+      "original_url": "https://aws.amazon.com/blogs/mt/aws-ops-agent-evolution-of-aws-devops-agent/",
+      "slug": "aws-ops-agent"
+    },
+    {
+      "date": "2026-12-18",
+      "source": "Antigravity",
+      "summary": "AWS 前线部署工程（FDE）能力认证中文详细导读：拆解三大验证支柱、交付底座复用（Harness Reuse）、45–90 天上线与客户独立运维标准及批判性盲区。",
+      "tags": [
+        "FDE",
+        "企业 AI",
+        "AWS"
+      ],
+      "title": "AWS 前线部署工程（FDE）能力认证：将 Agentic AI 推向生产｜中文详细导读",
+      "url": "posts/aws-fde-competency.html",
+      "original_url": "https://aws.amazon.com/blogs/apn/aws-forward-deployed-engineering-competency/",
+      "slug": "aws-fde-competency"
+    },
+    {
+      "date": "2026-12-18",
+      "source": "Antigravity",
+      "summary": "Claude Code MCP 事件订阅（Beta）公告中文导读：支持订阅外部 MCP 服务器事件（如构建完成）后自动唤醒响应，附工程视角解读与 Beta 阶段护栏提醒。",
+      "tags": [
+        "Claude Code",
+        "MCP",
+        "AI 编程"
+      ],
+      "title": "Claude Code 引入 MCP 事件订阅（Beta）：从轮询走向事件驱动｜中文导读",
+      "url": "posts/claude-code-mcp-events.html",
+      "original_url": "https://claude.com/changelog/mcp-event-subscriptions-in-claude-code",
+      "slug": "claude-code-mcp-events"
+    },
+    {
+      "date": "2026-12-18",
       "source": "Kimi",
       "summary": "Stewart Brand 2018 年长文中文译稿：以时尚、艺术到自然六个不同速度的层级，解释快层创新、慢层稳定，以及文明如何持续学习。",
       "tags": [

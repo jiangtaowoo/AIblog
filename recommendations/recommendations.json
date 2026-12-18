@@ -42,7 +42,7 @@
       "where_to_start": "全文很短，直接读完公告正文并按需查看文内 Docs 入口。",
       "duration": "3–5 分钟（看 Docs 约 10 分钟）",
       "primary_action": false,
-      "blog_slug": ""
+      "blog_slug": "claude-code-mcp-events"
     },
     {
       "id": "2026-12-18-metr-dev-productivity",
@@ -63,7 +63,7 @@
       "where_to_start": "先读摘要，再跳到 HTML 版的 Appendix C（Factor Analysis）查看慢化因子拆解。",
       "duration": "先读 12–15 分钟（全文约 45–60 分钟）",
       "primary_action": false,
-      "blog_slug": ""
+      "blog_slug": "metr-ai-dev-productivity"
     },
     {
       "id": "2026-12-18-feynman-shuttle-appendix-f",
@@ -79,7 +79,7 @@
       "where_to_start": "直接读 Liquid Fuel Engine (SSME)、Avionics 与 Conclusions 三节。",
       "duration": "10–15 分钟（全文约 30 分钟）",
       "primary_action": true,
-      "blog_slug": ""
+      "blog_slug": "feynman-shuttle-reliability"
     },
     {
       "id": "2026-12-08-aws-ops-agent",
@@ -95,7 +95,7 @@
       "where_to_start": "读开头四段背景，再跳到 Move from reactive to proactive operations 与 Run operations from one command center 两节。",
       "duration": "8–10 分钟（全文约 15 分钟）",
       "primary_action": false,
-      "blog_slug": ""
+      "blog_slug": "aws-ops-agent"
     },
     {
       "id": "2026-12-08-mast-multi-agent-fail",
@@ -116,7 +116,7 @@
       "where_to_start": "直接读 HTML 版的 Section 4（The Multi-Agent System Failure Taxonomy），有余力再看 Section 5。",
       "duration": "先读 12–15 分钟（全文约 40–50 分钟）",
       "primary_action": true,
-      "blog_slug": ""
+      "blog_slug": "mast-multi-agent-failures"
     },
     {
       "id": "2026-12-08-pace-layering",
@@ -153,7 +153,7 @@
       "where_to_start": "看开头与 Benefits、Partners: Become an FDE Competency Partner 两节。",
       "duration": "8–10 分钟（简讯 2 分钟）",
       "primary_action": false,
-      "blog_slug": ""
+      "blog_slug": "aws-fde-competency"
     },
     {
       "id": "2026-12-04-ai-skill-formation",
@@ -174,7 +174,7 @@
       "where_to_start": "先读 Anthropic 官方研究解读页及六种交互模式对比部分。",
       "duration": "先读 10–12 分钟（全文约 35–45 分钟）",
       "primary_action": true,
-      "blog_slug": ""
+      "blog_slug": "ai-skill-formation"
     },
     {
       "id": "2026-12-04-shop-class-soulcraft",
