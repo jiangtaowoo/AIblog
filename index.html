@@ -84,7 +84,7 @@ footer{margin-top:52px;padding-top:24px;border-top:1px solid var(--border);color
 <div class="toolbar">
 <div class="search-wrap">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-<input id="search" type="search" placeholder="搜索标题、摘要、标签…">
+<input id="search" type="search" placeholder="搜索标题、摘要、标签…（按 / 搜索，ESC 退出）">
 <span id="count"></span>
 </div>
 <div class="chips"><button class="chip active" data-tag="">全部</button><button class="chip" data-tag="工程可靠性" style="--h:307"><span class="dot"></span>工程可靠性</button><button class="chip" data-tag="费曼" style="--h:321"><span class="dot"></span>费曼</button><button class="chip" data-tag="增量验证" style="--h:220"><span class="dot"></span>增量验证</button><button class="chip" data-tag="AI 编程" style="--h:98"><span class="dot"></span>AI 编程</button><button class="chip" data-tag="实证研究" style="--h:148"><span class="dot"></span>实证研究</button><button class="chip" data-tag="工程效率" style="--h:7"><span class="dot"></span>工程效率</button><button class="chip" data-tag="AI Agent" style="--h:146"><span class="dot"></span>AI Agent</button><button class="chip" data-tag="多智能体" style="--h:329"><span class="dot"></span>多智能体</button><button class="chip" data-tag="系统可靠性" style="--h:297"><span class="dot"></span>系统可靠性</button><button class="chip" data-tag="技能形成" style="--h:328"><span class="dot"></span>技能形成</button><button class="chip" data-tag="智能运维" style="--h:84"><span class="dot"></span>智能运维</button><button class="chip" data-tag="AWS" style="--h:128"><span class="dot"></span>AWS</button><button class="chip" data-tag="FDE" style="--h:53"><span class="dot"></span>FDE</button><button class="chip" data-tag="企业 AI" style="--h:94"><span class="dot"></span>企业 AI</button><button class="chip" data-tag="Claude Code" style="--h:258"><span class="dot"></span>Claude Code</button><button class="chip" data-tag="MCP" style="--h:91"><span class="dot"></span>MCP</button><button class="chip" data-tag="系统思维" style="--h:168"><span class="dot"></span>系统思维</button><button class="chip" data-tag="节奏分层" style="--h:82"><span class="dot"></span>节奏分层</button><button class="chip" data-tag="Stewart Brand" style="--h:112"><span class="dot"></span>Stewart Brand</button><button class="chip" data-tag="最佳实践" style="--h:172"><span class="dot"></span>最佳实践</button><button class="chip" data-tag="Harness" style="--h:168"><span class="dot"></span>Harness</button><button class="chip" data-tag="Loop Engineering" style="--h:185"><span class="dot"></span>Loop Engineering</button><button class="chip" data-tag="手工艺" style="--h:283"><span class="dot"></span>手工艺</button><button class="chip" data-tag="木工" style="--h:322"><span class="dot"></span>木工</button><button class="chip" data-tag="灵魂技艺" style="--h:17"><span class="dot"></span>灵魂技艺</button><button class="chip" data-tag="二次函数" style="--h:237"><span class="dot"></span>二次函数</button><button class="chip" data-tag="抛物线" style="--h:82"><span class="dot"></span>抛物线</button><button class="chip" data-tag="交互演示" style="--h:164"><span class="dot"></span>交互演示</button><button class="chip" data-tag="AI 阅读" style="--h:102"><span class="dot"></span>AI 阅读</button><button class="chip" data-tag="信息筛选" style="--h:292"><span class="dot"></span>信息筛选</button><button class="chip" data-tag="阅读方法" style="--h:122"><span class="dot"></span>阅读方法</button><button class="chip" data-tag="批判性阅读" style="--h:145"><span class="dot"></span>批判性阅读</button></div>
@@ -109,6 +109,20 @@ function apply(){
   count.textContent=shown===cards.length?('共 '+cards.length+' 篇'):('显示 '+shown+' / '+cards.length+' 篇');
 }
 search.addEventListener('input',apply);
+document.addEventListener('keydown',e=>{
+  if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.isComposing){
+    const el=document.activeElement;
+    if(!el||(!['INPUT','TEXTAREA','SELECT'].includes(el.tagName)&&!el.isContentEditable)){
+      e.preventDefault();search.focus();search.select();
+    }
+  }else if(e.key==='Escape'){
+    if(document.activeElement===search||search.value){
+      e.preventDefault();
+      if(search.value){search.value='';apply();}
+      search.blur();
+    }
+  }
+});
 document.querySelectorAll('.chip').forEach(ch=>ch.addEventListener('click',()=>{
   document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));
   ch.classList.add('active');activeTag=ch.dataset.tag;apply();

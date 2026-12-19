@@ -325,7 +325,7 @@ footer a{{color:var(--muted)}}
 <div class="toolbar">
   <div class="search-wrap">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-    <input id="search" type="search" placeholder="搜索标题、主题、作者、理由…">
+    <input id="search" type="search" placeholder="搜索标题、主题、作者、理由…（按 / 搜索，ESC 退出）">
     <span id="count"></span>
   </div>
   <div class="chips">
@@ -365,6 +365,20 @@ function apply(){{
   count.textContent=shown===cards.length?('共 '+cards.length+' 条'):('显示 '+shown+' / '+cards.length+' 条');
 }}
 search.addEventListener('input',apply);
+document.addEventListener('keydown',e=>{{
+  if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.isComposing){{
+    const el=document.activeElement;
+    if(!el||(!['INPUT','TEXTAREA','SELECT'].includes(el.tagName)&&!el.isContentEditable)){{
+      e.preventDefault();search.focus();search.select();
+    }}
+  }}else if(e.key==='Escape'){{
+    if(document.activeElement===search||search.value){{
+      e.preventDefault();
+      if(search.value){{search.value='';apply();}}
+      search.blur();
+    }}
+  }}
+}});
 document.querySelectorAll('.chip').forEach(ch=>ch.addEventListener('click',()=>{{
   document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));
   ch.classList.add('active');activeFilter=ch.dataset.filter;apply();
