@@ -95,7 +95,7 @@
       "where_to_start": "读开头四段背景，再跳到 Move from reactive to proactive operations 与 Run operations from one command center 两节。",
       "duration": "8–10 分钟（全文约 15 分钟）",
       "primary_action": false,
-      "blog_slug": "aws-ops-agent"
+      "blog_slug": ""
     },
     {
       "id": "2026-12-08-mast-multi-agent-fail",
@@ -153,7 +153,7 @@
       "where_to_start": "看开头与 Benefits、Partners: Become an FDE Competency Partner 两节。",
       "duration": "8–10 分钟（简讯 2 分钟）",
       "primary_action": false,
-      "blog_slug": "aws-fde-competency"
+      "blog_slug": ""
     },
     {
       "id": "2026-12-04-ai-skill-formation",
@@ -174,7 +174,7 @@
       "where_to_start": "先读 Anthropic 官方研究解读页及六种交互模式对比部分。",
       "duration": "先读 10–12 分钟（全文约 35–45 分钟）",
       "primary_action": true,
-      "blog_slug": "ai-skill-formation"
+      "blog_slug": ""
     },
     {
       "id": "2026-12-04-shop-class-soulcraft",

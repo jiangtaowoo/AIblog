@@ -45,48 +45,6 @@
     {
       "date": "2026-12-18",
       "source": "Antigravity",
-      "summary": "Anthropic 随机对照实验中文深度精读：52 名开发者学习 Trio 异步库，AI 组事后测验明显走低且调试退化最重；完整剖析 6 种高/低认知参与交互模式与方法边界。",
-      "tags": [
-        "AI 编程",
-        "技能形成",
-        "实证研究"
-      ],
-      "title": "AI 如何影响技能形成（Anthropic 随机对照实验）｜中文深度精读",
-      "url": "posts/ai-skill-formation.html",
-      "original_url": "https://arxiv.org/abs/2601.20245",
-      "slug": "ai-skill-formation"
-    },
-    {
-      "date": "2026-12-18",
-      "source": "Antigravity",
-      "summary": "AWS Ops Agent 发布公告中文详细导读：从 DevOps Agent 迈向主动式自主运维，拆解四大垂直领域能力、事故风险评估、统一 Command Center 与人机决策边界。",
-      "tags": [
-        "AI Agent",
-        "智能运维",
-        "AWS"
-      ],
-      "title": "AWS Ops Agent：从 DevOps Agent 迈向主动式智能运维｜中文详细导读",
-      "url": "posts/aws-ops-agent.html",
-      "original_url": "https://aws.amazon.com/blogs/mt/aws-ops-agent-evolution-of-aws-devops-agent/",
-      "slug": "aws-ops-agent"
-    },
-    {
-      "date": "2026-12-18",
-      "source": "Antigravity",
-      "summary": "AWS 前线部署工程（FDE）能力认证中文详细导读：拆解三大验证支柱、交付底座复用（Harness Reuse）、45–90 天上线与客户独立运维标准及批判性盲区。",
-      "tags": [
-        "FDE",
-        "企业 AI",
-        "AWS"
-      ],
-      "title": "AWS 前线部署工程（FDE）能力认证：将 Agentic AI 推向生产｜中文详细导读",
-      "url": "posts/aws-fde-competency.html",
-      "original_url": "https://aws.amazon.com/blogs/apn/aws-forward-deployed-engineering-competency/",
-      "slug": "aws-fde-competency"
-    },
-    {
-      "date": "2026-12-18",
-      "source": "Antigravity",
       "summary": "Claude Code MCP 事件订阅（Beta）公告中文导读：支持订阅外部 MCP 服务器事件（如构建完成）后自动唤醒响应，附工程视角解读与 Beta 阶段护栏提醒。",
       "tags": [
         "Claude Code",
