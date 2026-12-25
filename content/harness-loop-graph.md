@@ -300,7 +300,7 @@ Loop Engineering 的唯一规则，一行就能写完：
 
 ### 并非所有证据都等价
 
-:::flow
+:::rows
 确定性证据 | STRONGEST | 测试退出码为 0、构建成功、Schema 校验通过
 可观察证据 | OBSERVABLE | 轨迹显示测试确实运行过
 独立证据 | INDEPENDENT | 另一个上下文中的审查者
@@ -754,7 +754,7 @@ goal、inputs、output、constraints、done_when。
 
 ## 真正的转变
 
-:::flow
+:::rows
 提示词 | PROMPT | 要做什么
 上下文 | CONTEXT | 它看见什么
 Harness | HARNESS | 它在哪里工作

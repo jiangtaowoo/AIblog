@@ -264,7 +264,7 @@ never  不要修改 migrations/</code></pre></div>
 <p>不要依据信心循环，要依据证据循环。</p>
 <p>“Agent 说自己完成了”不是停止条件；测试通过才是。</p>
 <h3>并非所有证据都等价</h3>
-<div class="flow"><div class="comp-card"><span class="comp-label">STRONGEST</span><strong class="comp-title">确定性证据</strong><p>测试退出码为 0、构建成功、Schema 校验通过</p></div><div class="comp-card"><span class="comp-label">OBSERVABLE</span><strong class="comp-title">可观察证据</strong><p>轨迹显示测试确实运行过</p></div><div class="comp-card"><span class="comp-label">INDEPENDENT</span><strong class="comp-title">独立证据</strong><p>另一个上下文中的审查者</p></div><div class="comp-card"><span class="comp-label">WEAKEST</span><strong class="comp-title">自我报告</strong><p>“看起来不错”“我很有信心”“应该能通过”</p></div></div>
+<div class="panel"><div class="panel-row"><span class="comp-label">STRONGEST</span><strong class="panel-title">确定性证据</strong><p>测试退出码为 0、构建成功、Schema 校验通过</p></div><div class="panel-row"><span class="comp-label">OBSERVABLE</span><strong class="panel-title">可观察证据</strong><p>轨迹显示测试确实运行过</p></div><div class="panel-row"><span class="comp-label">INDEPENDENT</span><strong class="panel-title">独立证据</strong><p>另一个上下文中的审查者</p></div><div class="panel-row"><span class="comp-label">WEAKEST</span><strong class="panel-title">自我报告</strong><p>“看起来不错”“我很有信心”“应该能通过”</p></div></div>
 <p>一个 Loop 的强度，取决于它愿意接受的最弱证据。</p>
 <p>如果它接受模型自己的说法，那么无论包含多少步骤，它都只是一个“自我报告循环”。</p>
 <h3>Loop 阶梯</h3>
@@ -443,7 +443,7 @@ goal、inputs、output、constraints、done_when。
 <p>如果其中好几项答案都是“否”，更聪明的模型也救不了你。它只会让失败发生得更快、更昂贵。</p>
 <p><strong>09 / 结语</strong></p>
 <h2 id="sec-10">真正的转变</h2>
-<div class="flow"><div class="comp-card"><span class="comp-label">PROMPT</span><strong class="comp-title">提示词</strong><p>要做什么</p></div><div class="comp-card"><span class="comp-label">CONTEXT</span><strong class="comp-title">上下文</strong><p>它看见什么</p></div><div class="comp-card"><span class="comp-label">HARNESS</span><strong class="comp-title">Harness</strong><p>它在哪里工作</p></div><div class="comp-card"><span class="comp-label">LOOP</span><strong class="comp-title">Loop</strong><p>它如何证明结果</p></div><div class="comp-card"><span class="comp-label">GRAPH</span><strong class="comp-title">Graph</strong><p>接下来由谁做什么</p></div></div>
+<div class="panel"><div class="panel-row"><span class="comp-label">PROMPT</span><strong class="panel-title">提示词</strong><p>要做什么</p></div><div class="panel-row"><span class="comp-label">CONTEXT</span><strong class="panel-title">上下文</strong><p>它看见什么</p></div><div class="panel-row"><span class="comp-label">HARNESS</span><strong class="panel-title">Harness</strong><p>它在哪里工作</p></div><div class="panel-row"><span class="comp-label">LOOP</span><strong class="panel-title">Loop</strong><p>它如何证明结果</p></div><div class="panel-row"><span class="comp-label">GRAPH</span><strong class="panel-title">Graph</strong><p>接下来由谁做什么</p></div></div>
 <p>模型每个季度都在变化。</p>
 <p>你的契约、工具、测试、状态文件和门会留下来；每当你把一次失败归档到正确的层，它们就会变得更好。</p>
 <p><strong>真正的优势如今就藏在这里。</strong></p>
