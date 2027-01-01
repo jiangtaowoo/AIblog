@@ -654,8 +654,11 @@ def build_posts(data):
             continue  # 外链文章（如全译类直链 Kimi 原页）不生成站内页
         src = ROOT / "content" / f"{slug}.md"
         if not src.exists():
-            print(f"跳过 {slug}：content/{slug}.md 不存在")
-            continue
+            existing = ROOT / "posts" / f"{slug}.html"
+            if existing.exists():
+                print(f"保留 {slug}：content/{slug}.md 不存在，沿用现有 posts/{slug}.html（无可编辑源，改版式前先补源）")
+                continue
+            raise SystemExit(f"中止：{slug} 的 content/{slug}.md 与 posts/{slug}.html 都不存在，首页会链向死链；先从仓库同步或补源再构建")
         out = ROOT / "posts" / f"{slug}.html"
         out.parent.mkdir(exist_ok=True)
         if slug == "quadratic-bc":
